@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pasang semua skill custom dari repo skills-* ke ~/workspace/custom-skills/.
-# Sekali jalan untuk setup Muse; aman diulang (menarik commit terbaru main tiap repo).
+# Folder unggahan tanpa .git dipakai langsung.
 # usage: bash install-skills.sh [--check]
 set -euo pipefail
 
@@ -31,13 +31,19 @@ sync_repo() { # repo
   if [ -d "$SRC/$r/.git" ]; then
     git -C "$SRC/$r" fetch -q --depth 1 origin main
     git -C "$SRC/$r" reset -q --hard FETCH_HEAD
+  elif [ -d "$SRC/$r" ]; then
+    echo "  pakai folder unggahan $SRC/$r" >&2
   else
-    git clone -q --depth 1 "$BASE/$r.git" "$SRC/$r"
+    if ! GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 --branch main "$BASE/$r.git" "$SRC/$r"; then
+      echo "GAGAL clone $BASE/$r.git. Repo privat: unggah foldernya ke $SRC/$r lalu ulangi skrip ini." >&2
+      return 1
+    fi
   fi
 }
 
 check_skill() { # folder name
   local d=$1 name=$2 yname k
+  [[ $name =~ ^[a-z][a-z0-9_]*$ ]] || { echo "GAGAL: nama skill tidak valid: $name" >&2; return 1; }
   if [ ! -f "$d/skill.yaml" ] || [ ! -f "$d/SKILL.md" ]; then
     echo "GAGAL: $name tanpa skill.yaml/SKILL.md" >&2; return 1
   fi
@@ -60,25 +66,35 @@ check_skill() { # folder name
 }
 
 sub_names() { # repo folder_induk -> daftar nama skill
-  git -C "$SRC/$1" ls-tree -r --name-only HEAD \
-    | grep "^$2/[^/]*/skill\.yaml$" | cut -d/ -f2 | sort
+  if [ -d "$SRC/$1/.git" ]; then
+    git -C "$SRC/$1" ls-tree -r --name-only HEAD \
+      | grep "^$2/[^/]*/skill\.yaml$" | cut -d/ -f2 | sort
+  else
+    find "$SRC/$1/$2" -mindepth 2 -maxdepth 2 -name skill.yaml -print \
+      | while read -r f; do basename "$(dirname "$f")"; done | sort
+  fi
 }
 
 install_one() { # repo subdir(- = root) name
-  local r=$1 sub=$2 name=$3 tmp dir
-  tmp=$(mktemp -d)
-  if [ "$sub" = "-" ]; then
-    git -C "$SRC/$r" archive HEAD | tar -x -C "$tmp"
-    dir="$tmp"
+  local r=$1 sub=$2 name=$3 tmp="" dir
+  if [ -d "$SRC/$r/.git" ]; then
+    tmp=$(mktemp -d)
+    if [ "$sub" = "-" ]; then
+      git -C "$SRC/$r" archive HEAD | tar -x -C "$tmp"
+      dir="$tmp"
+    else
+      git -C "$SRC/$r" archive HEAD "$sub" | tar -x -C "$tmp"
+      dir="$tmp/$sub"
+    fi
   else
-    git -C "$SRC/$r" archive HEAD "$sub" | tar -x -C "$tmp"
-    dir="$tmp/$sub"
+    dir="$SRC/$r"
+    if [ "$sub" != "-" ]; then dir="$SRC/$r/$sub"; fi
   fi
   check_skill "$dir" "$name"
   rm -rf "${DEST:?}/$name"
   mkdir -p "$DEST/$name"
   cp -R "$dir/." "$DEST/$name/"
-  rm -rf "$tmp"
+  if [ -n "$tmp" ]; then rm -rf "$tmp"; fi
   echo "  $name"
 }
 
@@ -89,12 +105,14 @@ if [ "$MODE" = "--check" ]; then
   done
   for pair in "${MULTI_SKILLS[@]}"; do
     r=${pair%%:*}; sub=${pair#*:}
-    if [ ! -d "$SRC/$r/.git" ]; then echo "GAGAL: $SRC/$r belum di-clone" >&2; exit 1; fi
-    for name in $(sub_names "$r" "$sub"); do
+    names=$(sub_names "$r" "$sub" || true)
+    if [ -z "$names" ]; then echo "GAGAL: sumber $r tidak ada atau kosong di $SRC" >&2; fail=1; continue; fi
+    while IFS= read -r name; do
       if check_skill "$DEST/$name" "$name"; then n=$((n+1)); else fail=1; fi
-    done
+    done <<< "$names"
   done
   if [ "$fail" != 0 ]; then echo "GAGAL: ada skill belum benar di $DEST" >&2; exit 1; fi
+  (( n == 65 )) || { echo "GAGAL: hanya $n dari 65 skill terverifikasi" >&2; exit 1; }
   echo "OK: $n skill terpasang dan valid di $DEST"
   exit 0
 fi
@@ -109,8 +127,9 @@ for pair in "${MULTI_SKILLS[@]}"; do
   r=${pair%%:*}; sub=${pair#*:}
   echo "$r"
   sync_repo "$r"
-  for name in $(sub_names "$r" "$sub"); do
+  names=$(sub_names "$r" "$sub")
+  while IFS= read -r name; do
     install_one "$r" "$sub/$name" "$name"
-  done
+  done <<< "$names"
 done
 echo "Selesai. Verifikasi: bash $(basename "$0") --check"
