@@ -335,7 +335,41 @@ include_in_prompt: true
 - Gunakan narasi milik pengguna, transkripsi CPU lokal, atau komposisi 2D jika WebGL tidak tersedia. Jangan mengubah spesifikasi akhir tanpa persetujuan.
 ```
 
-Cari video_production dan setiap adapter dengan muse.skill_search. Cocokkan nama dan lokasi, pisahkan jumlah ditulis dari jumlah ditemukan. Jika belum muncul, periksa template, discovery dan sesi baru sesuai dokumentasi. Jangan restart VM sendiri. Jika ada sumber hilang, laporkan per nama, jangan membuat adapter kosong.
+Cari video_production dan setiap adapter dengan muse.skill_search. Cocokkan nama dan lokasi, pisahkan jumlah ditulis dari jumlah ditemukan. Jika belum muncul, periksa template, discovery dan sesi baru sesuai dokumentasi. Jangan restart VM sendiri. Jika ada sumber hilang, laporkan per nama, jangan membuat adapter kosong. Sertakan 65 skill dari tahap 6b: `OK: 65 skill terpasang dan valid` wajib sudah tercetak.
+
+## 6b. Semua skill custom dari repo skills-* (sekali jalan)
+
+Repo skill sudah berformat Muse: `skill.yaml` lima kunci dan `SKILL.md` tanpa frontmatter. Jangan menyalin manual atau membuat adapter baru untuknya. Pasang semuanya sekali dengan skrip di repo muse-love; aman diulang karena tiap repo diambil dari commit terbaru `main`.
+
+| Repo | Skill yang dipasang |
+|---|---|
+| skills-kuis-anak | kuis_anak (1) |
+| skills-motion-graphics-explainer | motion_graphics_explainer (1) |
+| skills-threejs-story-short | threejs_story_short (1) |
+| skills-vscode-lyric-studio | vscode_lyric_studio (1) |
+| skills-youtube-agent | yt_audit sampai yt_viral (11) |
+| skills-remotion-video | remotion_* pustaka brief (50) |
+
+Total 65 skill, semuanya `include_in_prompt: false`. Jalankan setelah tahap 3 lulus, sebelum tahap 8.
+
+```bash
+set -euo pipefail
+source "$HOME/workspace/production-video/config/production.env"
+mkdir -p "$P/sources" "$HOME/workspace/custom-skills"
+if [[ ! -d "$P/sources/muse-love/.git" ]]; then
+  git clone --depth 1 https://github.com/lukmanaviccena/muse-love.git "$P/sources/muse-love"
+else
+  git -C "$P/sources/muse-love" pull -q --ff-only
+fi
+bash "$P/sources/muse-love/install-skills.sh"
+bash "$P/sources/muse-love/install-skills.sh" --check
+```
+
+- Skrip menarik tiap repo ke `$P/sources/<repo>`, mengarsipkan commit HEAD (tanpa `.git` dan tanpa file kerja), lalu menaruhnya di `$HOME/workspace/custom-skills/<nama>/`. Skill lama bernama sama diganti; skill lain tidak disentuh. Repo privat: jalankan dengan `SKILLS_BASE_URL=git@github.com:<akun>`.
+- `--check` memeriksa `skill.yaml` lima kunci, `name` sama dengan folder, dan `SKILL.md` tanpa frontmatter, lalu mencetak `OK: 65 skill terpasang dan valid`. Tandai PASS hanya pada keluaran itu.
+- Jangan menjalankan `npm install`, mengunduh font, atau menyentuh `$P/sources/*` dari dalam folder skill. Hasil kerja per video tetap di `$P/projects/<slug>/`.
+- Bila Muse menolak nama skill karena bentrok dengan skill sistem, laporkan namanya dan jangan menimpa; ubah nama folder dan `name` hanya bila pengguna setuju.
+- Skill referensi lain (ffmpeg_skill, openai_whisper, hyperframes*, remotion*, earshot) tetap dibuat di tahap 6 dan 7; earshot menunggu MemAvailable ≥ 2 GiB.
 
 ## 7. Font, efek suara dan aset lokal
 
