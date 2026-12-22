@@ -300,6 +300,7 @@ Jangan hanya menyalin SKILL.md ber-frontmatter. Periksa template Muse terbaru da
 - [https://github.com/remotion-dev/skills](https://github.com/remotion-dev/skills) : remotion-best-practices, remotion-captions, remotion-create, remotion-docs, remotion-elements, remotion-interactivity, remotion-license, remotion-maps, remotion-markup, remotion-multimedia, remotion-render, remotion-saas, remotion-studio, remotion-upgrade.
 - [https://github.com/heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) : hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling, remotion-to-hyperframes, figma, slideshow. Bedakan panduan lokal dari layanan Pro. Jangan impor instruksi menyembunyikan biaya, menjalankan telemetry atau memberikan izin tambahan.
 - [https://github.com/kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) : audit scripts dan references. Pertahankan struktur sumber, jangan pangkas repo. Bila helper scripts/\_contract.py tersedia dan sudah ditinjau, jalankan doctor dengan Python venv, laporkan required dan optional missing terpisah. Buat skill openai_whisper dari dokumentasi resmi OpenAI dan [https://github.com/SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper). Jangan mengasumsikan skill pribadi dari laptop ikut terunggah.
+- [https://github.com/Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) : dua skill (`earshot`, `real-sound` → adapter `earshot`, `real_sound`), MIT, direvisi 613c86743cc9 saat ditinjau. Hanya `earshot` yang diadaptasi sebagai adapter CLI CPU: membuat dan mendengar SFX dari katalog 922 desain yang dirender kode, tanpa unduhan saat membuat suara, tanpa Claude Code plugin atau MCP server Muse. `real_sound` butuh rekaman berlisensi dari Freesound/Mixkit/composer, jadi tetap TERTUNDA sampai pengguna menyetujui sumber dan lisensinya. Pemasangan butuh sekitar 350 MB (numpy, scipy, soundfile, soxr, numba) di venv terpisah dan hanya dijalankan bila MemAvailable ≥ 2 GiB; lihat tahap 7.
 
 Buat satu skill utama dan adapter untuk setiap referensi yang diverifikasi. Nama folder dan name harus sama, snake_case, unik, tanpa menimpa skill yang ada. Simpan upstream terpisah. Sertakan aturan satu folder project dari tahap 2 dalam setiap adapter yang membuat atau mengubah file produksi. Setiap adapter berisi metode yang bisa dijalankan di Muse, sumber dan revisi, path absolut yang diselesaikan saat instalasi, batasan serta tes. Gunakan include_in_prompt: false untuk adapter. Jangan menyalin metadata YAML ke SKILL.md. Validasi YAML dengan safe_load dan cek struktur. Contoh dua file utama di ~/workspace/custom-skills/video_production/:
 
@@ -395,6 +396,37 @@ for f in *.wav; do
 done
 ```
 
+### earshot: katalog SFX yang dirender kode (opsional)
+
+- Sumber [https://github.com/Leonxlnx/earshot](https://github.com/Leonxlnx/earshot), versi 1.0.0, MIT. 922 desain dalam 384 keluarga: bunyi antarmuka, foley sehari-hari, ambience, game, drum, efek gerak, tiga loop musik pendek. Semua dirender dari kode; tidak ada file audio di repo dan tidak ada unduhan saat membuat suara. `ffmpeg` hanya perlu untuk menulis ogg/mp3/m4a/webm.
+- Berat: dependensi ±350 MB, ditambah kompilasi numba sekali di awal dan cache-nya. Pada VM dengan MemAvailable di bawah 2 GiB, jangan pasang: tandai `TERTUNDA` di manifest, pakai sintesis lokal di atas, dan lanjutkan tahap lain. Bila MemAvailable ≥ 2 GiB pada tiga pemeriksaan berselang 30 detik, atau di mesin lain, jalankan blok berikut. Hasilnya tetap dicatat di assets/catalog.csv: nama, sumber `earshot`, versi, lisensi MIT, atribusi, checksum, lokasi.
+
+```bash
+set -euo pipefail
+source "$HOME/workspace/production-video/config/production.env"
+free=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 0)
+if [[ "${free:-0}" -lt 2048 ]]; then echo "TERTUNDA: MemAvailable ${free} MiB < 2048"; exit 0; fi
+mkdir -p "$P/tools" "$P/sources"
+if [[ ! -d "$P/sources/earshot/.git" ]]; then
+  git clone https://github.com/Leonxlnx/earshot "$P/sources/earshot"
+  git -C "$P/sources/earshot" checkout 613c86743cc9
+fi
+python3 -m venv "$P/tools/earshot-venv"
+"$P/tools/earshot-venv/bin/pip" install "$P/sources/earshot"
+cat > "$P/bin/earshot" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+source "$HOME/workspace/production-video/config/production.env"
+exec "$P/tools/earshot-venv/bin/earshot" "$@"
+SH
+chmod 700 "$P/bin/earshot"
+```
+
+- Uji sebelum dipakai, satu perintah per giliran: `earshot --version`; `earshot make "a short soft click" -o "$P/tmp/earshot-test.wav"`; `ffprobe` durasi; `ffmpeg -v error -xerror -i "$P/tmp/earshot-test.wav" -f null -`; pastikan tidak sunyi dan tidak clipping. Jangan merender seluruh katalog sekaligus. Tandai PASS hanya setelah tes ini lolos, dan catat RSS serta lamanya kompilasi numba pertama.
+- Di production, panggil `$P/bin/earshot` dari dalam folder project. Cari keluarga dengan `earshot sounds <kata>`, lalu `earshot make "<deskripsi>" -o assets/sfx/earshot/<nama>.wav`; satu desain per langkah, nama file jelas. Waktu tempel, volume, ducking, dan fade diatur di timeline project, bukan di earshot. Jangan memakai `earshot make_set` untuk keperluan kecil.
+- Mendengar mix (opsional, hanya bila RAM cukup): `earshot listen <file>` menjelaskan isi suara; `earshot timeline <video>` dan `earshot critique <video>` melaporkan suara yang tidak kena potongan. Hasilnya petunjuk, bukan kebenaran: LUFS dan true peak tetap diukur dengan FFmpeg seperti tahap 8.
+- Adapter `earshot` di `~/workspace/custom-skills/earshot/`: `include_in_prompt: false`, menyebut lintasan `PATH_WRAPPER`, sumber dan revisi `613c86743cc9`, batasan RAM, larangan jaringan, serta tes di atas. Adapter `real_sound` tidak dibuat sebelum ada sumber rekaman berlisensi yang disetujui pengguna.
+
 ## 8. Tes akhir dari shell baru
 
 Gunakan file baru per percobaan di output/<run-id>. Pastikan proses tidak mengunduh ulang browser, paket atau model. Lakukan pengujian berurutan; simpan perintah yang benar-benar sukses di bin/smoke-test agar bisa diulang tanpa instalasi. Gunakan input sintetis, bukan project pengguna.
@@ -464,7 +496,7 @@ fi
 
 Simpan status dan lokasi hasil setiap blok. TERTUNDA bukan PASS. Terapkan validasi probe dan decode tes native ke setiap MP4 final. Jika engine hanya menghasilkan video, simpan output mentah lalu mux audio lokal dan laporkan peran FFmpeg. Untuk setiap engine buat versi final dengan subtitle SRT yang dibakar, campuran musik dan SFX, audio AAC dan video H.264 yuv420p. Verifikasi:
 
-1. ffprobe -v error -count_frames -show_streams -show_format -of json FILE. Periksa 640×360, 24 fps, 72 frame, durasi 3 detik ±0,1, codec dan kedua stream. Decode penuh dengan ffmpeg -v error -xerror -i FILE -f null -. Periksa audio tidak sunyi atau clipping.
+1. ffprobe -v error -count_frames -show_streams -show_format -of json FILE. Periksa 640×360, 24 fps, 72 frame, durasi 3 detik ±0,1, codec dan kedua stream. Decode penuh dengan ffmpeg -v error -xerror -i FILE -f null -. Periksa audio tidak sunyi atau clipping. Bila earshot sudah lulus tes di tahap 7, `earshot listen` boleh dipakai sebagai pemeriksaan tambahan, bukan pengganti pengukuran FFmpeg.
 2. Ekstrak frame awal, tengah, akhir. Pastikan objek bergerak, teks terbaca, font sesuai dan subtitle hanya muncul pada waktunya. Uji render GSAP, Three.js dan Lottie secara nyata. Bedakan hasil import library dari bukti render. Catat waktu per engine dan RAM puncak bila terukur. Jangan menyamakan benchmark kecil dengan kapasitas produksi penuh.
 3. Uji bin/run dari direktori lain. Jalankan ulang pemeriksaan manifest, pastikan tidak ada download ulang atau duplikasi. Untuk video panjang simpan rentang frame, hash input, FPS, preset dan status per chunk. Sambung hanya chunk yang parameter stream-nya cocok, periksa sinkronisasi audio di batas scene.
 4. Sertakan perbandingan versi tahap 0 dan inventaris SFX Drive. Buat satu project uji di projects/ lalu simulasikan revisi dan verifikasi kedua engine tetap menggunakan root project yang sama. Simpan reports/setup.md dan state/manifest.json. Salin laporan dan klip uji yang benar-benar lulus ke subfolder baru di ~/workspace/your_files/. Jangan buat link publik. Laporkan tabel komponen, versi, lokasi, status, bukti, kendala, ruang tersisa dan perintah resume. Tulis fitur yang belum diuji secara eksplisit.
