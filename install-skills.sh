@@ -30,7 +30,7 @@ manifest = state / 'manifest.json'
 pending = state / 'pending.json'
 
 repos = [
-    ('skills-kuis-anak', '2d70216829efde79debd6126e987290f5f25a5a4', 'kuis_anak', '4266ab5979f083dbaf9c4e7060c09c55aacd130022b0976200f4d342381530b9'),
+    ('skills-kuis-anak', '2848b93870c01196ec55f2b5d13be348186eeccb', 'kuis_anak', 'ef8e3d40d12345039f2d1d27f640aab96084e89a45dc702181fa61eb8e99fe8d'),
     ('skills-motion-graphics-explainer', 'a96fc92bff9d6d45192a9c66f45e02a864d85275', 'motion_graphics_explainer', 'be21504bf7322cbc7945de4175a167753cc8eac9e9be6dd73e7f3dd64e60e8dc'),
     ('skills-threejs-story-short', '25d738c36f81ab17a5d907aa8451e2326c5631a3', 'threejs_story_short', '151a6884e053cd25babead5416c26af5087e513dc6cf13e22e39d7b260fad734'),
     ('skills-vscode-lyric-studio', 'ff4ca8408e0813808e45107f4530f944a13cba33', 'vscode_lyric_studio', 'a20d091f25494c8f6e827e84530ed5f231a23b98052986d2f3f12ded5e52aaca'),
