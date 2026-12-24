@@ -1,135 +1,122 @@
 #!/usr/bin/env bash
-# Pasang semua skill custom dari repo skills-* ke ~/workspace/custom-skills/.
-# Folder unggahan tanpa .git dipakai langsung.
-# usage: bash install-skills.sh [--check]
 set -euo pipefail
-
+umask 077
 P="${P:-$HOME/workspace/production-video}"
-if [ -f "$P/config/production.env" ]; then . "$P/config/production.env"; fi
-DEST="${SKILLS_DEST:-$HOME/workspace/custom-skills}"
-SRC="${SKILLS_SOURCES:-$P/sources}"
-BASE="${SKILLS_BASE_URL:-https://github.com/lukmanaviccena}"
-MODE="${1:-install}"
+PY="$P/python-venv/bin/python"
+[[ -x "$PY" ]] || PY=python3
+export GIT_TERMINAL_PROMPT=0
+exec "$PY" - "$P" "$@" <<'PY'
+import argparse, filecmp, os, subprocess, sys, tempfile
+from pathlib import Path
+try:
+    import yaml
+except ImportError:
+    sys.exit('GAGAL: PyYAML belum tersedia. Selesaikan tahap 3.')
 
-# repo satu skill: repo:nama_skill (isi repo = isi skill)
-ROOT_SKILLS=(
-  skills-kuis-anak:kuis_anak
-  skills-motion-graphics-explainer:motion_graphics_explainer
-  skills-threejs-story-short:threejs_story_short
-  skills-vscode-lyric-studio:vscode_lyric_studio
-)
-# repo banyak skill: repo:folder_induk_di_repo (tiap subfolder ber-skill.yaml jadi satu skill)
-MULTI_SKILLS=(
-  skills-youtube-agent:skills
-  skills-remotion-video:custom-skills
-)
+cli = argparse.ArgumentParser(prog='install-skills.sh')
+cli.add_argument('root', type=Path)
+cli.add_argument('--check', action='store_true')
+args = cli.parse_args()
+src = Path(os.getenv('SKILLS_SOURCES', args.root / 'sources'))
+dest = Path(os.getenv('SKILLS_DEST', Path.home() / 'workspace/custom-skills'))
+base = os.getenv('SKILLS_BASE_URL', 'https://github.com/lukmanaviccena').rstrip('/')
+repos = [
+    ('skills-kuis-anak', 'c2b0a51b11bf4997f641bb9febd9e75c1dad1d02', 'kuis_anak', 1),
+    ('skills-motion-graphics-explainer', 'a085befacd63d52437be951b186bb220c6ce49ee', 'motion_graphics_explainer', 1),
+    ('skills-threejs-story-short', '32778bbd30b236847351284acdaa4308fb9bf066', 'threejs_story_short', 1),
+    ('skills-vscode-lyric-studio', '354d8ddaa811de9282556dbf43be6a27e7115b29', 'vscode_lyric_studio', 1),
+    ('skills-youtube-agent', 'f5922391501481f5327d617dd85cdebb4c243dbe', 'skills', 11),
+    ('skills-remotion-video', '03fcc6fae7ea335b1e8ec2cb45f498d4cc319d39', 'custom-skills', 50),
+]
 
-mkdir -p "$DEST" "$SRC"
+def require(ok, message):
+    if not ok:
+        sys.exit('GAGAL: ' + str(message))
 
-sync_repo() { # repo
-  local r=$1
-  if [ -d "$SRC/$r/.git" ]; then
-    git -C "$SRC/$r" fetch -q --depth 1 origin main
-    git -C "$SRC/$r" reset -q --hard FETCH_HEAD
-  elif [ -d "$SRC/$r" ]; then
-    echo "  pakai folder unggahan $SRC/$r" >&2
-  else
-    if ! GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 --branch main "$BASE/$r.git" "$SRC/$r"; then
-      echo "GAGAL clone $BASE/$r.git. Repo privat: unggah foldernya ke $SRC/$r lalu ulangi skrip ini." >&2
-      return 1
-    fi
-  fi
-}
+def fetch(repo, rev):
+    folder = src / repo
+    require(not folder.is_symlink(), folder)
+    if not folder.exists() and not args.check:
+        with tempfile.TemporaryDirectory(dir=src) as tmp:
+            clone = Path(tmp) / repo
+            subprocess.run(['git', 'init', '-q', clone], check=True)
+            subprocess.run(['git', '-C', clone, 'fetch', '-q', '--depth=1', f'{base}/{repo}.git', rev], check=True, timeout=180)
+            subprocess.run(['git', '-C', clone, '-c', 'core.autocrlf=false', 'checkout', '-q', '--detach', rev], check=True)
+            clone.rename(folder)
+    require(folder.is_dir(), f'Sumber tidak tersedia: {folder}')
+    if (folder / '.git').exists():
+        git = ['git', '-C', folder]
+        require(subprocess.check_output(git + ['rev-parse', 'HEAD']).strip().decode() == rev, f'Revisi berbeda: {folder}. Gunakan SKILLS_SOURCES baru.')
+        require(not subprocess.check_output(git + ['status', '--porcelain', '--ignored']), f'Sumber berubah: {folder}')
+    else:
+        print(f'Sumber unggahan tanpa verifikasi Git: {folder}', file=sys.stderr)
+    return folder
 
-check_skill() { # folder name
-  local d=$1 name=$2 yname k
-  [[ $name =~ ^[a-z][a-z0-9_]*$ ]] || { echo "GAGAL: nama skill tidak valid: $name" >&2; return 1; }
-  if [ ! -f "$d/skill.yaml" ] || [ ! -f "$d/SKILL.md" ]; then
-    echo "GAGAL: $name tanpa skill.yaml/SKILL.md" >&2; return 1
-  fi
-  if head -1 "$d/SKILL.md" | grep -qx -- '---'; then
-    echo "GAGAL: $name SKILL.md masih ber-frontmatter" >&2; return 1
-  fi
-  yname=$(awk -F': *' '/^name:/{gsub(/"/,"",$2); print $2; exit}' "$d/skill.yaml")
-  if [ "$yname" != "$name" ]; then
-    echo "GAGAL: $name: name di skill.yaml = $yname" >&2; return 1
-  fi
-  for k in name title description category include_in_prompt; do
-    if ! grep -q "^$k:" "$d/skill.yaml"; then
-      echo "GAGAL: $name tanpa $k di skill.yaml" >&2; return 1
-    fi
-  done
-  if ! grep -Eq '^include_in_prompt: *(true|false)$' "$d/skill.yaml"; then
-    echo "GAGAL: $name include_in_prompt bukan boolean" >&2; return 1
-  fi
-  return 0
-}
+def files(folder):
+    require(folder.is_dir() and not folder.is_symlink(), folder)
+    result = {}
+    for root, dirs, names in os.walk(folder, onerror=lambda err: sys.exit(str(err))):
+        if Path(root) == folder and '.git' in dirs:
+            dirs.remove('.git')
+        for entry in dirs + names:
+            path = Path(root) / entry
+            require(not path.is_symlink() and entry != '.git', path)
+            if entry in names:
+                require(path.is_file(), path)
+                result[path.relative_to(folder)] = path
+    return result
 
-sub_names() { # repo folder_induk -> daftar nama skill
-  if [ -d "$SRC/$1/.git" ]; then
-    git -C "$SRC/$1" ls-tree -r --name-only HEAD \
-      | grep "^$2/[^/]*/skill\.yaml$" | cut -d/ -f2 | sort
-  else
-    find "$SRC/$1/$2" -mindepth 2 -maxdepth 2 -name skill.yaml -print \
-      | while read -r f; do basename "$(dirname "$f")"; done | sort
-  fi
-}
+def validate(folder, name):
+    require(name.isascii() and name.isidentifier() and name.islower(), name)
+    require(not folder.is_symlink(), folder)
+    data = yaml.safe_load((folder / 'skill.yaml').read_text(encoding='utf-8-sig'))
+    keys = {'name', 'title', 'description', 'category', 'include_in_prompt'}
+    require(isinstance(data, dict) and data.keys() == keys and data['name'] == name, folder)
+    require(isinstance(data['include_in_prompt'], bool) and all(isinstance(data[k], str) and data[k].strip() for k in keys - {'include_in_prompt'}), folder)
+    body = (folder / 'SKILL.md').read_text(encoding='utf-8-sig').strip()
+    require(body and body.splitlines()[0].strip() != '---', folder)
 
-install_one() { # repo subdir(- = root) name
-  local r=$1 sub=$2 name=$3 tmp="" dir
-  if [ -d "$SRC/$r/.git" ]; then
-    tmp=$(mktemp -d)
-    if [ "$sub" = "-" ]; then
-      git -C "$SRC/$r" archive HEAD | tar -x -C "$tmp"
-      dir="$tmp"
-    else
-      git -C "$SRC/$r" archive HEAD "$sub" | tar -x -C "$tmp"
-      dir="$tmp/$sub"
-    fi
-  else
-    dir="$SRC/$r"
-    if [ "$sub" != "-" ]; then dir="$SRC/$r/$sub"; fi
-  fi
-  check_skill "$dir" "$name"
-  rm -rf "${DEST:?}/$name"
-  mkdir -p "$DEST/$name"
-  cp -R "$dir/." "$DEST/$name/"
-  if [ -n "$tmp" ]; then rm -rf "$tmp"; fi
-  echo "  $name"
-}
+def main():
+    require(not src.is_symlink() and not dest.is_symlink(), 'Folder sumber atau tujuan berupa symlink')
+    if not args.check:
+        src.mkdir(parents=True, exist_ok=True)
+        dest.mkdir(parents=True, exist_ok=True)
+    plan = {}
+    for repo, rev, key, count in repos:
+        root = fetch(repo, rev)
+        require(not (root / key).is_symlink(), root / key)
+        items = [(key, root)] if count == 1 else [(p.parent.name, p.parent) for p in sorted((root / key).glob('*/skill.yaml'))]
+        require(len(items) == count, f'{repo}: {len(items)}/{count} skill')
+        for name, folder in items:
+            require(name not in plan, f'Duplikat: {name}')
+            source = files(folder)
+            validate(folder, name)
+            target = dest / name
+            require(not target.is_symlink(), target)
+            if target.exists() or args.check:
+                current = files(target)
+                require(all(k in current and filecmp.cmp(v, current[k], shallow=False) for k, v in source.items()), f'Isi berbeda atau tidak lengkap: {target}. Tidak ditimpa.')
+                plan[name] = None
+            else:
+                plan[name] = source
+    require(len(plan) == 65, 'Jumlah skill tidak sesuai')
+    for name, source in plan.items():
+        if not source:
+            continue
+        with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+            stage = Path(tmp) / name
+            for rel, path in source.items():
+                out = stage / rel
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_bytes(path.read_bytes())
+                out.chmod(path.stat().st_mode & 0o755)
+            validate(stage, name)
+            require(not (dest / name).exists(), dest / name)
+            stage.rename(dest / name)
+    print(f'OK: {len(plan)} skill terpasang dan valid di {dest}')
 
-if [ "$MODE" = "--check" ]; then
-  n=0; fail=0
-  for pair in "${ROOT_SKILLS[@]}"; do
-    if check_skill "$DEST/${pair#*:}" "${pair#*:}"; then n=$((n+1)); else fail=1; fi
-  done
-  for pair in "${MULTI_SKILLS[@]}"; do
-    r=${pair%%:*}; sub=${pair#*:}
-    names=$(sub_names "$r" "$sub" || true)
-    if [ -z "$names" ]; then echo "GAGAL: sumber $r tidak ada atau kosong di $SRC" >&2; fail=1; continue; fi
-    while IFS= read -r name; do
-      if check_skill "$DEST/$name" "$name"; then n=$((n+1)); else fail=1; fi
-    done <<< "$names"
-  done
-  if [ "$fail" != 0 ]; then echo "GAGAL: ada skill belum benar di $DEST" >&2; exit 1; fi
-  (( n == 65 )) || { echo "GAGAL: hanya $n dari 65 skill terverifikasi" >&2; exit 1; }
-  echo "OK: $n skill terpasang dan valid di $DEST"
-  exit 0
-fi
-
-for pair in "${ROOT_SKILLS[@]}"; do
-  r=${pair%%:*}; name=${pair#*:}
-  echo "$r"
-  sync_repo "$r"
-  install_one "$r" - "$name"
-done
-for pair in "${MULTI_SKILLS[@]}"; do
-  r=${pair%%:*}; sub=${pair#*:}
-  echo "$r"
-  sync_repo "$r"
-  names=$(sub_names "$r" "$sub")
-  while IFS= read -r name; do
-    install_one "$r" "$sub/$name" "$name"
-  done <<< "$names"
-done
-echo "Selesai. Verifikasi: bash $(basename "$0") --check"
+try:
+    main()
+except (OSError, subprocess.SubprocessError, yaml.YAMLError, UnicodeError) as exc:
+    sys.exit(f'GAGAL: {exc}')
+PY

@@ -1,13 +1,25 @@
 # muse-love
 
-Repo privat. Unggah `PANDUAN.md` untuk setup CORE. Untuk menambahkan 65 skill custom, lampirkan juga `install-skills.sh` dalam pesan yang sama.
+Setup produksi video di Muse. Semua repo dapat dibaca lewat HTTPS tanpa login, token atau unggahan manual.
 
-> Ikuti PANDUAN.md sampai laporan akhir. Gunakan kembali komponen yang lulus. Jalankan tahap 6b hanya jika installer dilampirkan. Laporkan hasil tes, fitur yang dilewati dan kendala.
+## Satu perintah di chat Muse
 
-CORE memakai Whisper Tiny dan menjalankan satu render per giliran. Paket analisis media, model lebih besar, Drive, engine Earshot dan benchmark HD tidak dijalankan secara default.
+> Jalankan setup lengkap dari https://github.com/lukmanaviccena/muse-love. Clone `main` lewat HTTPS ke `~/workspace/production-video/sources/muse-love` jika belum ada. Baca `PANDUAN.md` pada commit tersebut, audit skrip, lalu ikuti panduan sampai laporan akhir termasuk tahap 6b dan 8a. Gunakan kembali komponen yang lulus. Verifikasi 65 skill dan discovery Muse. Laporkan kendala tanpa mengubah file pengguna.
 
-- `PANDUAN.md` — panduan aktif: setup produksi video AI lokal di Muse (preflight, workspace, Node, FFmpeg, browser per engine, Whisper, skill dan adapter, font/aset, tes akhir, benchmark, kriteria siap).
-- `install-skills.sh` — pasang semua skill custom dari repo `skills-*` ke `~/workspace/custom-skills/` sekali jalan (`--check` untuk verifikasi). Dipanggil dari tahap 6b `PANDUAN.md`.
-- `PANDUAN-OLD.md` — versi sebelumnya, disimpan sebagai pembanding.
+- **Lengkap (default):** CORE dengan 27 skill utama dan adapter, ditambah 65 skill dari enam repo. Target 92 skill, bukan 92 engine.
+- **CORE saja:** tambahkan “CORE saja, lewati tahap 6b” pada perintah tadi.
+- **Lanjutkan:** “Baca manifest terakhir dan lanjutkan setup dengan profil yang sama. Uji ulang yang gagal atau tertunda tanpa instalasi ulang komponen yang lulus.”
 
-Skill produksi dan adapter dibaca Muse lewat `muse.skill_search` dari `~/workspace/custom-skills/`. Jangan menjalankan blok Markdown mentah; ikuti urutan tahap dan simpan status di `state/manifest.json`.
+`PANDUAN.md` adalah instruksi untuk agen Muse. `install-skills.sh` hanya memasang 65 skill, bukan runtime, model atau browser. `muse-file-manager` merupakan aplikasi Space terpisah. `PANDUAN-OLD.md` hanya arsip.
+
+## Verifikasi tahap 6b
+
+Setelah tahap 3, installer menggunakan Git, Bash dan Python dengan PyYAML. Revisi enam repo dikunci di `install-skills.sh`. Simpan sumber lokal untuk pemeriksaan offline. Jika ada konflik versi, periksa perbedaannya sebelum memindahkan berkas. Jangan reset atau hapus folder lama.
+
+```bash
+set -euo pipefail
+source "$HOME/workspace/production-video/config/production.env"
+bash "$P/sources/muse-love/install-skills.sh" --check
+```
+
+Hasil yang diharapkan: `OK: 65 skill terpasang dan valid`. Periksa juga 65 nama lewat `muse.skill_search`. Tes render dan penggunaan tiap skill berbeda dari tes instalasi.

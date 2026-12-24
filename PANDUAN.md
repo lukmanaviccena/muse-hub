@@ -4,7 +4,7 @@
 
 Ini runbook untuk agent dengan Bash dan akses file, bukan skrip yang berjalan saat diunggah. Kerjakan setelah ada perintah eksplisit. Satu instruksi pengguna memulai seluruh proses. Baca sampai akhir dahulu. Buat sendiri file pendukung di VM. Jalankan tahap dalam urutan tertulis, bukan dengan mengeksekusi Markdown mentah. Tiap blok perintah dijalankan di Bash terpisah; simpan status keluar dan log per tahap. Jika prasyarat gagal, lanjutkan tahap independen dan laporkan yang tertunda. Pasang browser rendering resmi yang dipin oleh masing-masing engine di workspace sesuai tahap 4. Jangan gunakan atau ubah browser internal Muse. Patuhi izin eksekusi dan jaringan platform. Jangan minta pengguna menyalin blok terminal. Tujuan: lingkungan siap menerima brief apa pun, bukan menentukan gaya atau format produksi.
 
-- **CORE:** jalankan tahap 1–8 termasuk 8a. Pertahankan Remotion dan HyperFrames beserta browser masing-masing, FFmpeg, Whisper Tiny, 10 keluarga font, Kenney, sintesis lokal, 27 skill utama dan adapter, manifest serta semua tes dasar. Tahap 6b aktif hanya dengan lampiran installer atau permintaan eksplisit. Tahap 8b hanya atas permintaan.
+- **CORE:** jalankan tahap 1–8 termasuk 8a. Pertahankan Remotion dan HyperFrames beserta browser masing-masing, FFmpeg, Whisper Tiny, 10 keluarga font, Kenney, sintesis lokal, 27 skill utama dan adapter, manifest serta semua tes dasar. Setup lengkap (default) mencakup tahap 6b tanpa lampiran. Jika diminta “CORE saja”, lewati 6b. Simpan pilihan di manifest dan pertahankan saat resume kecuali pengguna mengubahnya. Tahap 8b hanya atas permintaan.
 - **Sesuai kebutuhan:** lewati bagian opsional tanpa mengunduh, membuka konektor atau menguji layanan jika tidak diperlukan. Catat LEWATI beserta alasan, bukan PASS atau TERTUNDA. Saat melanjutkan setup, jangan mengaktifkan bagian yang dilewati kecuali diminta.
 - **Gunakan versi yang sudah berfungsi.** Periksa kompatibilitas, integritas dan hasil tes lokal terlebih dahulu. Jangan mencari versi terbaru, memasang ulang, menghapus paket lama atau memperbarui komponen yang lulus. Untuk instalasi baru pilih versi stabil kompatibel dari sumber resmi. Simpan versi, revisi, checksum dan lockfile. Gunakan kembali saat resume.
 - Perbaiki hanya komponen yang hilang, gagal, tidak kompatibel atau tidak aman. Untuk perbaikan atau pembaruan yang diminta, uji versi pengganti di staging terpisah sebelum mengalihkan wrapper. Simpan konfigurasi sebelumnya untuk rollback. Jangan mengubah dependency project lama tanpa izin.
@@ -365,11 +365,27 @@ include_in_prompt: true
 
 Cari video_production dan setiap adapter dengan muse.skill_search. Cocokkan nama dan lokasi, pisahkan jumlah ditulis dari jumlah ditemukan. Jika belum muncul, periksa template, discovery dan sesi baru sesuai dokumentasi. Jangan restart VM sendiri. Jika ada sumber hilang, laporkan per nama, jangan membuat adapter kosong. Jika tahap 6b aktif, ulangi pencarian untuk 65 skill custom.
 
-## 6b. 65 skill custom (opsional)
+## 6b. 65 skill custom (setup lengkap)
 
-Tanpa lampiran `install-skills.sh` dan tanpa permintaan memasang skill custom, tandai tahap ini LEWATI dan langsung lanjut tahap 7. Jangan meminta file tambahan. Jika pengguna meminta tahap 6b tetapi skrip tidak tersedia di lampiran atau workspace, tandai TERTUNDA dan minta skrip. Jika pengguna meminta melewati 6b, hormati meskipun skrip dilampirkan.
+Untuk CORE saja, catat LEWATI dan lanjut tahap 7. Untuk setup lengkap, gunakan repo publik tanpa token atau lampiran. Tahap ini memerlukan Git, Bash dan Python dengan PyYAML dari tahap 3. Jika jaringan atau izin tidak tersedia, catat TERTUNDA dan lanjutkan tahap independen.
 
-Repo `muse-love` privat. Jangan clone atau meminta token. Untuk instalasi baru, buat `$P/sources/muse-love/`, salin skrip lampiran dengan akhir baris LF, lalu periksa isinya. Jika sebelumnya PASS, jalankan hanya `--check` dan discovery, bukan instalasi. Periksa konflik dan perubahan lokal di folder sumber dan tujuan sebelum instalasi karena skrip bisa mengganti isinya. Jangan menimpa perubahan pengguna.
+Gunakan salinan panduan dan installer dari commit yang sama. Jika belum ada, ambil repo ke folder berikut. Jangan menimpa folder lama, menjalankan skrip dari halaman web atau melakukan pull saat resume.
+
+```bash
+set -euo pipefail
+source "$HOME/workspace/production-video/config/production.env"
+repo="$P/sources/muse-love"
+url=https://github.com/lukmanaviccena/muse-love.git
+[[ ! -L "$repo" ]]
+if [[ ! -e "$repo" ]]; then
+  GIT_TERMINAL_PROMPT=0 git clone --depth 1 --branch main "$url" "$repo"
+fi
+[[ -d "$repo/.git" && "$(git -C "$repo" remote get-url origin)" == "$url" ]]
+git -C "$repo" diff --quiet HEAD -- PANDUAN.md install-skills.sh
+git -C "$repo" rev-parse HEAD
+```
+
+Cocokkan commit dengan sumber panduan dan manifest. Jika berbeda, hentikan 6b sampai revisi diselaraskan. Periksa isi installer sebelum dijalankan. Catat revisi repo di manifest. Periksa nama skill sistem agar tidak terjadi bentrok.
 
 | Repo | Skill yang dipasang |
 |---|---|
@@ -380,7 +396,7 @@ Repo `muse-love` privat. Jangan clone atau meminta token. Untuk instalasi baru, 
 | skills-youtube-agent | yt_audit sampai yt_viral (11) |
 | skills-remotion-video | remotion_* pustaka brief (50) |
 
-Total 65 skill, semuanya `include_in_prompt: false`. Jalankan setelah tahap 3 lulus, sebelum tahap 8.
+Total 65 skill. Pertahankan metadata sumber: `kuis_anak` dan `motion_graphics_explainer` memakai `include_in_prompt: true`, 63 lainnya `false`. Jika sebelumnya PASS, jalankan hanya `--check` dan discovery. Jika folder skill hilang, jalankan installer kembali.
 
 ```bash
 set -euo pipefail
@@ -390,8 +406,8 @@ bash "$P/sources/muse-love/install-skills.sh"
 bash "$P/sources/muse-love/install-skills.sh" --check
 ```
 
-- Skrip menarik tiap repo ke `$P/sources/<repo>`, mengarsipkan commit HEAD (tanpa `.git` dan tanpa file kerja), lalu menaruhnya di `$HOME/workspace/custom-skills/<nama>/`. Skill lama bernama sama diganti; skill lain tidak disentuh. Jika salah satu repo skill tidak bisa diakses, ekstrak unggahan pengguna tanpa `.git` langsung ke `$P/sources/<repo>/` lalu ulangi. Skrip memakai folder tersebut tanpa mengunduh atau memperbaruinya.
-- `--check` memeriksa `skill.yaml` lima kunci, `name` sama dengan folder, dan `SKILL.md` tanpa frontmatter, lalu mencetak `OK: 65 skill terpasang dan valid`. Tandai PASS hanya pada keluaran itu.
+- Installer mengambil enam commit terkunci via HTTPS di `$P/sources/`. Semua sumber diperiksa sebelum pemasangan. Folder tujuan yang cocok dilewati, yang berbeda tidak ditimpa. Laporkan konflik dan minta persetujuan sebelum memindahkan perubahan lokal. Jika cache sumber berbeda, gunakan `SKILLS_SOURCES` baru untuk instalasi dan verifikasi, lalu simpan lokasinya di manifest. Jangan menghapus cache lama. Folder tanpa `.git` hanya boleh digunakan untuk unggahan tepercaya yang diverifikasi terpisah.
+- `--check` bekerja tanpa jaringan dan memerlukan sumber lokal. Cek lima kunci YAML, nama, boolean, isi `SKILL.md` dan kecocokan file dengan sumber. Wajib ada `OK: 65 skill terpasang dan valid`. Verifikasi terpisah lewat `muse.skill_search` (65/65). Jangan klaim setup lengkap bila salah satu gagal.
 - Jangan menjalankan `npm install`, mengunduh font, atau menyentuh `$P/sources/*` dari dalam folder skill. Hasil kerja per video tetap di `$P/projects/<slug>/`.
 - Bila Muse menolak nama skill karena bentrok dengan skill sistem, laporkan namanya dan jangan menimpa; ubah nama folder dan `name` hanya bila pengguna setuju.
 - Skill referensi lain (ffmpeg_skill, openai_whisper, hyperframes*, remotion*, earshot) tetap dibuat di tahap 6 dan 7; adapter earshot tidak memerlukan instalasi engine.
