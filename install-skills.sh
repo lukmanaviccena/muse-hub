@@ -32,6 +32,7 @@ pending = state / 'pending.json'
 repos = [
     ('skills-kuis-anak', '2848b93870c01196ec55f2b5d13be348186eeccb', 'kuis_anak', 'ef8e3d40d12345039f2d1d27f640aab96084e89a45dc702181fa61eb8e99fe8d'),
     ('skills-motion-graphics-explainer', 'a96fc92bff9d6d45192a9c66f45e02a864d85275', 'motion_graphics_explainer', 'be21504bf7322cbc7945de4175a167753cc8eac9e9be6dd73e7f3dd64e60e8dc'),
+    ('skills-motion-reels-studio', '2f030a26482f9ff49d2dc25cbb7e9ea97d09a84a', 'motion_reels_studio', 'e1808a676d872edc6959ae2700896b75f6a2bf0862af13ee436710be5499d71b'),
     ('skills-threejs-story-short', '25d738c36f81ab17a5d907aa8451e2326c5631a3', 'threejs_story_short', '151a6884e053cd25babead5416c26af5087e513dc6cf13e22e39d7b260fad734'),
     ('skills-vscode-lyric-studio', 'ff4ca8408e0813808e45107f4530f944a13cba33', 'vscode_lyric_studio', 'a20d091f25494c8f6e827e84530ed5f231a23b98052986d2f3f12ded5e52aaca'),
     ('skills-youtube-agent', 'e9f2cb948efec150ee515257850d954027d51439', 'skills', 'f7afe0767aa4496cd374b5eb2537737e5b4d1aea658732661d2dd39c150e9422'),
@@ -104,6 +105,8 @@ legacy = {
     'yt_shorts': '34a9e3c19c830507db4cda3266945f32b286cf028d01286192d7d7056fd799e2',
     'yt_viral': '6a6937bfcf493e5da0ac5fc6dd0bdc026de83770719683e097a008be4b1995b2',
 }
+
+added = {'remotion_video', 'motion_reels_studio'}
 
 def require(ok, message):
     if not ok:
@@ -181,7 +184,7 @@ def packages():
         for name, folder in items:
             validate(folder, name)
             result[name] = (folder, digest(folder, git=(folder / '.git').is_dir()))
-    require(set(result) == {n for n in legacy if not n.startswith('remotion_')} | {'remotion_video'}, 'Daftar skill berbeda')
+    require(set(result) == {n for n in legacy if not n.startswith('remotion_')} | added, 'Daftar skill berbeda')
     package = result['remotion_video'][0]
     ids = [p.stem for p in package.glob('presets/*/*.md')]
     require(len(ids) == 50 and set(ids) == legacy.keys() - result.keys(), 'ID preset berbeda')
@@ -230,7 +233,7 @@ def restore(record):
     run = transaction(record['id'])
     moves = []
     for name, (old, new) in record['changes'].items():
-        require(name in legacy or name == 'remotion_video', name)
+        require(name in legacy or name in added, name)
         target = dest / name
         backup, staged = run / 'before' / name, run / 'after' / name
         actual = current(target), current(backup), current(staged)
@@ -265,7 +268,7 @@ def run():
         record = read(transaction(label) / 'record.json')
         require(record['id'] == label, label)
         for name, (_, new) in record['changes'].items():
-            require(name in legacy or name == 'remotion_video', name)
+            require(name in legacy or name in added, name)
             require(current(dest / name) == new, f'Konflik rollback: {name}')
         restore(record)
         return report('OK: rollback', backup=label)
@@ -288,7 +291,7 @@ def run():
         raise SystemExit(1)
     if mode == 'plan-upgrade':
         return report('Rencana tanpa perubahan skill', **plan)
-    ok = 'OK: 16 skill terpasang dan valid'
+    ok = f'OK: {len(wanted)} skill terpasang dan valid'
     if mode == 'check':
         return report(ok, skills=sorted(wanted))
     data = dict(skills=wanted, revisions={r: rev for r, rev, _, _ in repos}, backup=previous.get('backup'))

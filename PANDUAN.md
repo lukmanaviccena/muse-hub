@@ -396,12 +396,13 @@ Cocokkan commit dengan sumber panduan dan manifest. Jika berbeda, hentikan 6b sa
 |---|---|
 | skills-kuis-anak | kuis_anak (1) |
 | skills-motion-graphics-explainer | motion_graphics_explainer (1) |
+| skills-motion-reels-studio | motion_reels_studio (1) |
 | skills-threejs-story-short | threejs_story_short (1) |
 | skills-vscode-lyric-studio | vscode_lyric_studio (1) |
 | skills-youtube-agent | yt_audit sampai yt_viral (11) |
 | skills-remotion-video | `remotion_video` (1 skill, 50 preset) |
 
-Target 16 skill custom, 43 bersama CORE. Cari `remotion_video` lalu cocokkan nama lama di `catalog.md`. Pertahankan metadata sumber: `kuis_anak` dan `motion_graphics_explainer` memakai `include_in_prompt: true`, sisanya `false`. Saat resume, pulihkan `MUSE_RELEASE` dari path rilis terverifikasi di manifest sebelum kedua blok tahap 6b. Jika sebelumnya PASS, tetapkan `MUSE_CHECK_ONLY=1` agar hanya menjalankan `--check` dan discovery. Jika folder skill hilang, jalankan installer kembali dengan `MUSE_CHECK_ONLY=0`.
+Target 17 skill custom, 44 bersama CORE. Cari `remotion_video` lalu cocokkan nama lama di `catalog.md`. Pertahankan metadata sumber: `kuis_anak` dan `motion_graphics_explainer` memakai `include_in_prompt: true`, sisanya `false`. Saat resume, pulihkan `MUSE_RELEASE` dari path rilis terverifikasi di manifest sebelum kedua blok tahap 6b. Jika sebelumnya PASS, tetapkan `MUSE_CHECK_ONLY=1` agar hanya menjalankan `--check` dan discovery. Jika folder skill hilang, jalankan installer kembali dengan `MUSE_CHECK_ONLY=0`.
 
 ```bash
 set -euo pipefail
@@ -411,8 +412,8 @@ if [[ "${MUSE_CHECK_ONLY:-0}" != 1 ]]; then bash "$installer"; fi
 bash "$installer" --check
 ```
 
-- Installer mengambil enam commit terkunci lewat HTTPS ke `$P/sources/<repo>-<sha>`. Cache lama tetap utuh. Cocokkan HEAD, checksum semua berkas termasuk template dan pemberitahuan lisensi, metadata YAML dan 50 ID preset. Jangan mengedit cache. Jika rusak, pilih SKILLS_SOURCES kosong dan catat lokasinya untuk semua pemanggilan berikutnya.
-- `--check` memerlukan cache, tanpa unduhan. Harapkan `OK: 16 skill terpasang dan valid`. File tambahan, termasuk cache Python di dalam skill, dianggap perubahan. Gunakan python -B. Jangan membersihkan konflik otomatis. Verifikasi setiap nama lewat muse.skill_search, bukan hanya hasil installer.
+- Installer mengambil tujuh commit terkunci lewat HTTPS ke `$P/sources/<repo>-<sha>`. Cache lama tetap utuh. Cocokkan HEAD, checksum semua berkas termasuk template dan pemberitahuan lisensi, metadata YAML dan 50 ID preset. Jangan mengedit cache. Jika rusak, pilih SKILLS_SOURCES kosong dan catat lokasinya untuk semua pemanggilan berikutnya.
+- `--check` memerlukan cache, tanpa unduhan. Harapkan `OK: 17 skill terpasang dan valid`. File tambahan, termasuk cache Python di dalam skill, dianggap perubahan. Gunakan python -B. Jangan membersihkan konflik otomatis. Verifikasi setiap nama lewat muse.skill_search, bukan hanya hasil installer.
 - Jangan menjalankan `npm install`, mengunduh font, atau menyentuh `$P/sources/*` dari dalam folder skill. Hasil kerja per video tetap di `$P/projects/<slug>/`.
 - Bila Muse menolak nama skill karena bentrok dengan skill sistem, laporkan namanya dan jangan menimpa; ubah nama folder dan `name` hanya bila pengguna setuju.
 - Skill referensi lain (ffmpeg_skill, openai_whisper, hyperframes*, remotion*, earshot) tetap dibuat di tahap 6 dan 7; adapter earshot tidak memerlukan instalasi engine.
@@ -427,7 +428,7 @@ source "$HOME/workspace/production-video/config/production.env"
 bash install-skills.sh --plan-upgrade --json
 ```
 
-Rencana boleh mengisi cache, tidak memindahkan skill. Versi lama: 65 custom, 92 bersama CORE. Untuk instalasi pin lama yang utuh, harapkan 15 pembaruan, 1 tambahan dan 50 folder Remotion diarsipkan. Periksa daftar, konflik, RAM dan disk. Minta izin eksplisit atas daftar pemindahan sebelum `bash install-skills.sh --upgrade`. Jika konflik, simpan salinan pengguna terpisah dan berhenti untuk keputusan pemilik. Folder lain, runtime dan project tidak termasuk migrasi.
+Rencana boleh mengisi cache, tidak memindahkan skill. Dari rilis 425bd12 yang utuh (16 custom), hanya motion_reels_studio yang ditambahkan. Gunakan --upgrade setelah persetujuan agar penambahan dapat di-rollback. Rilis sebelumnya mungkin juga memperbarui skill lain. Versi lama: 65 custom, 92 bersama CORE. Untuk instalasi pin lama yang utuh, harapkan 15 pembaruan, 2 tambahan dan 50 folder Remotion diarsipkan. Periksa daftar, konflik, RAM dan disk. Minta izin eksplisit atas daftar pemindahan sebelum `bash install-skills.sh --upgrade`. Jika konflik, simpan salinan pengguna terpisah dan berhenti untuk keputusan pemilik. Folder lain, runtime dan project tidak termasuk migrasi.
 
 Manifest, kunci proses, jurnal dan backup ada di `~/workspace/.custom-skills-muse/` di samping tujuan. Jangan hapus, pindah atau ubah berkas ini. Jalankan `bash install-skills.sh --check --json` dan ulangi discovery. Catat commit aktif, lokasi installer, revisi skill, backup dan hasil di manifest setup setelah lulus. Jangan menjalankan installer publik lama saat resume.
 
@@ -439,6 +440,7 @@ Jika ada jurnal terputus atau pengguna meminta pemulihan, jalankan `bash install
 |---|---|
 | kuis_anak | 1080×1920, 30 fps, countdown 90 frame |
 | motion_graphics_explainer | Canvas 1280×720 atau vertikal 720×1280, 24 fps. Remotion dan HyperFrames sesuai brief |
+| motion_reels_studio | Reels 2D 720×1280, 24 fps. Pillow, NumPy dan FFmpeg CORE, satu worker tanpa browser |
 | threejs_story_short dan vscode_lyric_studio | 720×1280, 24 fps, SwiftShader |
 | remotion_video | 720p sesuai rasio, 24 fps. Baca WAJIBBACA.md, katalog dan hanya preset terpilih |
 | yt_* | Data lokal dan analisis teks, tanpa render |
@@ -641,7 +643,7 @@ Setelah tes dasar lulus dan MemAvailable stabil minimal 2 GiB, buat variasi proj
 
 ### 8c. Verifikasi integrasi custom
 
-Pada setup lengkap, cocokkan daftar dari --check --json dengan 16 hasil pencarian Muse dan laporkan terpisah dari 27 CORE. Periksa katalog 50 preset dan lima kategori. Bila pengguna meminta uji produksi, ambil folder contoh yang dipilih dari revisi yang sama. Uji helper YouTube offline, still Kuis, preview Three.js dan VSCode, satu preset Remotion serta preview Motion. Pastikan bahan dan izin lengkap. Untuk uji panjang Motion, hentikan satu render uji setelah checkpoint valid, lanjutkan, cocokkan durasi, frame dan audio. Tanpa bukti, laporkan BELUM DIUJI, bukan PASS.
+Pada setup lengkap, cocokkan daftar dari --check --json dengan 17 hasil pencarian Muse dan laporkan terpisah dari 27 CORE. Periksa katalog 50 preset dan lima kategori. Bila pengguna meminta uji produksi, ambil folder contoh yang dipilih dari revisi yang sama. Uji helper YouTube offline, still Kuis, preview Three.js dan VSCode, satu preset Remotion, preview Motion Graphics dan demo Motion Reels dengan `python -B check.py --render` memakai Python CORE dari folder skill. Pastikan bahan dan izin lengkap. Untuk uji panjang Motion, hentikan satu render uji setelah checkpoint valid, lanjutkan, cocokkan durasi, frame dan audio. Tanpa bukti, laporkan BELUM DIUJI, bukan PASS.
 
 ## 9. Laporan akhir
 

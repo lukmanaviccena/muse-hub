@@ -24,13 +24,14 @@ Siapkan Muse sekali untuk membuat video dan menganalisis konten YouTube. Runtime
 
 ## Kemampuan dan target verifikasi
 
-Target **43 skill** setelah setup lengkap. Hitung hasil pencarian Muse, bukan hanya jumlah folder. Kelulusan instalasi tidak menjamin render berhasil di VM.
+Target **44 skill** (27 CORE dan 17 custom dari tujuh repo) setelah setup lengkap. Hitung hasil pencarian Muse, bukan hanya jumlah folder. Kelulusan instalasi tidak menjamin render berhasil di VM.
 
 | Grup | Jumlah | Fungsi |
 |---|---:|---|
 | CORE | 27 | Produksi, render, transkripsi dan panduan alat |
 | kuis_anak | 1 | Kuis vertikal 1080×1920, 30 fps |
 | motion_graphics_explainer | 1 | Canvas, Remotion, HyperFrames, vertikal atau perbandingan |
+| motion_reels_studio | 1 | Reels 2D dengan caption per kata, Python CPU tanpa browser |
 | threejs_story_short | 1 | Cerita 3D per shot, SwiftShader |
 | vscode_lyric_studio | 1 | Tipografi lirik dari audio dan teks pengguna |
 | remotion_video | 1 | [50 preset kreatif](https://github.com/lukmanaviccena/skills-remotion-video/blob/91bd8e140d27f4fb2efd44fb0372dc8d378e4ec5/custom-skills/remotion_video/catalog.md) dalam lima kategori, bukan 50 renderer |
@@ -48,7 +49,7 @@ yt_audit, yt_chapters, yt_comment, yt_edit, yt_package, yt_plan, yt_retention, y
 
 ## Produksi dan contoh
 
-Mulai dari [enam contoh](examples/README.md). Profil umum 1280×720 atau 720×1280 pada 24 fps, maksimal 30 fps. Gunakan satu worker. Jalankan Whisper, browser dan encoding berat bergantian. Sebelum produksi, periksa batas RAM efektif termasuk cgroup, swap dan disk sesuai panduan. Sisakan minimal 5 GiB disk. Project di `~/workspace/production-video/projects/<slug>/`, hasil di `~/workspace/your_files/<slug>/`.
+Mulai dari [tujuh contoh](examples/README.md). Profil umum 1280×720 atau 720×1280 pada 24 fps, maksimal 30 fps. Gunakan satu worker. Jalankan Whisper, browser dan encoding berat bergantian. Sebelum produksi, periksa batas RAM efektif termasuk cgroup, swap dan disk sesuai panduan. Sisakan minimal 5 GiB disk. Project di `~/workspace/production-video/projects/<slug>/`, hasil di `~/workspace/your_files/<slug>/`.
 
 ## Installer tahap 6b
 
@@ -57,7 +58,7 @@ Jalankan dari folder rilis yang diperiksa, dengan Bash, Git, Python 3.10+ dan Py
 | Perintah | Hasil |
 |---|---|
 | `bash install-skills.sh` | Pasang yang hilang. Tolak konflik dan migrasi implisit. |
-| `bash install-skills.sh --check` | Verifikasi offline terhadap cache. Harapkan OK: 16 skill terpasang dan valid. |
+| `bash install-skills.sh --check` | Verifikasi offline terhadap cache. Harapkan OK: 17 skill terpasang dan valid. |
 | `bash install-skills.sh --plan-upgrade` | Isi cache bila perlu, tampilkan tambahan, pembaruan, arsip dan konflik. |
 | `bash install-skills.sh --upgrade` | Setelah rencana disetujui, simpan backup lalu aktifkan revisi baru. |
 | `bash install-skills.sh --rollback` | Pulihkan upgrade terakhir atau transaksi terputus. Tidak menghapus perubahan lokal. |
@@ -66,7 +67,7 @@ Tambahkan `--json` untuk laporan mesin. Jalankan --check lalu cari semua nama le
 
 - Cache berdasarkan SHA di `$P/sources`. Tujuan default `~/workspace/custom-skills`. Manifest, jurnal dan backup di sebelahnya, dalam `.custom-skills-muse`. Pertahankan sampai rollback tidak diperlukan lagi.
 - Override: SKILLS_SOURCES untuk cache, SKILLS_DEST untuk tujuan, SKILLS_BASE_URL untuk mirror HTTPS tepercaya atau file://. Gunakan nilai yang sama saat memeriksa atau memulihkan instalasi.
-- Tanpa Git di mesin tujuan: siapkan ekspor bersih git archive dari enam SHA di installer, masing-masing dalam SKILLS_SOURCES/<nama-repo>. Gunakan --local pada instalasi dan --local --check untuk verifikasi. Checksum harus sama, tanpa .git atau file tambahan.
+- Tanpa Git di mesin tujuan: siapkan ekspor bersih git archive dari tujuh SHA di installer, masing-masing dalam SKILLS_SOURCES/<nama-repo>. Gunakan --local pada instalasi dan --local --check untuk verifikasi. Checksum harus sama, tanpa .git atau file tambahan.
 - Konflik: hentikan produksi, simpan salinan kerja dan bandingkan file. Jangan paksa reset. Jika jurnal terputus, periksa lalu gunakan --rollback. Jika discovery belum lengkap, periksa nama, metadata dan sesi Muse.
 
 ## Hak penggunaan

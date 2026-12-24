@@ -21,8 +21,27 @@ seed() {
 }
 export SKILLS_BASE_URL=${SKILLS_BASE_URL:-https://github.com/lukmanaviccena}
 installer >/dev/null
-installer --check | grep -q 'OK: 16'
+installer --check | grep -q 'OK: 17'
 installer >/dev/null
+mv "$SKILLS_DEST/motion_reels_studio" "$root/reels"
+python3 - "$root/.custom-muse/manifest.json" <<'PY'
+import json, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+data = json.loads(path.read_text())
+del data['skills']['motion_reels_studio'], data['revisions']['skills-motion-reels-studio']
+path.write_text(json.dumps(data))
+PY
+installer --plan-upgrade | python3 -c 'import json,sys; p=json.load(sys.stdin); assert p["install"]==["motion_reels_studio"] and not any(p[k] for k in ("update","archive","conflicts"))'
+installer --upgrade >/dev/null
+installer --check >/dev/null
+echo keep > "$SKILLS_DEST/motion_reels_studio/mine"
+reject --rollback
+mv "$SKILLS_DEST/motion_reels_studio/mine" "$root/mine-reels"
+installer --rollback
+test ! -e "$SKILLS_DEST/motion_reels_studio"
+installer >/dev/null
+installer --check >/dev/null
 mv "$SKILLS_DEST" "$root/clean"
 export SKILLS_DEST="$root/legacy"
 mkdir "$SKILLS_DEST"
@@ -40,7 +59,7 @@ export SKILLS_BASE_URL=https://offline.invalid
 reject --check
 reject
 installer --plan-upgrade > "$root/plan"
-python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert len(p["archive"])==50 and len(p["update"])==15 and p["install"]==["remotion_video"]' "$root/plan"
+python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert len(p["archive"])==50 and len(p["update"])==15 and p["install"]==["motion_reels_studio","remotion_video"]' "$root/plan"
 count 65
 echo keep > "$SKILLS_DEST/kuis_anak/mine"
 reject --upgrade
@@ -48,7 +67,7 @@ count 65
 mv "$SKILLS_DEST/kuis_anak/mine" "$root/mine"
 installer --upgrade >/dev/null
 installer --check >/dev/null
-count 16
+count 17
 mkdir "$SKILLS_DEST/remotion_berita_ringkas"
 reject --check
 rmdir "$SKILLS_DEST/remotion_berita_ringkas"

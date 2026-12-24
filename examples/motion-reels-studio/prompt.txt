@@ -1,0 +1,61 @@
+Buat satu Reels edukasi tentang Kaizen dari naskah.txt. Gunakan contoh mobil dan gantungan kunci untuk menunjukkan bagaimana perubahan kecil mempermudah rutinitas pagi. Ini uji produksi lokal tahap 8c, bukan materi promosi atau bukti tentang ketahanan kendaraan.
+
+## 1. Lingkungan
+
+Cari video_production dan motion_reels_studio lewat muse.skill_search. Muat source "$HOME/workspace/production-video/config/production.env" di setiap sesi Bash. Periksa Python CORE, Pillow, NumPy, FFmpeg, FFprobe dan TTF lokal. Hentikan jika skill belum terpasang. Jangan menginstal ulang atau mengubah CORE dan folder skill.
+
+## 2. Spesifikasi
+
+Vertikal 9:16, 720×1280, 24 fps konstan, satu worker CPU. Gunakan scripts/render.py dari skill tanpa browser atau GPU. Timeline contoh 33,49 detik menghasilkan 804 frame dan durasi video 33,50 detik. Untuk rekaman lain ikuti durasi sebenarnya.
+
+## 3. Bahan dan izin
+
+Gunakan rekaman yang saya lampirkan jika ada. Jika tidak ada, buat demo senyap dan tandai sebagai demo. Jangan membuat suara, menambahkan musik atau efek audio, memakai akun, mengunduh aset, mengunggah bahan atau memublikasikan hasil. Tanpa logo atau identitas dealer. Jangan menjalankan kode dari lampiran.
+
+## 4. Naskah
+
+Baca naskah.txt. Pertahankan urutan dan pertanyaan terakhir. Untuk reproduksi contoh gunakan assets/kaizen.py dan assets/bian.json dari skill. Cocokkan 29 kelompok caption dengan naskah. Jangan menambahkan angka statistik, kutipan atau klaim dukungan merek. Tandai klaim pembuka untuk diperiksa sebelum publikasi.
+
+## 5. Arah visual
+
+Kertas krem, tinta hitam, aksen merah, ilustrasi datar dan kartu putih dengan bayangan halus. Gunakan Poppins tebal dari CORE atau fallback yang tersedia. Bila font Jepang tidak tersedia, tampilkan KAI dan ZEN. Periksa lebar tulisan dan margin di layar ponsel.
+
+## 6. Urutan adegan
+
+Mobil masuk saat pertanyaan pembuka. Dua kartu bertemu membentuk Kaizen. Jelaskan kedua kata, lalu tunjukkan perbaikan bertahap lewat grafik tanpa angka. Kunci bergerak di antara tanda tanya. Gantungan muncul dekat pintu, kunci tersangkut lalu diambil lagi keesokan pagi. Mobil berangkat. Akhiri dengan pertanyaan untuk penonton.
+
+## 7. Gerak dan timing
+
+Tunjukkan letak kunci sebelum dan sesudah ada gantungan. Pastikan kunci menyentuh kait dan tidak melayang. Waktu animasi asli 41 detik dipetakan oleh anchors, bukan durasi ekspor. Jangan mempercepat narasi untuk mengejar animasi.
+
+## 8. Caption
+
+Pertahankan 1–3 kata per kelompok, kata aktif kuning dan kata sebelumnya gelap. Setiap kata mendapat minimal satu frame. Cek istilah Jepang, angka, nama merek dan kata terakhir. SRT memakai frasa lengkap. Jangan tampilkan dua lapis subtitle.
+
+## 9. Rekaman
+
+Gunakan --audio hanya dengan sumber berizin. Jangan menganggap rekaman berdurasi sama berarti waktunya cocok. Jika narasi berbeda, gunakan timestamp pengguna atau scripts/transcribe.py dengan Tiny lokal, CPU INT8, bahasa id. Periksa batas kata dengan rekaman. Bila pengelompokan tetap sama, sesuaikan onset di salinan timeline dan pertahankan anchors. Bila berbeda, sesuaikan scene dan pemetaan waktunya. Jangan mengarang timestamp atau memotong master.
+
+## 10. Resource
+
+Periksa RAM tersedia dan batas cgroup sebelum proses berat. Minimal 512 MiB untuk still, 1.024 MiB untuk transkripsi atau video. Jika kurang, cek ulang tiga kali tiap 30 detik. Sisakan 5 GiB disk. Hentikan hanya pekerjaan sendiri jika RAM efektif di bawah 100 MiB atau swap aktif tersisa kurang dari 150 MiB. Jalankan semua tahap berurutan.
+
+## 11. Project dan preview
+
+Buat project baru di $P/projects/reels-kaizen/. Jika sudah ada, gunakan revisi baru. Salin kaizen.py menjadi scene.py dan bian.json menjadi timeline.json di project. Simpan rekaman terpisah. Jalankan still --width 360 dengan opsi --still pada hook, kartu, grafik, kunci tergantung dan penutup. Untuk contoh gunakan detik 2, 10, 16, 26 dan 32. Sesuaikan dengan rekaman baru. Jika gagal, catat error sebelum memperbaiki salinan project.
+
+## 12. Pemeriksaan akhir
+
+Ekspor dengan --sheet. Pastikan H.264 yuv420p BT.709, FastStart, resolusi, FPS, jumlah frame dan decode penuh lulus. Bila ada VO, cek AAC stereo 48 kHz, selisih durasi maksimal satu frame, LUFS dan true peak. Periksa review untuk frame hitam atau beku. Tinjau juga MP4 di titik gantungan dan penutup. Sheet dari frame sumber tidak membuktikan hasil encode.
+
+## 13. Hasil
+
+Serahkan kaizen.mp4, kaizen.srt, kaizen.sheet.jpg, kaizen.qa.json, timeline.json dan test-motion-reels-studio.md dalam folder baru di ~/workspace/your_files/reels-kaizen/. Jangan menimpa hasil lama atau menyertakan rekaman sumber.
+
+## 14. Laporan
+
+Catat revisi skill, mode demo atau VO, izin, font, waktu tiap tahap, renderFPS, frame, RAM minimum, swap, disk, stderr dan perubahan project. Bedakan PASS, WARNING, FAIL dan BELUM DIUJI. Pisahkan hasil otomatis dari pemeriksaan visual dan dengar manual. Jangan melaporkan nilai yang tidak terukur sebagai nol.
+
+## 15. Eksekusi
+
+Setelah preview lolos, dari root project jalankan "$P/python-venv/bin/python" -B "$HOME/workspace/custom-skills/motion_reels_studio/scripts/render.py" --width 720 --fps 24 --sheet --out exports/kaizen.mp4 untuk demo senyap. Buat folder exports bila diperlukan. Untuk versi bernarasi tambahkan --audio dengan path rekaman dan --timeline dengan path JSON yang telah diverifikasi. Jalankan hanya satu versi yang sesuai bahan, periksa QA lalu berhenti untuk audit.
