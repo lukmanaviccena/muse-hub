@@ -1,0 +1,81 @@
+Buat video animasi pendek berjudul “Semua Berhenti” dari naskah.txt dan rekaman narasi yang saya lampirkan. Ini cerita fiksi di persimpangan kota tahun 1920-an. Gunakan bahasa Indonesia, tanpa musik dan tanpa watermark. Jika rekaman belum ada, minta saya mengirimkannya sebelum produksi audio dan render final.
+
+## 1. Lingkungan
+
+Cari video_production dan threejs_story_short lewat muse.skill_search. Ikuti SKILL.md versi yang memakai shots/*.js, guard.mjs dan profil 720×1280 24 fps. Jika masih versi HTML lama, berhenti dan minta paket revisi. Jangan instal ulang environment.
+Muat source "$HOME/workspace/production-video/config/production.env" dari Bash. Periksa manifest, browser dan font CORE. Jangan install ulang atau bekerja di folder skill.
+
+## 2. Spesifikasi
+
+720×1280, 24 fps, 9:16. Enam shot dengan urutan tetap. Jadikan 36 detik sebagai rencana, 30–45 detik sesuai rekaman.
+
+## 3. Bahan dan izin
+
+Gunakan project ~/workspace/production-video/projects/semua-berhenti/. Pertahankan rekaman asli. Pakai Faster Whisper Tiny lokal dengan bahasa id untuk timing per kata. Cocokkan hasil dengan naskah dan pertahankan kata yang benar-benar diucapkan. Target 30–45 detik, ikuti durasi rekaman sampai akhir tanpa mempercepat atau memotong suara. Pakai aset kit lokal sesuai lisensi, tanpa logo modern atau rekaman pihak lain.
+
+## 4. Naskah dan acuan kata
+
+Roti di kereta itu hampir tumpah saat seekor kuda mendadak berhenti.
+
+Dari balik gedung, sebuah mobil hitam meluncur ke tengah persimpangan. Sopirnya menginjak rem tepat waktu.
+
+Di trotoar, seorang anak menunggu untuk menyeberang. Setiap kali dia melangkah, kendaraan dari arah lain mulai bergerak.
+
+Polisi di tengah jalan melihatnya. Kali ini, dia mengangkat kedua tangan. Mobil berhenti. Kereta kuda juga.
+
+Untuk pertama kalinya pagi itu, seluruh persimpangan kosong. Si anak berlari kecil ke seberang.
+
+Baru setelah kedua kakinya menginjak trotoar, polisi itu menurunkan tangannya.
+
+## 5. Arah visual
+
+Pakai kit Three.js lokal dan buat koreografi baru. Jaga warna baju anak, arah gerak dan posisi kendaraan konsisten antarsudut. Gunakan caption per kata dengan sorotan kuning. Hindari menutup wajah, tangan polisi dan kaki anak pada adegan terakhir.
+
+## 6. Storyboard dan waktu
+
+Susun enam adegan mengikuti narasi:
+00–05: Buka dari dekat roda kereta yang berhenti mendadak. Keranjang roti bergoyang, tapi tidak jatuh.
+05–10: Geser kamera melewati sudut gedung. Mobil hitam muncul dan mengerem sebelum menyentuh kereta.
+10–16: Turunkan kamera setinggi mata anak di tepi trotoar. Dia maju satu langkah lalu mundur saat kendaraan lain lewat.
+16–23: Pindah ke polisi yang melihat si anak. Perlihatkan kedua tangannya terangkat dan kedua arah lalu lintas berhenti.
+23–30: Ambil sudut lebar. Ikuti anak berlari menyeberangi jalan kosong. Semua kendaraan tetap diam.
+30–36: Tunjukkan kaki anak mencapai trotoar seberang. Baru setelah itu polisi menurunkan tangan dan kendaraan bergerak lagi.
+Sesuaikan batas shot dengan kata jangkar. Jangan memindahkan bagian akhir narasi ke shot yang salah.
+
+## 7. Gerak dan kamera
+
+Pertahankan sumbu jalan. Roda dan tangan menjadi penghubung antarsudut. Saat kendaraan berhenti, gerakkan anak dan sudut kamera secara halus agar penonton bisa memastikan kedua jalur kosong. Saat kaki tiba, tahan sebentar sebelum lalu lintas berjalan.
+
+## 8. Subtitle
+
+Buat ASS dari kata terverifikasi dengan captions.py. Batasi dua baris. Bandingkan kata pertama dan terakhir setiap shot dengan WAV asli. Gunakan font kit, cek glyph dan ukuran saat preview.
+
+## 9. Audio
+
+Narasi saja, tanpa musik. Pertahankan napas dan jeda. Gunakan normalisasi dua tahap saat assembly, bukan per shot. Jika voice lebih panjang dari timeline, panjangkan shot yang relevan sebelum assembly.
+
+## 10. Resource dan benchmark
+
+Render satu per satu lewat SwiftShader tanpa GPU. Periksa still 360×640 tiap adegan, lalu ukur benchmark satu detik pada resolusi final. Jika aman, langsung lanjutkan render 720×1280, 9:16, 24 fps. Gunakan checkpoint valid jika pekerjaan terputus. Jangan masukkan benchmark ke MP4 final atau menimpa hasil lama.
+Gunakan satu worker CPU. Ukur minimum MemAvailable dan sisa cgroup. Di bawah 1 GiB, cek ulang tiga kali dengan jarak 30 detik. Still ringan butuh 512 MiB, produksi 1 GiB. Sisakan 5 GiB disk. Hentikan job sendiri jika RAM di bawah 100 MiB atau swap aktif tersisa kurang dari 150 MiB. Jangan jalankan Whisper bersama renderer.
+
+## 11. Checkpoint dan revisi
+
+Gabungkan kit dan koreografi lewat merge.py. Periksa SHOT_LEN dan timeScale. Pakai checkpoint yang cocok dengan hash dan profil browser. Jika hanya satu shot berubah, validasi ulang semuanya dan render ulang yang tidak cocok. Beri assemble.sh daftar work/s01.mp4 sampai work/s06.mp4 eksplisit sesuai SKILL.md.
+
+## 12. Kendali mutu
+
+Baca <nama>.mp4.qa.json. Pastikan enam shot berurutan tanpa frame benchmark, tidak ada objek menembus kendaraan, tidak ada gerakan kendaraan saat anak menyeberang.
+Periksa MP4 FastStart, H.264 yuv420p BT.709, AAC stereo 48 kHz, durasi dan jumlah frame, selisih audio/video maksimal satu frame, decode penuh, frame hitam atau beku tidak disengaja. Tinjau contact sheet dan dengarkan bagian transisi bila alat tersedia. Bedakan pemeriksaan otomatis, manual dan yang belum dilakukan.
+
+## 13. Hasil
+
+Periksa sinkronisasi, jumlah frame, loudness dan decode penuh. Simpan source editable di project. Serahkan MP4, contact sheet dan report.md di ~/workspace/your_files/semua-berhenti/. Cantumkan durasi, hasil benchmark, waktu render total, peak RAM bila terukur dan kendala yang masih ada. Jangan unggah berkas ke layanan eksternal.
+
+## 14. Laporan
+
+Lampirkan QA JSON, waktu render dan renderFPS per shot, mana yang dipakai ulang, jumlah frame akhir, selisih audio/video, LUFS, true peak dan status caption.
+
+## 15. Eksekusi
+
+Mulai dengan pemeriksaan bahan. Bila semua prasyarat dan izin terpenuhi, kerjakan hingga ekspor. Jika terhambat, catat tahap terakhir, file yang aman dipakai ulang dan satu tindakan yang diperlukan. Jangan unggah hasil atau menimpa ekspor lama.

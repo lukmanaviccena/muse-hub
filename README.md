@@ -1,25 +1,74 @@
-# muse-love
+# Muse Love
 
-Setup produksi video di Muse. Semua repo dapat dibaca lewat HTTPS tanpa login, token atau unggahan manual.
+Siapkan Muse sekali untuk membuat video dan menganalisis konten YouTube. Runtime, browser, model dan font dipakai lagi dari workspace. Setiap produksi punya folder terpisah. Tidak perlu GPU fisik.
 
-## Satu perintah di chat Muse
+## Mulai di chat Muse
 
-> Jalankan setup lengkap dari https://github.com/lukmanaviccena/muse-love. Clone `main` lewat HTTPS ke `~/workspace/production-video/sources/muse-love` jika belum ada. Baca `PANDUAN.md` pada commit tersebut, audit skrip, lalu ikuti panduan sampai laporan akhir termasuk tahap 6b dan 8a. Gunakan kembali komponen yang lulus. Verifikasi 65 skill dan discovery Muse. Laporkan kendala tanpa mengubah file pengguna.
+**Setup lengkap**
 
-- **Lengkap (default):** CORE dengan 27 skill utama dan adapter, ditambah 65 skill dari enam repo. Target 92 skill, bukan 92 engine.
-- **CORE saja:** tambahkan “CORE saja, lewati tahap 6b” pada perintah tadi.
-- **Lanjutkan:** “Baca manifest terakhir dan lanjutkan setup dengan profil yang sama. Uji ulang yang gagal atau tertunda tanpa instalasi ulang komponen yang lulus.”
+> Siapkan Muse Love dari https://github.com/lukmanaviccena/muse-love. Untuk instalasi baru, clone main via HTTPS dengan --depth 1 --filter=blob:none --sparse ke ~/workspace/production-video/sources/muse-love. Jangan menimpa folder lama. Baca PANDUAN.md dari commit yang sama dengan installer, laporkan preflight, lalu jalankan setup lengkap sampai tes akhir. Jangan unggah file saya.
 
-`PANDUAN.md` adalah instruksi untuk agen Muse. `install-skills.sh` hanya memasang 65 skill, bukan runtime, model atau browser. `muse-file-manager` merupakan aplikasi Space terpisah. `PANDUAN-OLD.md` hanya arsip.
+**CORE saja**
 
-## Verifikasi tahap 6b
+> Ikuti setup Muse Love, tetapi lewati tahap 6b. Simpan profil CORE saja di manifest.
 
-Setelah tahap 3, installer menggunakan Git, Bash dan Python dengan PyYAML. Revisi enam repo dikunci di `install-skills.sh`. Simpan sumber lokal untuk pemeriksaan offline. Jika ada konflik versi, periksa perbedaannya sebelum memindahkan berkas. Jangan reset atau hapus folder lama.
+**Lanjutkan**
 
-```bash
-set -euo pipefail
-source "$HOME/workspace/production-video/config/production.env"
-bash "$P/sources/muse-love/install-skills.sh" --check
-```
+> Baca manifest terakhir. Gunakan rilis yang tercatat. Periksa komponen yang sudah lulus, lanjutkan yang tertunda tanpa instalasi ulang.
 
-Hasil yang diharapkan: `OK: 65 skill terpasang dan valid`. Periksa juga 65 nama lewat `muse.skill_search`. Tes render dan penggunaan tiap skill berbeda dari tes instalasi.
+**Perbarui skill**
+
+> Bandingkan instalasi saya dengan rilis main Muse Love di folder baru. Tampilkan rencana upgrade dan konflik. Tunggu izin sebelum memindahkan folder. Jangan mengubah CORE, project atau ekspor.
+
+[Ikuti panduan teknis](PANDUAN.md) untuk setup, migrasi dan diagnosis. Installer hanya mengelola skill tambahan. Tidak perlu token GitHub, lampiran atau muse-file-manager untuk setup publik. Checkout ringan hanya mengambil file root jika server mendukung filter. Ambil contoh terpilih dengan `git sparse-checkout add examples/kuis-anak` atau buka langsung di GitHub.
+
+## Kemampuan dan target verifikasi
+
+Target **43 skill** setelah setup lengkap. Hitung hasil pencarian Muse, bukan hanya jumlah folder. Kelulusan instalasi tidak menjamin render berhasil di VM.
+
+| Grup | Jumlah | Fungsi |
+|---|---:|---|
+| CORE | 27 | Produksi, render, transkripsi dan panduan alat |
+| kuis_anak | 1 | Kuis vertikal 1080×1920, 30 fps |
+| motion_graphics_explainer | 1 | Canvas, Remotion, HyperFrames, vertikal atau perbandingan |
+| threejs_story_short | 1 | Cerita 3D per shot, SwiftShader |
+| vscode_lyric_studio | 1 | Tipografi lirik dari audio dan teks pengguna |
+| remotion_video | 1 | [50 preset kreatif](https://github.com/lukmanaviccena/skills-remotion-video/blob/91bd8e140d27f4fb2efd44fb0372dc8d378e4ec5/custom-skills/remotion_video/catalog.md) dalam lima kategori, bukan 50 renderer |
+| YouTube | 11 | Analisis data lokal, naskah, strategi dan metadata |
+
+**Nama CORE**
+
+- video_production, ffmpeg_skill, openai_whisper, earshot (adapter, CLI opsional).
+- remotion_best_practices, remotion_captions, remotion_create, remotion_docs, remotion_elements, remotion_interactivity, remotion_license, remotion_maps, remotion_markup, remotion_multimedia, remotion_render, remotion_saas, remotion_studio, remotion_upgrade.
+- hyperframes, hyperframes_cli, hyperframes_registry, media_use, reverse_any_video, style_sampling, remotion_to_hyperframes, figma, slideshow.
+
+**Nama YouTube**
+
+yt_audit, yt_chapters, yt_comment, yt_edit, yt_package, yt_plan, yt_retention, yt_script, yt_seo, yt_shorts, yt_viral.
+
+## Produksi dan contoh
+
+Mulai dari [enam contoh](examples/README.md). Profil umum 1280×720 atau 720×1280 pada 24 fps, maksimal 30 fps. Gunakan satu worker. Jalankan Whisper, browser dan encoding berat bergantian. Sebelum produksi, periksa batas RAM efektif termasuk cgroup, swap dan disk sesuai panduan. Sisakan minimal 5 GiB disk. Project di `~/workspace/production-video/projects/<slug>/`, hasil di `~/workspace/your_files/<slug>/`.
+
+## Installer tahap 6b
+
+Jalankan dari folder rilis yang diperiksa, dengan Bash, Git, Python 3.10+ dan PyYAML dari CORE. Pilih satu tindakan sesuai kebutuhan.
+
+| Perintah | Hasil |
+|---|---|
+| `bash install-skills.sh` | Pasang yang hilang. Tolak konflik dan migrasi implisit. |
+| `bash install-skills.sh --check` | Verifikasi offline terhadap cache. Harapkan OK: 16 skill terpasang dan valid. |
+| `bash install-skills.sh --plan-upgrade` | Isi cache bila perlu, tampilkan tambahan, pembaruan, arsip dan konflik. |
+| `bash install-skills.sh --upgrade` | Setelah rencana disetujui, simpan backup lalu aktifkan revisi baru. |
+| `bash install-skills.sh --rollback` | Pulihkan upgrade terakhir atau transaksi terputus. Tidak menghapus perubahan lokal. |
+
+Tambahkan `--json` untuk laporan mesin. Jalankan --check lalu cari semua nama lewat muse.skill_search. Untuk uji integrasi terpisah, `bash test-install.sh` mengunduh revisi lama dan baru ke folder sementara. Tidak memerlukan VM Muse.
+
+- Cache berdasarkan SHA di `$P/sources`. Tujuan default `~/workspace/custom-skills`. Manifest, jurnal dan backup di sebelahnya, dalam `.custom-skills-muse`. Pertahankan sampai rollback tidak diperlukan lagi.
+- Override: SKILLS_SOURCES untuk cache, SKILLS_DEST untuk tujuan, SKILLS_BASE_URL untuk mirror HTTPS tepercaya atau file://. Gunakan nilai yang sama saat memeriksa atau memulihkan instalasi.
+- Tanpa Git di mesin tujuan: siapkan ekspor bersih git archive dari enam SHA di installer, masing-masing dalam SKILLS_SOURCES/<nama-repo>. Gunakan --local pada instalasi dan --local --check untuk verifikasi. Checksum harus sama, tanpa .git atau file tambahan.
+- Konflik: hentikan produksi, simpan salinan kerja dan bandingkan file. Jangan paksa reset. Jika jurnal terputus, periksa lalu gunakan --rollback. Jika discovery belum lengkap, periksa nama, metadata dan sesi Muse.
+
+## Hak penggunaan
+
+Ikuti lisensi setiap sumber. Pertahankan NOTICE, OFL, LICENSE dan [WAJIBBACA Remotion](https://github.com/lukmanaviccena/skills-remotion-video/blob/91bd8e140d27f4fb2efd44fb0372dc8d378e4ec5/WAJIBBACA.md) tanpa perubahan. Paket preset pihak lain tidak untuk dijual ulang. Inventaris ASET.md bukan bukti izin. Hak distribusi audio bawaan Kuis dan Motion belum terverifikasi. Gunakan hanya bahan yang izinnya jelas. Rekaman, lirik dan video contoh pribadi tidak disertakan.

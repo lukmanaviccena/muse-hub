@@ -1,0 +1,46 @@
+Audit video simulasi “Cara Mengurangi Desis Rekaman di Audacity” dan siapkan revisi untuk penonton pemula. Semua data fiktif. Kerjakan dalam bahasa Indonesia, offline, tanpa login, unggah, unduhan atau tindakan di akun.
+
+## 1. Lingkungan
+Cari video_production dan sebelas skill yt_* lewat muse.skill_search. Muat production.env dan gunakan Python CORE dengan -B. Jangan menulis ke folder skill.
+
+## 2. Data
+Salin judul.txt, transkrip.srt, retention.csv dan kanal.json ke project baru $P/projects/audit-desis/. Durasi 40 detik. Kolom seconds dalam detik, retention dalam persen. Judul dan komentar simulasi ada di judul.txt. Angka views bukan data CTR. Jika ada file hilang, minta file itu, jangan mengarang pengganti.
+
+## 3. Audit
+Pakai yt_audit. Bedakan observasi, dugaan penyebab dan bukti tambahan yang dibutuhkan. Jangan mengklaim sudah mendengar rekaman atau melihat thumbnail dari teks saja.
+
+## 4. Retensi
+Pakai yt_retention/retention.py retention.csv --axis seconds --duration 40 --transcript transkrip.srt --json. Cocokkan dua penurunan terbesar dengan baris transkrip. Hitung selisih dalam poin persentase dan jelaskan batas resolusi sampel lima detik.
+
+## 5. Penyuntingan
+Gunakan yt_edit/deadair.py transkrip.srt --json. Buat daftar potong bertimestamp termasuk filler dan jeda, pertahankan ruang untuk demo audio. Bedakan jeda subtitle dari keheningan pada rekaman.
+
+## 6. Naskah
+Gunakan yt_script/hookscore.py --hook "Kenapa suara rekaman ini mendesis?" --json sebagai pembanding. Pilih dua formula dari hooks.json, buat dua pembuka lalu satu naskah revisi 35–40 detik. Dahulukan contoh sebelum dan sesudah. Jangan menjanjikan desis hilang sepenuhnya.
+
+## 7. Judul dan thumbnail
+Gunakan yt_package/title.py --title "Cara Mengurangi Desis Rekaman di Audacity" --thumb "DESIS HILANG?" --json. Tulis dua pasangan judul dan teks thumbnail yang saling melengkapi, jelaskan risiko masing-masing. Skor helper bukan prediksi CTR.
+
+## 8. Bab
+Gunakan yt_chapters/chapters.py transkrip.srt --target 3 --json. Periksa awal 00:00, urutan, durasi minimum tiap bab dan panjang video. Jika tidak cocok, tawarkan penanda edit internal, bukan bab publik yang tidak valid.
+
+## 9. Shorts
+Gunakan yt_shorts untuk memilih satu cuplikan mandiri dari rekaman asli. Cantumkan waktu masuk, keluar dan tambahan konteks yang perlu direkam terpisah.
+
+## 10. Video menonjol
+Gunakan yt_viral/swipe.py kanal.json --json. Hitung median enam video dan rasio video terbaik. Jangan menyimpulkan sebab performa dari jumlah views saja.
+
+## 11. Kalender
+Gunakan yt_plan. Susun dua video lanjutan untuk tujuh hari dengan jadwal rekaman dan edit satu orang. Gunakan jadwal relatif, tanpa mengarang jam ramai.
+
+## 12. Metadata
+Gunakan yt_seo untuk deskripsi singkat, kata kunci dan tiga tag relevan. Jangan masukkan tautan palsu.
+
+## 13. Komentar
+Gunakan yt_comment. Buat satu balasan untuk komentar simulasi dan satu pertanyaan klarifikasi. Jangan mengirim balasan.
+
+## 14. Pemeriksaan
+Pastikan semua kutipan dan timestamp cocok dengan input. Median seharusnya 1.050 views. Periksa perhitungan ulang bila hasil berbeda. Pisahkan saran editorial dari metrik yang diukur. Jangan melaporkan data yang tidak ada sebagai nol.
+
+## 15. Hasil
+Serahkan audit.md, revisi.md, potongan.csv dan hasil helper JSON ke ~/workspace/your_files/audit-desis/ pada revisi baru. Ringkas tiga tindakan prioritas, temuan terukur serta bagian yang masih memerlukan file audio atau ekspor YouTube Studio.

@@ -1,0 +1,78 @@
+Buat video lirik coding “My World, My Way” dengan skill vscode_lyric_studio. Kerjakan sampai menghasilkan MP4 yang bisa saya tonton. Untuk uji pertama ini, gunakan satu potongan lagu, bukan seluruh lagu.
+
+## 1. Lingkungan
+
+Cari video_production dan vscode_lyric_studio lewat muse.skill_search. Baca SKILL.md keduanya. Pastikan renderer memakai profil CPU 24 fps dengan batas 30 fps. Jika versi ini belum tersedia, berhenti dan minta paket revisi. Jangan menjalankan installer lama atau menginstal ulang environment.
+Muat source "$HOME/workspace/production-video/config/production.env" dari Bash. Periksa manifest, browser dan font CORE. Jangan install ulang atau bekerja di folder skill.
+
+## 2. Spesifikasi
+
+Potongan 32–36 detik. Layar 720×1280, 24 fps. Preview 360×640. Jangan mengubah spesifikasi lagu atau memaksa render 120 fps.
+
+## 3. Bahan dan izin
+
+Bahan yang saya lampirkan:
+- my-world-my-way.mp3 — audio asli, sekitar 2 menit 56 detik.
+- lyric.txt — acuan ejaan, urutan lirik dan pembagian vokal.
+Gunakan ~/workspace/production-video/projects/my-world-my-way/. Salin lampiran sebagai assets/source.mp3 dan assets/lyrics.txt. Pertahankan berkas asli. Jika project sudah ada, lanjutkan dari hasil yang valid tanpa menimpa ekspor sebelumnya. Gunakan hanya jika saya berhak mengolah kedua bahan. Jika salah satu tidak tersedia, minta lampiran itu dahulu.
+
+## 4. Naskah dan acuan kata
+
+Pilih satu potongan kontinu 32–36 detik yang mencakup pergantian pertama dari [Chorus - Female Vocal] ke [Chorus - Male Vocal]. Tentukan waktu masuk dan keluar dari audio. Utamakan batas frasa agar tidak ada kata terpotong. Jangan mengubah tempo, mengulang bagian atau menambah musik.
+Gunakan Faster Whisper Tiny lokal dengan bahasa Inggris. Cocokkan timestamp dengan lyric.txt. Simpan hanya lirik yang terdengar dalam potongan sebagai assets/lyrics-clip.txt untuk koreografi dan opsi --lyrics saat lint. Pertahankan bahasa Inggris dan urutan kata. Jangan tampilkan label dalam kurung siku. Saat instrumental, biarkan kamera dan editor bergerak tanpa menambah lirik.
+
+## 5. Arah visual
+
+Gunakan monitor OLED melengkung, latar hitam dan editor TypeScript. Ketik tiap kata mengikuti vokal. Pakai aksen cyan untuk vokal perempuan dan kuning hangat untuk vokal laki-laki. Saat vokal berganti, pindahkan fokus kamera ke baris berikutnya. Gunakan ghost text, IntelliSense dan live replace untuk menekankan kata penting. Akhiri dengan Terminal Dive. Jangan menambahkan nama artis yang tidak diketahui atau watermark.
+
+## 6. Storyboard dan waktu
+
+Contoh urutan untuk klip 34 detik. Sesuaikan waktu berdasarkan vokal asli:
+00–02: layar menyala, caret muncul pada kata pertama.
+02–12: frasa vokal perempuan mengisi baris demi baris.
+12–17: ghost text memberi ruang untuk akhir frasa. Hapus sebelum vokal berikutnya.
+17–27: pada pergantian vokal sebenarnya, geser fokus, ubah aksen dan lakukan live replace.
+27–32: selesaikan frasa terakhir dan tutup popup.
+32–34: Terminal Dive mengikuti akhir suara. Jangan menggeser lirik untuk memaksakan batas ini.
+
+## 7. Gerak dan kamera
+
+Batasi gerak perspektif saat membaca baris panjang. Gunakan dolly pendek di sela frasa. Hindari blur pada kata aktif. Pindahkan titik fokus sebelum teks berikutnya masuk. Gunakan envelope untuk intensitas, bukan beat rekaan.
+
+## 8. Subtitle
+
+Editor menjadi satu-satunya area lirik. Pertahankan ejaan, kapitalisasi dan pengulangan yang terdengar. Jangan menambah baris subtitle kedua. Jalankan scripts/lint_choreography.mjs dengan --lyrics assets/lyrics-clip.txt.
+
+## 9. Audio
+
+Catat waktu awal dan akhir terhadap lagu asli. Untuk animasi, gunakan timestamp relatif terhadap awal potongan. Sesuaikan durasi koreografi dengan edit.wav dan gunakan envelope audio 120 Hz, bukan 120 fps video. Gunakan edit.wav untuk preview dan ekspor. Hindari MP3 sementara dan normalisasi ulang master. Tolak potongan senyap, NaN atau envelope tidak lengkap.
+
+## 10. Resource dan benchmark
+
+Tutup Whisper sebelum render. Gunakan Chrome resmi produksi, SwiftShader dan satu worker tanpa GPU. Uji dua detik ke file terpisah. Jika aman, langsung render seluruh potongan pada 720×1280, 9:16, 24 fps. Jangan upscale atau encode ulang untuk TikTok. Jika RAM tidak mencukupi, simpan progres dan laporkan kendalanya.
+Gunakan satu worker CPU. Ukur minimum MemAvailable dan sisa cgroup. Di bawah 1 GiB, cek ulang tiga kali dengan jarak 30 detik. Still ringan butuh 512 MiB, produksi 1 GiB. Sisakan 5 GiB disk. Hentikan job sendiri jika RAM di bawah 100 MiB atau swap aktif tersisa kurang dari 150 MiB. Jangan jalankan Whisper bersama renderer.
+
+## 11. Checkpoint dan revisi
+
+Jalankan python -B check.py dari skill bila prasyaratnya tersedia. Simpan edit.wav, envelope, koreografi dan word timings per revisi. Gunakan server loopback, tutup saat selesai. Jika render gagal, mulai render baru dari input valid.
+
+## 12. Kendali mutu
+
+Jalankan lint koreografi dan perbaiki kesalahan. Buat contact sheet 3×3 dari sembilan still 360×640 yang mencakup awal, pergantian vokal dan penutup. Pastikan teks terbaca dan panel tidak menutupi lirik. Periksa sinkronisasi lirik dan vokal. Verifikasi jumlah frame, durasi, audio dan decode penuh dengan FFprobe/FFmpeg. Target H.264, BT.709, AAC stereo 48 kHz, sekitar −14 LUFS dan true peak maksimal −1,5 dBTP.
+Periksa MP4 FastStart, H.264 yuv420p BT.709, AAC stereo 48 kHz, durasi dan jumlah frame, selisih audio/video maksimal satu frame, decode penuh, frame hitam atau beku tidak disengaja. Tinjau contact sheet dan dengarkan bagian transisi bila alat tersedia. Bedakan pemeriksaan otomatis, manual dan yang belum dilakukan.
+
+## 13. Hasil
+
+Simpan source yang bisa diedit di project. Salin hasil berikut ke ~/workspace/your_files/my-world-my-way/:
+- my-world-my-way.mp4
+- contact_sheet.jpg
+- word_timings.json
+- report.md berisi rentang potongan, versi skill, waktu render, kecepatan render aktual, RAM jika terukur, hasil verifikasi dan kata yang masih perlu dikonfirmasi.
+
+## 14. Laporan
+
+Cantumkan detik pergantian vokal, offset absolut dan relatif, durasi WAV dan MP4, hasil lint, jumlah frame, kualitas font, penggunaan swap serta selisih sinkronisasi.
+
+## 15. Eksekusi
+
+Lanjutkan tanpa meminta persetujuan tiap tahap. Jangan mengunggah lagu, lirik atau hasil video ke layanan eksternal. Mulai dengan pemeriksaan bahan. Bila semua prasyarat dan izin terpenuhi, kerjakan hingga ekspor. Jika terhambat, catat tahap terakhir, file yang aman dipakai ulang dan satu tindakan yang diperlukan. Jangan unggah hasil atau menimpa ekspor lama.

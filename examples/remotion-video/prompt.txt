@@ -1,0 +1,73 @@
+Buat video eksperimen “Kenapa telur ini mengapung?” untuk anak SD dengan karakter Mola Molekul.
+
+## 1. Lingkungan
+
+Cari video_production dan remotion_video. Baca WAJIBBACA.md, catalog.md, references/bersama.md, references/edukasi.md dan presets/edukasi/remotion_edukasi_sains_eksperimen.md. Buat komposisi Remotion baru di $P/projects/telur-mengapung/ dari template CORE. Preset ini brief, bukan komposisi siap render.
+Muat source "$HOME/workspace/production-video/config/production.env" dari Bash. Periksa manifest, browser dan font CORE. Jangan install ulang atau bekerja di folder skill.
+
+## 2. Spesifikasi
+
+9:16, 720×1280, 24 fps. Rencanakan 65 detik, ikuti rekaman utuh antara 60 dan 90 detik. Profil referensi Full HD tidak wajib.
+
+## 3. Bahan dan izin
+
+Gunakan props.json terlampir. Minta narasi jika belum ada. Gambar aset asli dengan SVG lokal. Sertakan pemberitahuan asli preset pada source. Jangan menjual ulang paket.
+
+## 4. Naskah dan acuan kata
+
+Telur ini baru saja tenggelam. Tapi begitu kupindahkan ke gelas sebelah, lihat! Telurnya mengapung. Padahal telurnya sama. Apa yang berubah?
+
+Aku Mola. Di meja ada dua gelas bening. Yang kiri berisi air biasa. Yang kanan berisi air yang sudah dicampur banyak garam. Keduanya terlihat jernih. Kalau kamu mencoba di rumah, minta bantuan orang dewasa, ya.
+
+Dengan sendok, kuturunkan telur pelan-pelan ke gelas kiri. Telurnya sampai ke dasar. Sekarang kuangkat, lalu kupindahkan ke gelas kanan. Begitu sendoknya kutarik, telur naik dan berhenti di dekat permukaan.
+
+Garam yang larut membuat air lebih rapat. Coba bandingkan dua takaran air yang sama besar. Air garam punya massa lebih besar. Saat bagian telur yang tercelup sama besar, dorongan ke atas dari air garam lebih kuat. Kalau airnya cukup pekat, telur pun mengapung. Jangan minum air percobaan. Setelah memegang telur, cuci tangan, ya!
+
+## 5. Arah visual
+
+Mola berjas putih, rambut dikuncir, sarung tangan biru, kacamata pelindung dan tabung hijau sebagai ciri khas. Buat lembar karakter dengan pose penasaran, fokus, takjub dan bangga. Siapkan tiga latar: laboratorium, meja uji dan diagram pembesaran. Tambahkan gelas ukur, ikon keselamatan serta tabel periodik sederhana. Pisahkan tabung hijau dari gelas percobaan.
+
+## 6. Storyboard dan waktu
+
+00–10: satu telur turun di kiri lalu naik di kanan. Tanyakan penyebabnya.
+10–25: Mola memperlihatkan gelas A dan B, label dan pesan pendampingan.
+25–43: sendok memindahkan telur yang sama. Perlihatkan dasar gelas dan permukaan air sekaligus.
+43–65: bandingkan massa dua volume sama dengan ilustrasi timbangan. Panah gaya apung lebih panjang pada kedalaman sama di air garam. Saat telur diam mengapung, gaya ke atas dan berat seimbang. Akhiri dengan pesan cuci tangan.
+
+## 7. Gerak dan kamera
+
+Ikuti sendok dari kiri ke kanan tanpa memotong perpindahan telur. Perbesar area air pada penjelasan. Gerakkan partikel dengan fungsi frame deterministik. Hindari grafik angka hasil yang tidak diukur.
+
+## 8. Subtitle
+
+Gunakan transkripsi lokal bahasa Indonesia. Sorot “air biasa”, “air garam” dan “massa jenis”. Jaga subtitle di luar label dan wajah Mola, dua baris maksimum.
+
+## 9. Audio
+
+Narasi antusias tetapi jelas. Tanpa musik. Bunyi gelembung pendek hanya jika tersedia dan berizin. Jangan membuat air tampak mendidih.
+
+## 10. Resource dan benchmark
+
+Uji still dari empat adegan dan tiga detik saat telur berpindah. Gunakan Remotion CORE, satu worker, tanpa CDN atau renderer tambahan.
+Gunakan satu worker CPU. Ukur minimum MemAvailable dan sisa cgroup. Di bawah 1 GiB, cek ulang tiga kali dengan jarak 30 detik. Still ringan butuh 512 MiB, produksi 1 GiB. Sisakan 5 GiB disk. Hentikan job sendiri jika RAM di bawah 100 MiB atau swap aktif tersisa kurang dari 150 MiB. Jangan jalankan Whisper bersama renderer.
+
+## 11. Checkpoint dan revisi
+
+Simpan props tervalidasi, timeline frame, SVG masing-masing pose, master dan timestamp. Jangan memakai ulang timing dari proyek lain. Simpan revisi terpisah.
+
+## 12. Kendali mutu
+
+Verifikasi tidak ada pergantian telur, kedua gelas benar, label terbaca dan penjelasan massa jenis tidak terbalik.
+Periksa MP4 FastStart, H.264 yuv420p BT.709, AAC stereo 48 kHz, durasi dan jumlah frame, selisih audio/video maksimal satu frame, decode penuh, frame hitam atau beku tidak disengaja. Tinjau contact sheet dan dengarkan bagian transisi bila alat tersedia. Bedakan pemeriksaan otomatis, manual dan yang belum dilakukan.
+
+## 13. Hasil
+
+Serahkan MP4, contact sheet, props dan laporan di ~/workspace/your_files/telur-mengapung/. Simpan source editable di project.
+
+## 14. Laporan
+
+Catat ID preset, bahan, asal aset, versi Remotion, durasi, frame, hasil benchmark, RAM, pemeriksaan audio dan sinkronisasi.
+
+## 15. Eksekusi
+
+Mulai dengan pemeriksaan bahan. Bila semua prasyarat dan izin terpenuhi, kerjakan hingga ekspor. Jika terhambat, catat tahap terakhir, file yang aman dipakai ulang dan satu tindakan yang diperlukan. Jangan unggah hasil atau menimpa ekspor lama.

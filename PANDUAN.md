@@ -4,7 +4,7 @@
 
 Ini runbook untuk agent dengan Bash dan akses file, bukan skrip yang berjalan saat diunggah. Kerjakan setelah ada perintah eksplisit. Satu instruksi pengguna memulai seluruh proses. Baca sampai akhir dahulu. Buat sendiri file pendukung di VM. Jalankan tahap dalam urutan tertulis, bukan dengan mengeksekusi Markdown mentah. Tiap blok perintah dijalankan di Bash terpisah; simpan status keluar dan log per tahap. Jika prasyarat gagal, lanjutkan tahap independen dan laporkan yang tertunda. Pasang browser rendering resmi yang dipin oleh masing-masing engine di workspace sesuai tahap 4. Jangan gunakan atau ubah browser internal Muse. Patuhi izin eksekusi dan jaringan platform. Jangan minta pengguna menyalin blok terminal. Tujuan: lingkungan siap menerima brief apa pun, bukan menentukan gaya atau format produksi.
 
-- **CORE:** jalankan tahap 1–8 termasuk 8a. Pertahankan Remotion dan HyperFrames beserta browser masing-masing, FFmpeg, Whisper Tiny, 10 keluarga font, Kenney, sintesis lokal, 27 skill utama dan adapter, manifest serta semua tes dasar. Setup lengkap (default) mencakup tahap 6b tanpa lampiran. Jika diminta “CORE saja”, lewati 6b. Simpan pilihan di manifest dan pertahankan saat resume kecuali pengguna mengubahnya. Tahap 8b hanya atas permintaan.
+- **CORE:** jalankan tahap 1–8 termasuk 8a dan, untuk setup lengkap, 8c. Pertahankan Remotion dan HyperFrames beserta browser masing-masing, FFmpeg, Whisper Tiny, 10 keluarga font, Kenney, sintesis lokal, 27 skill utama dan adapter, manifest serta semua tes dasar. Setup lengkap (default) mencakup tahap 6b tanpa lampiran. Jika diminta “CORE saja”, lewati 6b. Simpan pilihan di manifest dan pertahankan saat resume kecuali pengguna mengubahnya. Tahap 8b hanya atas permintaan.
 - **Sesuai kebutuhan:** lewati bagian opsional tanpa mengunduh, membuka konektor atau menguji layanan jika tidak diperlukan. Catat LEWATI beserta alasan, bukan PASS atau TERTUNDA. Saat melanjutkan setup, jangan mengaktifkan bagian yang dilewati kecuali diminta.
 - **Gunakan versi yang sudah berfungsi.** Periksa kompatibilitas, integritas dan hasil tes lokal terlebih dahulu. Jangan mencari versi terbaru, memasang ulang, menghapus paket lama atau memperbarui komponen yang lulus. Untuk instalasi baru pilih versi stabil kompatibel dari sumber resmi. Simpan versi, revisi, checksum dan lockfile. Gunakan kembali saat resume.
 - Perbaiki hanya komponen yang hilang, gagal, tidak kompatibel atau tidak aman. Untuk perbaikan atau pembaruan yang diminta, uji versi pengganti di staging terpisah sebelum mengalihkan wrapper. Simpan konfigurasi sebelumnya untuk rollback. Jangan mengubah dependency project lama tanpa izin.
@@ -60,6 +60,7 @@ cat > "$P/config/production.env" <<'ENV'
 export P="$HOME/workspace/production-video"
 export TMPDIR="$P/tmp" TMP="$P/tmp" TEMP="$P/tmp"
 export XDG_CACHE_HOME="$P/cache" HF_HOME="$P/cache/huggingface"
+export PYTHONDONTWRITEBYTECODE=1
 export PIP_CACHE_DIR="$P/cache/pip" npm_config_cache="$P/cache/npm"
 export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 export HYPERFRAMES_CACHE_DIR="$P/cache/hyperframes"
@@ -155,13 +156,15 @@ source "$HOME/workspace/production-video/config/production.env"
 mkdir -p "$P/templates/remotion" "$P/templates/hyperframes"
 cd "$P/templates/remotion"
 if [[ ! -e package.json ]]; then printf '%s\n' '{"name":"muse-video-template","private":true}' > package.json; fi
-R=$(npm view remotion dist-tags.latest)
+R=4.0.551
 npm install --ignore-scripts --save-exact "remotion@$R" "@remotion/cli@$R" "@remotion/renderer@$R" "@remotion/captions@$R" "@remotion/three@$R" "@remotion/lottie@$R" react react-dom
 npm install --ignore-scripts --save-exact gsap three @react-three/fiber lottie-web sharp
 npm install --ignore-scripts -D --save-exact typescript @types/react @types/react-dom
 npm ls --depth=0
 node -p 'require("./node_modules/remotion/package.json").version'
 ```
+
+Untuk instalasi baru tanpa lockfile, gunakan versi engine dari tes tahap 4a setelah memeriksa ketersediaan, keamanan dan kompatibilitas. Jika tidak cocok, uji pengganti terpisah dan catat alasannya. Jangan mengganti versi yang sudah lulus saat resume. Dependency lain mengikuti resolusi pertama. Simpan kedua lockfile npm, state/python.lock, versi Node, Python, browser, FFmpeg serta checksum model di manifest setelah tes. Lockfile satu VM bukan jaminan kompatibilitas di VM lain.
 
 Instalasi HyperFrames independen dari Remotion:
 
@@ -171,7 +174,7 @@ source "$HOME/workspace/production-video/config/production.env"
 mkdir -p "$P/tools/hf" "$P/templates/hyperframes"
 cd "$P/tools/hf"
 if [[ ! -e package.json ]]; then printf '%s\n' '{"name":"muse-hf-tools","private":true}' > package.json; fi
-npm install --ignore-scripts --save-exact hyperframes puppeteer-core
+npm install --ignore-scripts --save-exact hyperframes@0.10.58 puppeteer-core
 npm ls --depth=0
 node -p 'require("./node_modules/hyperframes/package.json").version'
 ```
@@ -330,6 +333,8 @@ Jangan hanya menyalin SKILL.md ber-frontmatter. Periksa template Muse terbaru da
 - [https://github.com/kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) : audit scripts dan references. Pertahankan struktur sumber, jangan pangkas repo. Bila helper scripts/\_contract.py tersedia dan sudah ditinjau, jalankan doctor dengan Python venv, laporkan required dan optional missing terpisah. Buat skill openai_whisper dari dokumentasi resmi OpenAI dan [https://github.com/SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper). Jangan mengasumsikan skill pribadi dari laptop ikut terunggah.
 - [https://github.com/Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) : dua skill (`earshot`, `real-sound` → adapter `earshot`, `real_sound`), MIT, direvisi 613c86743cc9 saat ditinjau. Hanya `earshot` yang diadaptasi sebagai adapter CLI CPU: membuat dan mendengar SFX dari katalog 922 desain yang dirender kode, tanpa unduhan saat membuat suara, tanpa Claude Code plugin atau MCP server Muse. `real_sound` butuh rekaman berlisensi dari Freesound/Mixkit/composer, jadi tetap TERTUNDA sampai pengguna menyetujui sumber dan lisensinya. Pemasangan butuh sekitar 350 MB (numpy, scipy, soundfile, soxr, numba) di venv terpisah dan hanya dijalankan bila proyek memerlukan sintesis tambahan dan MemAvailable ≥ 2 GiB; lihat tahap 7.
 
+Target 27 CORE: video_production, 14 adapter Remotion, 9 adapter HyperFrames, ffmpeg_skill, openai_whisper dan earshot. Adapter earshot berisi panduan dan pemeriksaan kesiapan meskipun CLI opsional belum dipasang. Jangan hitung real_sound, CLI atau layanan eksternal. Laporkan kekurangan terhadap target bila sumber belum diverifikasi.
+
 Buat satu skill utama dan adapter untuk setiap referensi yang diverifikasi. Nama folder dan name harus sama, snake_case, unik, tanpa menimpa skill yang ada. Simpan upstream terpisah. Sertakan aturan satu folder project dari tahap 2 dalam setiap adapter yang membuat atau mengubah file produksi. Setiap adapter berisi metode yang bisa dijalankan di Muse, sumber dan revisi, path absolut yang diselesaikan saat instalasi, batasan serta tes. Gunakan include_in_prompt: false untuk adapter. Jangan menyalin metadata YAML ke SKILL.md. Validasi YAML dengan safe_load dan cek struktur. Contoh dua file utama di ~/workspace/custom-skills/video_production/:
 
 **skill.yaml**
@@ -363,9 +368,9 @@ include_in_prompt: true
 - Gunakan narasi milik pengguna, transkripsi CPU lokal, atau komposisi 2D jika WebGL tidak tersedia. Jangan mengubah spesifikasi akhir tanpa persetujuan.
 ```
 
-Cari video_production dan setiap adapter dengan muse.skill_search. Cocokkan nama dan lokasi, pisahkan jumlah ditulis dari jumlah ditemukan. Jika belum muncul, periksa template, discovery dan sesi baru sesuai dokumentasi. Jangan restart VM sendiri. Jika ada sumber hilang, laporkan per nama, jangan membuat adapter kosong. Jika tahap 6b aktif, ulangi pencarian untuk 65 skill custom.
+Cari video_production dan setiap adapter dengan muse.skill_search. Cocokkan nama dan lokasi, pisahkan jumlah ditulis dari jumlah ditemukan. Jika belum muncul, periksa template, discovery dan sesi baru sesuai dokumentasi. Jangan restart VM sendiri. Jika ada sumber hilang, laporkan per nama, jangan membuat adapter kosong. Jika tahap 6b aktif, ulangi pencarian untuk seluruh skill custom sesuai versi sumber.
 
-## 6b. 65 skill custom (setup lengkap)
+## 6b. Skill custom (setup lengkap)
 
 Untuk CORE saja, catat LEWATI dan lanjut tahap 7. Untuk setup lengkap, gunakan repo publik tanpa token atau lampiran. Tahap ini memerlukan Git, Bash dan Python dengan PyYAML dari tahap 3. Jika jaringan atau izin tidak tersedia, catat TERTUNDA dan lanjutkan tahap independen.
 
@@ -374,11 +379,11 @@ Gunakan salinan panduan dan installer dari commit yang sama. Jika belum ada, amb
 ```bash
 set -euo pipefail
 source "$HOME/workspace/production-video/config/production.env"
-repo="$P/sources/muse-love"
+repo="${MUSE_RELEASE:-$P/sources/muse-love}"
 url=https://github.com/lukmanaviccena/muse-love.git
 [[ ! -L "$repo" ]]
 if [[ ! -e "$repo" ]]; then
-  GIT_TERMINAL_PROMPT=0 git clone --depth 1 --branch main "$url" "$repo"
+  GIT_TERMINAL_PROMPT=0 git clone --depth 1 --filter=blob:none --sparse --branch main "$url" "$repo"
 fi
 [[ -d "$repo/.git" && "$(git -C "$repo" remote get-url origin)" == "$url" ]]
 git -C "$repo" diff --quiet HEAD -- PANDUAN.md install-skills.sh
@@ -394,23 +399,51 @@ Cocokkan commit dengan sumber panduan dan manifest. Jika berbeda, hentikan 6b sa
 | skills-threejs-story-short | threejs_story_short (1) |
 | skills-vscode-lyric-studio | vscode_lyric_studio (1) |
 | skills-youtube-agent | yt_audit sampai yt_viral (11) |
-| skills-remotion-video | remotion_* pustaka brief (50) |
+| skills-remotion-video | `remotion_video` (1 skill, 50 preset) |
 
-Total 65 skill. Pertahankan metadata sumber: `kuis_anak` dan `motion_graphics_explainer` memakai `include_in_prompt: true`, 63 lainnya `false`. Jika sebelumnya PASS, jalankan hanya `--check` dan discovery. Jika folder skill hilang, jalankan installer kembali.
+Target 16 skill custom, 43 bersama CORE. Cari `remotion_video` lalu cocokkan nama lama di `catalog.md`. Pertahankan metadata sumber: `kuis_anak` dan `motion_graphics_explainer` memakai `include_in_prompt: true`, sisanya `false`. Saat resume, pulihkan `MUSE_RELEASE` dari path rilis terverifikasi di manifest sebelum kedua blok tahap 6b. Jika sebelumnya PASS, tetapkan `MUSE_CHECK_ONLY=1` agar hanya menjalankan `--check` dan discovery. Jika folder skill hilang, jalankan installer kembali dengan `MUSE_CHECK_ONLY=0`.
 
 ```bash
 set -euo pipefail
 source "$HOME/workspace/production-video/config/production.env"
-mkdir -p "$P/sources" "$HOME/workspace/custom-skills"
-bash "$P/sources/muse-love/install-skills.sh"
-bash "$P/sources/muse-love/install-skills.sh" --check
+installer="${MUSE_RELEASE:-$P/sources/muse-love}/install-skills.sh"
+if [[ "${MUSE_CHECK_ONLY:-0}" != 1 ]]; then bash "$installer"; fi
+bash "$installer" --check
 ```
 
-- Installer mengambil enam commit terkunci via HTTPS di `$P/sources/`. Semua sumber diperiksa sebelum pemasangan. Folder tujuan yang cocok dilewati, yang berbeda tidak ditimpa. Laporkan konflik dan minta persetujuan sebelum memindahkan perubahan lokal. Jika cache sumber berbeda, gunakan `SKILLS_SOURCES` baru untuk instalasi dan verifikasi, lalu simpan lokasinya di manifest. Jangan menghapus cache lama. Folder tanpa `.git` hanya boleh digunakan untuk unggahan tepercaya yang diverifikasi terpisah.
-- `--check` bekerja tanpa jaringan dan memerlukan sumber lokal. Cek lima kunci YAML, nama, boolean, isi `SKILL.md` dan kecocokan file dengan sumber. Wajib ada `OK: 65 skill terpasang dan valid`. Verifikasi terpisah lewat `muse.skill_search` (65/65). Jangan klaim setup lengkap bila salah satu gagal.
+- Installer mengambil enam commit terkunci lewat HTTPS ke `$P/sources/<repo>-<sha>`. Cache lama tetap utuh. Cocokkan HEAD, checksum semua berkas termasuk template dan pemberitahuan lisensi, metadata YAML dan 50 ID preset. Jangan mengedit cache. Jika rusak, pilih SKILLS_SOURCES kosong dan catat lokasinya untuk semua pemanggilan berikutnya.
+- `--check` memerlukan cache, tanpa unduhan. Harapkan `OK: 16 skill terpasang dan valid`. File tambahan, termasuk cache Python di dalam skill, dianggap perubahan. Gunakan python -B. Jangan membersihkan konflik otomatis. Verifikasi setiap nama lewat muse.skill_search, bukan hanya hasil installer.
 - Jangan menjalankan `npm install`, mengunduh font, atau menyentuh `$P/sources/*` dari dalam folder skill. Hasil kerja per video tetap di `$P/projects/<slug>/`.
 - Bila Muse menolak nama skill karena bentrok dengan skill sistem, laporkan namanya dan jangan menimpa; ubah nama folder dan `name` hanya bila pengguna setuju.
 - Skill referensi lain (ffmpeg_skill, openai_whisper, hyperframes*, remotion*, earshot) tetap dibuat di tahap 6 dan 7; adapter earshot tidak memerlukan instalasi engine.
+
+### Pemutakhiran dan migrasi
+
+Hanya atas permintaan. Hentikan pekerjaan yang memakai skill terkait. Gunakan salinan baru muse-love di folder kosong terpisah, dengan clone ringan seperti di atas. Periksa remote, commit, panduan dan installer bersama. Jangan mengubah checkout atau manifest CORE lama. Jalankan dari root rilis baru, dengan environment dan tujuan yang sama:
+
+```bash
+set -euo pipefail
+source "$HOME/workspace/production-video/config/production.env"
+bash install-skills.sh --plan-upgrade --json
+```
+
+Rencana boleh mengisi cache, tidak memindahkan skill. Versi lama: 65 custom, 92 bersama CORE. Untuk instalasi pin lama yang utuh, harapkan 15 pembaruan, 1 tambahan dan 50 folder Remotion diarsipkan. Periksa daftar, konflik, RAM dan disk. Minta izin eksplisit atas daftar pemindahan sebelum `bash install-skills.sh --upgrade`. Jika konflik, simpan salinan pengguna terpisah dan berhenti untuk keputusan pemilik. Folder lain, runtime dan project tidak termasuk migrasi.
+
+Manifest, kunci proses, jurnal dan backup ada di `~/workspace/.custom-skills-muse/` di samping tujuan. Jangan hapus, pindah atau ubah berkas ini. Jalankan `bash install-skills.sh --check --json` dan ulangi discovery. Catat commit aktif, lokasi installer, revisi skill, backup dan hasil di manifest setup setelah lulus. Jangan menjalankan installer publik lama saat resume.
+
+Jika ada jurnal terputus atau pengguna meminta pemulihan, jalankan `bash install-skills.sh --rollback` dari rilis yang melakukan upgrade. Tanpa jaringan, hanya perubahan transaksi terakhir dipulihkan. Jika isi berubah, berhenti. Setelah pemulihan cocokkan dengan catatan sebelum upgrade, kembalikan referensi rilis aktif dan ulangi discovery. Jangan memaksa --check rilis baru terhadap struktur lama.
+
+### Profil produksi
+
+| Skill | Profil awal |
+|---|---|
+| kuis_anak | 1080×1920, 30 fps, countdown 90 frame |
+| motion_graphics_explainer | Canvas 1280×720 atau vertikal 720×1280, 24 fps. Remotion dan HyperFrames sesuai brief |
+| threejs_story_short dan vscode_lyric_studio | 720×1280, 24 fps, SwiftShader |
+| remotion_video | 720p sesuai rasio, 24 fps. Baca WAJIBBACA.md, katalog dan hanya preset terpilih |
+| yt_* | Data lokal dan analisis teks, tanpa render |
+
+Maksimum 30 fps. Full HD selain Kuis hanya atas permintaan setelah benchmark. Jalankan satu worker, tahap berat berurutan. Untuk render panjang uji preview parsial, lanjutkan segmen atau shot yang lolos validasi checkpoint. Jangan menganggap semua skill mendukung resume per frame.
 
 ## 7. Font, efek suara dan aset lokal
 
@@ -606,9 +639,13 @@ CHECK
 
 Setelah tes dasar lulus dan MemAvailable stabil minimal 2 GiB, buat variasi project uji 1920×1080, 30 fps, 10 detik (300 frame) dengan teks, animasi, SFX dan musik. Uji engine yang lulus bergantian, satu worker. Atur dimensi, durasi dan FPS di komposisi, bukan sekadar upscale video 360p. Ubah --fps HyperFrames menjadi 30. Ukur waktu, memori, ukuran file, codec, frame terhitung, sinkronisasi audio dan decode. Jika RAM rendah, tunda benchmark tanpa menggagalkan hasil 360p. Jangan klaim 1080p atau 60 fps siap tanpa bukti masing-masing. Lengkapi laporan dan salinan Library setelah semua tes.
 
+### 8c. Verifikasi integrasi custom
+
+Pada setup lengkap, cocokkan daftar dari --check --json dengan 16 hasil pencarian Muse dan laporkan terpisah dari 27 CORE. Periksa katalog 50 preset dan lima kategori. Bila pengguna meminta uji produksi, ambil folder contoh yang dipilih dari revisi yang sama. Uji helper YouTube offline, still Kuis, preview Three.js dan VSCode, satu preset Remotion serta preview Motion. Pastikan bahan dan izin lengkap. Untuk uji panjang Motion, hentikan satu render uji setelah checkpoint valid, lanjutkan, cocokkan durasi, frame dan audio. Tanpa bukti, laporkan BELUM DIUJI, bukan PASS.
+
 ## 9. Laporan akhir
 
-Pisahkan hasil CORE dari fitur opsional. Laporkan tahap 6b hanya jika aktif: `--check` harus memverifikasi 65 skill dan `muse.skill_search` harus menemukannya. Instalasi dan penemuan bukan bukti semua skill sudah diuji produksi. Fitur yang dilewati tidak menggagalkan CORE.
+Pisahkan hasil CORE dari fitur opsional. Laporkan tahap 6b hanya jika aktif: `--check` harus memverifikasi seluruh skill sesuai versi sumber dan `muse.skill_search` harus menemukannya. Instalasi dan penemuan bukan bukti semua skill sudah diuji produksi. Fitur yang dilewati tidak menggagalkan CORE.
 
 **Kriteria akhir:**
 

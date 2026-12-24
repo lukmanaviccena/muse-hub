@@ -1,0 +1,18 @@
+Pernah nggak kamu sudah capek-capek merekam suara, tapi hasilnya malah penuh suara desis yang mengganggu?
+Tenang, kamu nggak perlu membeli mikrofon baru.
+Cukup gunakan aplikasi gratis bernama Audacity.
+Caranya gampang banget.
+Pertama, masukkan file rekaman kamu ke dalam Audacity.
+Kemudian, cari bagian rekaman yang hanya berisi suara desis tanpa ada suara kamu sama sekali.
+Blok bagian tersebut, lalu buka menu Effect, pilih Noise Removal and Repair, kemudian klik Noise Reduction.
+Setelah itu, klik Get Noise Profile.
+Tujuannya supaya Audacity bisa mengenali suara yang ingin kita hilangkan.
+Sekarang, tekan Control A untuk memilih seluruh rekaman.
+Buka kembali Noise Reduction, lalu atur pengurangan noise ke 12 dB.
+Klik Preview untuk mendengarkan hasilnya.
+Kalau sudah sesuai, langsung klik OK.
+Sekarang, coba dengarkan perbedaannya.
+Ini suara sebelum dibersihkan.
+Dan ini setelah dibersihkan.
+Jauh lebih jernih, kan?
+Tapi ingat, jangan terlalu tinggi mengatur pengurangan noise, karena bisa membuat suara kamu terdengar seperti robot.

@@ -1,0 +1,9 @@
+/examples/**/*.mp4
+/examples/**/*.mp3
+/examples/**/*.m4a
+/examples/**/*.wav
+/examples/**/*.mov
+/examples/vscode-lyric-studio/lyric.txt
+/examples/motion-graphics-explainer/*/preview.jpg
+__pycache__/
+node_modules/

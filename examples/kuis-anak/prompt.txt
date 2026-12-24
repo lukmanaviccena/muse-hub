@@ -1,0 +1,77 @@
+Buat satu video kuis matematika kelas 2 SD dari naskah.txt. Soal: 12 + 8 = ? Pilihan A: 20. Pilihan B: 22. Jangan ungkap kunci atau beri petunjuk lewat warna, gerak, narasi, judul maupun deskripsi.
+
+## 1. Lingkungan
+
+Cari video_production dan kuis_anak lewat muse.skill_search. Gunakan template kuis_anak yang memiliki scripts/pace.py. Jika belum tersedia, minta paket revisi. Gunakan project kuis-12-tambah-8 di ~/workspace/production-video/projects/. Jangan instal ulang dependency atau menimpa hasil lama.
+Muat source "$HOME/workspace/production-video/config/production.env" dari Bash. Periksa manifest, browser dan font CORE. Jangan install ulang atau bekerja di folder skill.
+
+## 2. Spesifikasi
+
+1080×1920, 9:16, 30 fps konstan. Target 27–32 detik. Bila narasi panjang, pertahankan seluruh rekaman. Tujuh adegan sampai pertanyaan terakhir.
+
+## 3. Bahan dan izin
+
+Gunakan rekaman narasi saya bila terlampir. Jika belum ada, minta rekaman naskah.txt terlebih dahulu. Jangan gunakan layanan berbayar atau mengunggah aset. Narasi harus jelas dan santai. Jangan mempercepat suara untuk mengejar durasi. Verifikasi ASET.md dan izin setiap SFX. Jika izin tidak jelas, gunakan narasi saja tanpa aset tersebut. Cari TTF melalui scripts/fonts.py. Jangan unduh font baru.
+
+## 4. Naskah dan acuan kata
+
+Seberapa jago kamu berhitung?
+Berapakah hasil dari dua belas ditambah delapan?
+Apakah dua puluh? Atau dua puluh dua?
+Jangan buru-buru! Tiga, dua, satu!
+Kalau pilihanmu A, tekan Like!
+Kalau pilihanmu B, tekan Subscribe!
+Jadi, mana pilihanmu? A? Atau B?
+
+## 5. Arah visual
+
+Pertahankan tujuh adegan dan desain kartun asli. Hook dua baris: JAGO / BERHITUNG? Gunakan maskot kelinci putih bertelinga panjang. Jika saya belum melampirkan PNG, buat sendiri tujuh ekspresi konsisten dengan SVG lokal dan ekspor ke PNG transparan sesuai template. Gunakan font lokal.
+
+## 6. Storyboard dan waktu
+
+Rencana 29 detik, sesuaikan ke timestamp keluaran pace.py:
+00–02,5: kelinci mengangkat alis dan menyapa.
+02,5–06,5: tampilkan 12 + 8 = ? secara bertahap.
+06,5–11,5: munculkan kartu A lalu B, bobot visual sama.
+11,5–17,5: ucapan “Jangan buru-buru!”, jeda berpikir, lalu 3–2–1. Pertahankan angka soal dan kedua kartu.
+17,5–21: ajakan Like untuk A.
+21–24,5: ajakan Subscribe untuk B.
+24,5–29: pertanyaan penutup, konfeti simetris dan tahan dua detik. Jangan membocorkan jawaban.
+
+## 7. Gerak dan kamera
+
+Kamera tetap. Gerakkan telinga dan tangan kelinci ke kartu yang sedang dibacakan. Pakai pantulan pendek saat angka masuk. Hindari warna benar/salah, kedipan cepat atau posisi yang memihak.
+
+## 8. Subtitle
+
+Sorot kata yang diucapkan, jangan menumpuk karaoke di kartu. Pertahankan bilangan majemuk seperti “dua puluh dua”. Uji batas aman layar ponsel di semua adegan.
+
+## 9. Audio
+
+Transkripsikan rekaman dengan Faster Whisper Tiny lokal, periksa angka dan kata jangkar, lalu jalankan scripts/pace.py. Setelah “Jangan buru-buru!”, beri waktu berpikir minimal dua detik sebelum hitungan. Tampilkan soal dan dua pilihan selama anak berpikir. Angka 3, 2, 1 masing-masing tampil satu detik dan sinkron dengan suara. Setelah kata terakhir, tahan penutup dua detik. Buat assets/voice.wav PCM mono 48 kHz 16-bit dan assets/words.json. Gunakan public/voice.wav dan src/words.json yang sudah digeser bersama.
+
+## 10. Resource dan benchmark
+
+Ukur waktu satu still paling padat sebelum render. Pastikan TypeScript dan font lulus. Jangan menurunkan resolusi secara otomatis.
+Gunakan satu worker CPU. Ukur minimum MemAvailable dan sisa cgroup. Di bawah 1 GiB, cek ulang tiga kali dengan jarak 30 detik. Still ringan butuh 512 MiB, produksi 1 GiB. Sisakan 5 GiB disk. Hentikan job sendiri jika RAM di bawah 100 MiB atau swap aktif tersisa kurang dari 150 MiB. Jangan jalankan Whisper bersama renderer.
+
+## 11. Checkpoint dan revisi
+
+Simpan input asli, kata awal, hasil pacing dan revisi soal secara terpisah. Jika timing berubah, buat revisi baru. Ekspor melalui bash scripts/render.sh. Jangan menyambung potongan render yang gagal.
+
+## 12. Kendali mutu
+
+Target 27–32 detik, 1080×1920, 30 fps, Remotion satu worker. Periksa still ketujuh adegan dan setiap angka hitung mundur. Pastikan kedua kartu terbaca, telinga kelinci tidak menutupi angka, dan tidak ada suku kata terpotong. Jika sudah aman, render MP4 dan verifikasi durasi, frame, sinkronisasi, loudness serta decode penuh. Verifikasi countdown tepat 90 frame. Baca work/render.*/qa.json dari run yang sama.
+Periksa MP4 FastStart, H.264 yuv420p BT.709, AAC stereo 48 kHz, durasi dan jumlah frame, selisih audio/video maksimal satu frame, decode penuh, frame hitam atau beku tidak disengaja. Tinjau contact sheet dan dengarkan bagian transisi bila alat tersedia. Bedakan pemeriksaan otomatis, manual dan yang belum dilakukan.
+
+## 13. Hasil
+
+Serahkan MP4, contact sheet dan laporan singkat di ~/workspace/your_files/kuis-12-tambah-8/. Cantumkan durasi sebelum dan sesudah penataan jeda, awal angka 3, 2, 1, awal ajakan A dan waktu render. Simpan source di project. Jangan publikasikan video.
+
+## 14. Laporan
+
+Sertakan durasi tiap adegan, tiga jeda, sumber karakter dan font, status izin audio, frame, LUFS, true peak serta lokasi qa.json.
+
+## 15. Eksekusi
+
+Mulai dengan pemeriksaan bahan. Bila semua prasyarat dan izin terpenuhi, kerjakan hingga ekspor. Jika terhambat, catat tahap terakhir, file yang aman dipakai ulang dan satu tindakan yang diperlukan. Jangan unggah hasil atau menimpa ekspor lama.

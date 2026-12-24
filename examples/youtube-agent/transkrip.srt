@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:03,000
+Kenapa suara rekaman ini mendesis?
+
+2
+00:00:03,000 --> 00:00:07,000
+Halo semuanya, selamat datang kembali di kanal kami.
+
+3
+00:00:07,000 --> 00:00:11,000
+Ehm, kali ini kita akan membahas rekaman di kamar.
+
+4
+00:00:12,000 --> 00:00:17,000
+Dengarkan bagian saat aku diam. Di situ terdengar kipas laptop.
+
+5
+00:00:17,000 --> 00:00:22,000
+Pilih bagian desis tanpa suara orang. Ambil profil noise di Audacity.
+
+6
+00:00:22,000 --> 00:00:26,000
+Lalu pilih seluruh rekaman dan buka Noise Reduction lagi.
+
+7
+00:00:26,000 --> 00:00:32,000
+Dengarkan preview dulu. Kalau suara jadi seperti robot, kurangi efeknya.
+
+8
+00:00:32,000 --> 00:00:36,000
+Ini sebelum dibersihkan. Sekarang dengarkan sesudahnya.
+
+9
+00:00:36,000 --> 00:00:40,000
+Masih ada desis? Coba jauhkan mikrofon dari kipas saat merekam.

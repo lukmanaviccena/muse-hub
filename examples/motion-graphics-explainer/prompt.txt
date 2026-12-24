@@ -1,0 +1,138 @@
+Buatkan tutorial animasi berbahasa Indonesia untuk YouTube dengan judul:
+“Cara Mengurangi Desis Rekaman di Audacity”
+
+Penontonnya pemula yang sudah punya rekaman suara, tetapi belum pernah memakai Noise Reduction. Setelah menonton, mereka harus tahu bagian mana yang harus diblok, kenapa profil noise diambil lebih dulu, dan kapan perlu mengurangi intensitas efek.
+
+Hasil akhir harus berupa tiga MP4 terpisah yang bisa dibandingkan, bukan satu video gabungan. Kerjakan sampai ekspor dan pemeriksaan akhir, bukan hanya naskah, storyboard atau contoh kode.
+
+## 1. Environment dan project
+
+Gunakan ~/workspace/production-video/ yang sudah terpasang. Baca state/manifest.json, config/production.env, katalog aset dan status browser. Jangan instal ulang paket, mengunduh browser atau mengubah konfigurasi yang sudah lulus.
+
+Cari video_production dan motion_graphics_explainer melalui muse.skill_search. Baca SKILL.md keduanya. Gunakan ffmpeg_skill untuk pemeriksaan media, remotion_best_practices dan remotion_render untuk Remotion, hyperframes untuk timeline HTML. Gunakan openai_whisper hanya bila perlu menyelaraskan ulang rekaman.
+
+Gunakan mode compare. Untuk project baru, jalankan project.sh milik skill dengan slug audacity-desis-compare dan mode compare. Untuk revisi, buka kembali ~/workspace/production-video/projects/audacity-desis-compare/. Jangan menimpa ekspor lama. Muat production.env dan tetapkan kembali direktori project di setiap sesi terminal. Edit hanya salinan project, bukan skill terpasang atau dependency bersama.
+
+Di project.json tetapkan width 1920, height 1080, duration 60, fps 30 dan workers 1. Gunakan assets/master.wav dan assets/timing.json. Untuk master final contoh, pilih normalize: false agar level asli tetap terjaga. Untuk campuran baru, pilih normalize: true. Dari folder project jalankan bash render.sh preview, tinjau hasilnya, lalu bash render.sh render. Jika terputus, ulangi perintah yang sama.
+
+## 2. Spesifikasi akhir
+
+- YouTube landscape 16:9, 1920×1080, 30 fps konstan.
+- Tepat 60 detik, 1.800 frame mulai dari frame 0 sampai 1.799.
+- MP4 H.264, yuv420p, BT.709, FastStart, AAC 48 kHz.
+- Tanpa watermark, nama channel atau intro logo.
+- Jangan menurunkan resolusi, FPS atau durasi final tanpa persetujuan. Preview kecil diperbolehkan.
+
+## 3. Bahan dan izin
+
+Jika master.wav dilampirkan, periksa dengan FFprobe. Master contoh adalah WAV mono 48 kHz berdurasi 60 detik dan sudah memuat demonstrasi audio. Pakai salinan sebagai assets/master.wav. Jangan menumpuk musik, efek, narasi baru atau normalisasi kedua di atas master final. Jangan mengubah file asli.
+
+Jika master tidak tersedia, minta rekaman pengguna dan dua cuplikan dari sumber yang sama sebelum dan sesudah pengurangan desis. Jangan menganggap naskah sebagai bukti bahwa ada perbedaan suara. Jangan mengunggah bahan ke layanan eksternal, meminta token atau memakai layanan berbayar. Bila belum ada rekaman, siapkan storyboard dan uji visual yang bisa dilakukan, lalu sebutkan berkas yang masih dibutuhkan.
+
+## 4. Naskah narasi
+
+Gunakan naskah berikut. Isinya sama dengan naskah.txt sehingga saya tidak perlu mengirim teks dua kali. Jangan bacakan judul bagian, timestamp atau petunjuk visual.
+
+Pernah nggak kamu sudah capek-capek merekam suara, tapi hasilnya malah penuh suara desis yang mengganggu?
+Tenang, kamu nggak perlu membeli mikrofon baru.
+Cukup gunakan aplikasi gratis bernama Audacity.
+Caranya gampang banget.
+Pertama, masukkan file rekaman kamu ke dalam Audacity.
+Kemudian, cari bagian rekaman yang hanya berisi suara desis tanpa ada suara kamu sama sekali.
+Blok bagian tersebut, lalu buka menu Effect, pilih Noise Removal and Repair, kemudian klik Noise Reduction.
+Setelah itu, klik Get Noise Profile.
+Tujuannya supaya Audacity bisa mengenali suara yang ingin kita hilangkan.
+Sekarang, tekan Control A untuk memilih seluruh rekaman.
+Buka kembali Noise Reduction, lalu atur pengurangan noise ke 12 dB.
+Klik Preview untuk mendengarkan hasilnya.
+Kalau sudah sesuai, langsung klik OK.
+Sekarang, coba dengarkan perbedaannya.
+Ini suara sebelum dibersihkan.
+Dan ini setelah dibersihkan.
+Jauh lebih jernih, kan?
+Tapi ingat, jangan terlalu tinggi mengatur pengurangan noise, karena bisa membuat suara kamu terdengar seperti robot.
+
+## 5. Arah visual dan engine
+
+Buat tiga versi dengan urutan berikut. Pertahankan isi, urutan aksi, subtitle dan master audio yang sama. Bedakan cara memvisualisasikan langkah, bukan sekadar warna.
+
+Gunakan Canvas 2D untuk menggambar kaset, dua gulungan, waveform dan kursor. Latar hijau gelap, tombol aktif lime, pilihan waktu oranye. Buat jendela kaset berubah menjadi area seleksi waveform. Saat pemutaran berhenti, gulungan juga berhenti. Hitung gerak dari detik yang diberikan ke draw(t), bukan waktu komputer. Gunakan Puppeteer Core lokal dan browser produksi REMOTION_BROWSER_PATH. Periksa bahwa font selesai dimuat sebelum menangkap frame.
+
+Gunakan Remotion. Mikrofon SVG menjadi pusat perhatian di awal, lalu mengecil di samping panel rekaman ketika editor terbuka. Gunakan latar krem, teks biru tua dan aksen oranye untuk seleksi. Pisahkan panel, waveform, dialog, kursor dan subtitle menjadi komponen React. Hitung gerak dari frame komposisi Studio. Gunakan spring pendek untuk respons klik, tetapi jangan menggoyangkan menu yang sedang dibaca. Gunakan browser REMOTION_BROWSER_PATH dan concurrency 1.
+
+Gunakan HyperFrames. Mulai dengan piringan hitam di atas latar navy. Bentangkan alur piringan menjadi waveform. Gunakan mint untuk sinyal dan coral untuk sorotan. Susun UI sebagai elemen HTML/CSS dan gerakkan dengan GSAP lokal. Daftarkan satu timeline paused di window.__timelines.studio. Pastikan lompatan maju atau mundur menampilkan status menu dan kursor yang benar. Periksa kesesuaian HYPERFRAMES_BROWSER_PATH dan PRODUCER_HEADLESS_SHELL_PATH. Jalankan lint dan snapshot sebelum render satu worker dalam mode low-memory tanpa GPU.
+
+Gunakan Poppins lokal yang dibawa template. Sediakan area aman minimal 5% di setiap sisi. Buat label menu berbahasa Inggris sesuai antarmuka yang ditunjukkan, dengan penjelasan Indonesia. Tulis “Simulasi antarmuka” saat memakai UI rekonstruksi. Jangan mengarang tampilan versi Audacity tertentu. Bila versi aplikasi berbeda, cek nama dan letak menu sebelum menggambar.
+
+## 6. Storyboard berdasarkan master contoh
+
+00,00–05,51 | Masalah. Tampilkan rekaman ucapan di editor. Kursor berhenti di sela dua kalimat. Perbesar bagian yang masih memperlihatkan desis saat tidak ada ucapan. Jangan mulai dengan paragraf judul.
+
+05,51–12,47 | Solusi. Alihkan fokus dari alat rekam ke jendela Audacity. Tampilkan judul singkat “Kurangi desis”. Pertahankan waveform yang sama agar penonton mengenali rekamannya.
+
+12,47–15,69 | Impor. Gerakkan berkas ke editor. Munculkan track dan penggaris waktu tepat setelah berkas masuk.
+
+15,69–20,82 | Cari contoh desis. Perbesar jeda di antara dua kelompok gelombang suara. Beri label “Desis saja”. Jangan memilih bagian yang memuat suara pembicara.
+
+20,82–26,98 | Seleksi. Tarik kursor dari awal ke akhir jeda. Biarkan area terpilih terlihat saat menu Effect dibuka. Sorot Noise Removal and Repair, lalu Noise Reduction secara berurutan.
+
+26,98–32,93 | Profil. Arahkan kursor ke Get Noise Profile. Sesudah klik, tutup dialog dan tunjukkan bahwa Audacity sudah mengenali pola desis. Jangan menggambar seluruh track sebagai sudah bersih pada langkah ini.
+
+32,93–36,18 | Seluruh rekaman. Tampilkan Ctrl+A saat diucapkan. Perluas seleksi kecil menjadi seluruh track. Penonton harus bisa melihat perubahan cakupannya.
+
+36,18–44,33 | Terapkan efek. Buka kembali Noise Reduction. Tunjukkan pengaturan 12 dB sebagai nilai contoh, bukan rekomendasi universal. Klik Preview dulu, kemudian OK. Pertahankan angka tetap terbaca sampai dialog ditutup.
+
+44,33–52,63 | Tes dengar. Tampilkan “Sebelum” lalu “Sesudah”. Pada master contoh, cuplikan dimulai sekitar 48,18 dan 51,36 detik. Gerakkan playhead sesuai audio. Gunakan skala waveform yang sama untuk keduanya. Jangan mengubah gain salah satu cuplikan agar perbedaannya tampak lebih besar.
+
+52,63–60,00 | Penutup. Tunjukkan risiko pengurangan berlebihan dengan indikator yang bergerak terlalu jauh, lalu kembali. Akhiri dengan pengingat “Dengarkan dulu sebelum klik OK”. Tahan cukup lama agar terbaca. Jangan menambah ajakan setelah narasi selesai.
+
+## 7. Gerak dan keterbacaan
+
+Kursor harus tiba sebelum klik, lalu kontrol merespons. Saat menu kecil menjadi fokus, perbesar wilayah itu dan redupkan elemen lain. Kembalikan tampilan penuh saat memilih seluruh track. Jangan menggerakkan kamera saat orang membaca pilihan menu. Hindari slideshow, transisi acak, paragraf panjang dan dekorasi yang menutupi UI.
+
+## 8. Timing dan subtitle
+
+Periksa timing bawaan terhadap rekaman yang dipakai, terutama Ctrl+A, angka 12, Preview, OK serta dua cuplikan. Jika audio berbeda, sesuaikan seluruh batas adegan dengan ucapan aktual. Gunakan Faster Whisper Tiny multilingual lokal pada narasi bersih jika tersedia, CPU int8 satu worker. Koreksi istilah teknis secara manual berdasarkan rekaman. Jangan mempercepat narasi atau memotong kata untuk memaksa durasi.
+
+Tampilkan 2–5 kata per grup dan sorot kata aktif. Jangan menutupi menu atau tombol. Hilangkan teks ucapan selama cuplikan tanpa narasi. Buat SRT terpisah dari timestamp yang sama. Gunakan satu daftar timing terkoreksi untuk ketiga versi. Jangan mentranskripsikan rekaman yang sama tiga kali.
+
+## 9. Audio
+
+Enkode master ke AAC sekali. Gabungkan stream AAC yang sama ke ketiga hasil visual tanpa encoding ulang video. Periksa bahwa hash stream audio identik. Untuk campuran baru, targetkan −14 LUFS dan true peak maksimal −1,5 dBTP. Jika memakai master final terlampir, pertahankan level aslinya dan laporkan selisih dari target. Jangan menutupi ketidaksesuaian durasi dengan memotong audio.
+
+## 10. Resource dan benchmark
+
+Periksa MemAvailable, sisa RAM cgroup, swap aktif, CPU, ruang kosong dan batas sesi sesuai video_production. Tutup Whisper sebelum membuka renderer. Gunakan satu worker dan satu pekerjaan berat pada satu waktu. Jangan jalankan server preview yang tidak diperlukan.
+
+Uji still dan klip pendek dari bagian paling padat, misalnya saat menu terbuka. Ukur waktu, jumlah frame dan memori jika tersedia. Pisahkan berkas uji dari ekspor final. Jika RAM tidak aman untuk Full HD, simpan progres dan laporkan kendalanya. Jangan mematikan proses pengguna.
+
+Dari root project, uji bash render.sh still 2.5 lalu bash render.sh preview 18 23 (akhir eksklusif). Sesuaikan rentang dengan pembukaan menu pada rekaman baru. Periksa label, posisi kursor dan sinkronisasi suara sebelum render penuh. MP4 referensi lama bukan acuan metadata, loudness atau kecepatan engine saat ini.
+
+## 11. Checkpoint dan revisi
+
+Catat status naskah, audio, timing, storyboard, preview, render dan pemeriksaan di project.json. Catat status tiap engine secara terpisah. Jika satu gagal, pertahankan hasil dua engine lain. Jika sesi terputus, cocokkan sumber, konfigurasi, jumlah frame dan hasil decode sebelum memakai kembali hasil lama. Lanjutkan tahap pertama yang belum valid. Simpan revisi baru di folder terpisah.
+
+## 12. Quality control
+
+Periksa still pada 2,5; 13; 19; 23; 28; 34; 39; 42; 48,2; 51,4; 55 dan 59 detik. Susun contact sheet 4 kolom × 3 baris. Periksa juga beberapa frame di sekitar klik dan perpindahan seleksi. Cari teks terpotong, font gagal dimuat, layar hitam, animasi macet dan subtitle tertinggal. Bedakan jeda demonstrasi yang disengaja dari kegagalan animasi.
+
+Jika memakai master final contoh, tambahkan --preserve agar level diukur tanpa memaksakan target campuran baru. Jalankan check.py dari skill dengan --seconds 60 --fps 30 --size 1920x1080 pada ketiga MP4 final sekaligus. Lakukan full decode, periksa codec, durasi kedua stream, jumlah frame, format piksel, metadata warna dan level audio. Perbaiki kesalahan yang ditemukan sebelum menyerahkan hasil. Jangan mengaku sudah menonton atau mendengar jika hanya membaca metadata.
+
+## 13. Hasil yang diserahkan
+
+Simpan hasil di ~/workspace/your_files/audacity-desis-compare/:
+- canvas.mp4, remotion.mp4 dan hyperframes.mp4.
+- Contact sheet JPG untuk setiap engine.
+- naskah.txt, storyboard.md, subtitle.srt dan timestamp per kata dalam JSON.
+- source.zip berisi kode, timing, konfigurasi, kredit dan petunjuk render. Jangan sertakan node_modules, cache, browser, model, token atau rekaman pribadi tanpa izin.
+- report.md berisi pengukuran dan catatan pemeriksaan.
+
+## 14. Laporan teknis
+
+Catat skill dan versi engine yang benar-benar dipakai, resolusi, FPS, durasi, jumlah frame, ukuran MP4, waktu transkripsi, waktu render, render-fps aktual, waktu total, RAM awal, minimum RAM tersedia dan peak RSS jika terukur. Cantumkan LUFS, true peak, selisih durasi audio-video, hasil decode, kendala dan perbaikan. Tulis “tidak diukur” untuk data yang tidak tersedia. Pisahkan estimasi dari pengukuran.
+
+Bandingkan ketiga versi dalam satu tabel: keterbacaan menu, ketepatan klik, sinkronisasi, waktu render, penggunaan RAM dan ukuran file. Rekomendasikan satu engine untuk tutorial berikutnya berdasarkan hasil uji, bukan asumsi.
+
+## 15. Eksekusi
+
+Lanjutkan sampai MP4 terverifikasi tanpa meminta persetujuan setiap tahap. Berhenti hanya jika perlu bahan, izin, biaya, keputusan perubahan spesifikasi atau resource tidak aman. Bila belum selesai, berikan lokasi checkpoint dan satu instruksi konkret untuk melanjutkan. Jangan publikasikan video.
