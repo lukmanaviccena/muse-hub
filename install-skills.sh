@@ -34,7 +34,7 @@ repos = [
     ('skills-motion-graphics-explainer', 'a96fc92bff9d6d45192a9c66f45e02a864d85275', 'motion_graphics_explainer', 'be21504bf7322cbc7945de4175a167753cc8eac9e9be6dd73e7f3dd64e60e8dc'),
     ('skills-threejs-story-short', '25d738c36f81ab17a5d907aa8451e2326c5631a3', 'threejs_story_short', '151a6884e053cd25babead5416c26af5087e513dc6cf13e22e39d7b260fad734'),
     ('skills-vscode-lyric-studio', 'ff4ca8408e0813808e45107f4530f944a13cba33', 'vscode_lyric_studio', 'a20d091f25494c8f6e827e84530ed5f231a23b98052986d2f3f12ded5e52aaca'),
-    ('skills-youtube-agent', 'b96ef2c99db171414b91f9d21c30b8cce7165192', 'skills', '7d1e2ccc46ef1546dbcddcef84f1089350fea7e092e0781253934432cc1841ca'),
+    ('skills-youtube-agent', 'e9f2cb948efec150ee515257850d954027d51439', 'skills', 'f7afe0767aa4496cd374b5eb2537737e5b4d1aea658732661d2dd39c150e9422'),
     ('skills-remotion-video', '91bd8e140d27f4fb2efd44fb0372dc8d378e4ec5', 'custom-skills', 'a3c3f71371342ddca8a0ef46760bc919770e129334e345ac4e8716999b09e30d'),
 ]
 legacy = {

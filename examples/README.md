@@ -9,6 +9,6 @@ Buka prompt, siapkan bahan di baris yang sama, lalu tempel prompt ke chat Muse. 
 | [Semua Berhenti](threejs-story-short/prompt.txt) | Rekaman [cerita](threejs-story-short/naskah.txt) untuk enam shot. |
 | [Editor lirik](vscode-lyric-studio/prompt.txt) | Audio dan lirik berizin. Sesuaikan judul, nama file dan bagian vokal bila memakai lagu lain. |
 | [Uji daya apung](remotion-video/prompt.txt) | [Props](remotion-video/props.json) dan rekaman [naskah](remotion-video/naskah.txt). |
-| [Audit kanal](youtube-agent/prompt.txt) | Empat file simulasi di [folder YouTube](youtube-agent/). Tidak perlu akun. |
+| [Audit kanal](youtube-agent/prompt.txt) | Enam file simulasi di [folder YouTube](youtube-agent/). Tidak perlu akun. |
 
 Contoh adalah brief pengujian. Jangan anggap produksi lulus hanya karena prompt tersedia. Laporkan bila file, izin atau kemampuan VM belum mencukupi.
