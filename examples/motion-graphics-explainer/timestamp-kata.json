@@ -1,0 +1,899 @@
+{
+  "status": "PASS - awal kata dari timing terkoreksi contoh dan konsisten dengan master; akhir kata diturunkan dari awal kata/demo berikutnya",
+  "masterSHA256": "2db4b5ad24c3da99094931cf99567e62698e7edbd80086dd9f847817806e3d22",
+  "demo": [
+    48.1794375,
+    51.3603125
+  ],
+  "demoDur": 1.22,
+  "words": [
+    {
+      "w": "Pernah",
+      "s": 0.0,
+      "e": 0.288,
+      "endProvisional": true
+    },
+    {
+      "w": "nggak",
+      "s": 0.288,
+      "e": 0.414,
+      "endProvisional": true
+    },
+    {
+      "w": "kamu",
+      "s": 0.414,
+      "e": 0.918,
+      "endProvisional": true
+    },
+    {
+      "w": "sudah",
+      "s": 0.918,
+      "e": 1.134,
+      "endProvisional": true
+    },
+    {
+      "w": "capek-capek",
+      "s": 1.134,
+      "e": 1.872,
+      "endProvisional": true
+    },
+    {
+      "w": "merekam",
+      "s": 1.872,
+      "e": 2.16,
+      "endProvisional": true
+    },
+    {
+      "w": "suara,",
+      "s": 2.16,
+      "e": 2.789,
+      "endProvisional": true
+    },
+    {
+      "w": "tapi",
+      "s": 2.789,
+      "e": 3.059,
+      "endProvisional": true
+    },
+    {
+      "w": "hasilnya",
+      "s": 3.059,
+      "e": 3.509,
+      "endProvisional": true
+    },
+    {
+      "w": "malah",
+      "s": 3.509,
+      "e": 3.761,
+      "endProvisional": true
+    },
+    {
+      "w": "penuh",
+      "s": 3.761,
+      "e": 4.103,
+      "endProvisional": true
+    },
+    {
+      "w": "suara",
+      "s": 4.103,
+      "e": 4.391,
+      "endProvisional": true
+    },
+    {
+      "w": "desis",
+      "s": 4.391,
+      "e": 4.733,
+      "endProvisional": true
+    },
+    {
+      "w": "yang",
+      "s": 4.733,
+      "e": 4.859,
+      "endProvisional": true
+    },
+    {
+      "w": "mengganggu?",
+      "s": 4.859,
+      "e": 5.507,
+      "endProvisional": true
+    },
+    {
+      "w": "Tenang,",
+      "s": 5.507,
+      "e": 6.263,
+      "endProvisional": true
+    },
+    {
+      "w": "kamu",
+      "s": 6.263,
+      "e": 6.587,
+      "endProvisional": true
+    },
+    {
+      "w": "nggak",
+      "s": 6.587,
+      "e": 6.731,
+      "endProvisional": true
+    },
+    {
+      "w": "perlu",
+      "s": 6.731,
+      "e": 7.055,
+      "endProvisional": true
+    },
+    {
+      "w": "membeli",
+      "s": 7.055,
+      "e": 7.378,
+      "endProvisional": true
+    },
+    {
+      "w": "mikrofon",
+      "s": 7.378,
+      "e": 7.756,
+      "endProvisional": true
+    },
+    {
+      "w": "baru.",
+      "s": 7.756,
+      "e": 8.242,
+      "endProvisional": true
+    },
+    {
+      "w": "Cukup",
+      "s": 8.242,
+      "e": 8.602,
+      "endProvisional": true
+    },
+    {
+      "w": "gunakan",
+      "s": 8.602,
+      "e": 8.926,
+      "endProvisional": true
+    },
+    {
+      "w": "aplikasi",
+      "s": 8.926,
+      "e": 9.34,
+      "endProvisional": true
+    },
+    {
+      "w": "gratis",
+      "s": 9.34,
+      "e": 9.736,
+      "endProvisional": true
+    },
+    {
+      "w": "bernama",
+      "s": 9.736,
+      "e": 10.168,
+      "endProvisional": true
+    },
+    {
+      "w": "Audacity.",
+      "s": 10.168,
+      "e": 11.059,
+      "endProvisional": true
+    },
+    {
+      "w": "Caranya",
+      "s": 11.059,
+      "e": 11.464,
+      "endProvisional": true
+    },
+    {
+      "w": "gampang",
+      "s": 11.464,
+      "e": 12.075,
+      "endProvisional": true
+    },
+    {
+      "w": "banget.",
+      "s": 12.075,
+      "e": 12.471,
+      "endProvisional": true
+    },
+    {
+      "w": "Pertama,",
+      "s": 12.471,
+      "e": 13.389,
+      "endProvisional": true
+    },
+    {
+      "w": "masukkan",
+      "s": 13.389,
+      "e": 13.749,
+      "endProvisional": true
+    },
+    {
+      "w": "file",
+      "s": 13.749,
+      "e": 13.947,
+      "endProvisional": true
+    },
+    {
+      "w": "rekaman",
+      "s": 13.947,
+      "e": 14.307,
+      "endProvisional": true
+    },
+    {
+      "w": "kamu",
+      "s": 14.307,
+      "e": 14.613,
+      "endProvisional": true
+    },
+    {
+      "w": "ke",
+      "s": 14.613,
+      "e": 14.775,
+      "endProvisional": true
+    },
+    {
+      "w": "dalam",
+      "s": 14.775,
+      "e": 14.955,
+      "endProvisional": true
+    },
+    {
+      "w": "Audacity.",
+      "s": 14.955,
+      "e": 15.693,
+      "endProvisional": true
+    },
+    {
+      "w": "Kemudian,",
+      "s": 15.693,
+      "e": 16.575,
+      "endProvisional": true
+    },
+    {
+      "w": "cari",
+      "s": 16.575,
+      "e": 16.772,
+      "endProvisional": true
+    },
+    {
+      "w": "bagian",
+      "s": 16.772,
+      "e": 17.078,
+      "endProvisional": true
+    },
+    {
+      "w": "rekaman",
+      "s": 17.078,
+      "e": 17.492,
+      "endProvisional": true
+    },
+    {
+      "w": "yang",
+      "s": 17.492,
+      "e": 17.654,
+      "endProvisional": true
+    },
+    {
+      "w": "hanya",
+      "s": 17.654,
+      "e": 18.014,
+      "endProvisional": true
+    },
+    {
+      "w": "berisi",
+      "s": 18.014,
+      "e": 18.356,
+      "endProvisional": true
+    },
+    {
+      "w": "suara",
+      "s": 18.356,
+      "e": 18.626,
+      "endProvisional": true
+    },
+    {
+      "w": "desis",
+      "s": 18.626,
+      "e": 19.058,
+      "endProvisional": true
+    },
+    {
+      "w": "tanpa",
+      "s": 19.058,
+      "e": 19.562,
+      "endProvisional": true
+    },
+    {
+      "w": "ada",
+      "s": 19.562,
+      "e": 19.742,
+      "endProvisional": true
+    },
+    {
+      "w": "suara",
+      "s": 19.742,
+      "e": 20.012,
+      "endProvisional": true
+    },
+    {
+      "w": "kamu",
+      "s": 20.012,
+      "e": 20.3,
+      "endProvisional": true
+    },
+    {
+      "w": "sama",
+      "s": 20.3,
+      "e": 20.48,
+      "endProvisional": true
+    },
+    {
+      "w": "sekali.",
+      "s": 20.48,
+      "e": 20.822,
+      "endProvisional": true
+    },
+    {
+      "w": "Blok",
+      "s": 20.822,
+      "e": 21.29,
+      "endProvisional": true
+    },
+    {
+      "w": "bagian",
+      "s": 21.29,
+      "e": 21.595,
+      "endProvisional": true
+    },
+    {
+      "w": "tersebut,",
+      "s": 21.595,
+      "e": 22.144,
+      "endProvisional": true
+    },
+    {
+      "w": "lalu",
+      "s": 22.144,
+      "e": 22.423,
+      "endProvisional": true
+    },
+    {
+      "w": "buka",
+      "s": 22.423,
+      "e": 22.657,
+      "endProvisional": true
+    },
+    {
+      "w": "menu",
+      "s": 22.657,
+      "e": 22.837,
+      "endProvisional": true
+    },
+    {
+      "w": "Effect,",
+      "s": 22.837,
+      "e": 23.431,
+      "endProvisional": true
+    },
+    {
+      "w": "pilih",
+      "s": 23.431,
+      "e": 23.773,
+      "endProvisional": true
+    },
+    {
+      "w": "Noise",
+      "s": 23.773,
+      "e": 24.025,
+      "endProvisional": true
+    },
+    {
+      "w": "Removal",
+      "s": 24.025,
+      "e": 24.475,
+      "endProvisional": true
+    },
+    {
+      "w": "and",
+      "s": 24.475,
+      "e": 24.619,
+      "endProvisional": true
+    },
+    {
+      "w": "Repair,",
+      "s": 24.619,
+      "e": 25.231,
+      "endProvisional": true
+    },
+    {
+      "w": "kemudian",
+      "s": 25.231,
+      "e": 25.681,
+      "endProvisional": true
+    },
+    {
+      "w": "klik",
+      "s": 25.681,
+      "e": 26.005,
+      "endProvisional": true
+    },
+    {
+      "w": "Noise",
+      "s": 26.005,
+      "e": 26.274,
+      "endProvisional": true
+    },
+    {
+      "w": "Reduction.",
+      "s": 26.274,
+      "e": 26.976,
+      "endProvisional": true
+    },
+    {
+      "w": "Setelah",
+      "s": 26.976,
+      "e": 27.336,
+      "endProvisional": true
+    },
+    {
+      "w": "itu,",
+      "s": 27.336,
+      "e": 27.822,
+      "endProvisional": true
+    },
+    {
+      "w": "klik",
+      "s": 27.822,
+      "e": 28.002,
+      "endProvisional": true
+    },
+    {
+      "w": "Get",
+      "s": 28.002,
+      "e": 28.272,
+      "endProvisional": true
+    },
+    {
+      "w": "Noise",
+      "s": 28.272,
+      "e": 28.524,
+      "endProvisional": true
+    },
+    {
+      "w": "Profile.",
+      "s": 28.524,
+      "e": 29.154,
+      "endProvisional": true
+    },
+    {
+      "w": "Tujuannya",
+      "s": 29.154,
+      "e": 29.694,
+      "endProvisional": true
+    },
+    {
+      "w": "supaya",
+      "s": 29.694,
+      "e": 30.108,
+      "endProvisional": true
+    },
+    {
+      "w": "Audacity",
+      "s": 30.108,
+      "e": 30.54,
+      "endProvisional": true
+    },
+    {
+      "w": "bisa",
+      "s": 30.54,
+      "e": 30.864,
+      "endProvisional": true
+    },
+    {
+      "w": "mengenali",
+      "s": 30.864,
+      "e": 31.295,
+      "endProvisional": true
+    },
+    {
+      "w": "suara",
+      "s": 31.295,
+      "e": 31.673,
+      "endProvisional": true
+    },
+    {
+      "w": "yang",
+      "s": 31.673,
+      "e": 31.835,
+      "endProvisional": true
+    },
+    {
+      "w": "ingin",
+      "s": 31.835,
+      "e": 32.141,
+      "endProvisional": true
+    },
+    {
+      "w": "kita",
+      "s": 32.141,
+      "e": 32.321,
+      "endProvisional": true
+    },
+    {
+      "w": "hilangkan.",
+      "s": 32.321,
+      "e": 32.933,
+      "endProvisional": true
+    },
+    {
+      "w": "Sekarang,",
+      "s": 32.933,
+      "e": 33.689,
+      "endProvisional": true
+    },
+    {
+      "w": "tekan",
+      "s": 33.689,
+      "e": 33.887,
+      "endProvisional": true
+    },
+    {
+      "w": "Control",
+      "s": 33.887,
+      "e": 34.175,
+      "endProvisional": true
+    },
+    {
+      "w": "A",
+      "s": 34.175,
+      "e": 34.481,
+      "endProvisional": true
+    },
+    {
+      "w": "untuk",
+      "s": 34.481,
+      "e": 34.787,
+      "endProvisional": true
+    },
+    {
+      "w": "memilih",
+      "s": 34.787,
+      "e": 35.219,
+      "endProvisional": true
+    },
+    {
+      "w": "seluruh",
+      "s": 35.219,
+      "e": 35.633,
+      "endProvisional": true
+    },
+    {
+      "w": "rekaman.",
+      "s": 35.633,
+      "e": 36.181,
+      "endProvisional": true
+    },
+    {
+      "w": "Buka",
+      "s": 36.181,
+      "e": 36.478,
+      "endProvisional": true
+    },
+    {
+      "w": "kembali",
+      "s": 36.478,
+      "e": 36.838,
+      "endProvisional": true
+    },
+    {
+      "w": "Noise",
+      "s": 36.838,
+      "e": 37.072,
+      "endProvisional": true
+    },
+    {
+      "w": "Reduction,",
+      "s": 37.072,
+      "e": 37.81,
+      "endProvisional": true
+    },
+    {
+      "w": "lalu",
+      "s": 37.81,
+      "e": 38.098,
+      "endProvisional": true
+    },
+    {
+      "w": "atur",
+      "s": 38.098,
+      "e": 38.368,
+      "endProvisional": true
+    },
+    {
+      "w": "pengurangan",
+      "s": 38.368,
+      "e": 38.8,
+      "endProvisional": true
+    },
+    {
+      "w": "noise",
+      "s": 38.8,
+      "e": 39.052,
+      "endProvisional": true
+    },
+    {
+      "w": "ke",
+      "s": 39.052,
+      "e": 39.25,
+      "endProvisional": true
+    },
+    {
+      "w": "12",
+      "s": 39.25,
+      "e": 39.628,
+      "endProvisional": true
+    },
+    {
+      "w": "dB.",
+      "s": 39.628,
+      "e": 40.24,
+      "endProvisional": true
+    },
+    {
+      "w": "Klik",
+      "s": 40.24,
+      "e": 40.474,
+      "endProvisional": true
+    },
+    {
+      "w": "Preview",
+      "s": 40.474,
+      "e": 40.887,
+      "endProvisional": true
+    },
+    {
+      "w": "untuk",
+      "s": 40.887,
+      "e": 41.139,
+      "endProvisional": true
+    },
+    {
+      "w": "mendengarkan",
+      "s": 41.139,
+      "e": 41.643,
+      "endProvisional": true
+    },
+    {
+      "w": "hasilnya.",
+      "s": 41.643,
+      "e": 42.237,
+      "endProvisional": true
+    },
+    {
+      "w": "Kalau",
+      "s": 42.237,
+      "e": 42.453,
+      "endProvisional": true
+    },
+    {
+      "w": "sudah",
+      "s": 42.453,
+      "e": 42.651,
+      "endProvisional": true
+    },
+    {
+      "w": "sesuai,",
+      "s": 42.651,
+      "e": 43.263,
+      "endProvisional": true
+    },
+    {
+      "w": "langsung",
+      "s": 43.263,
+      "e": 43.641,
+      "endProvisional": true
+    },
+    {
+      "w": "klik",
+      "s": 43.641,
+      "e": 43.857,
+      "endProvisional": true
+    },
+    {
+      "w": "OK.",
+      "s": 43.857,
+      "e": 44.325,
+      "endProvisional": true
+    },
+    {
+      "w": "Sekarang,",
+      "s": 44.325,
+      "e": 45.045,
+      "endProvisional": true
+    },
+    {
+      "w": "coba",
+      "s": 45.045,
+      "e": 45.225,
+      "endProvisional": true
+    },
+    {
+      "w": "dengarkan",
+      "s": 45.225,
+      "e": 45.566,
+      "endProvisional": true
+    },
+    {
+      "w": "perbedaannya.",
+      "s": 45.566,
+      "e": 46.322,
+      "endProvisional": true
+    },
+    {
+      "w": "Ini",
+      "s": 46.322,
+      "e": 46.61,
+      "endProvisional": true
+    },
+    {
+      "w": "suara",
+      "s": 46.61,
+      "e": 46.952,
+      "endProvisional": true
+    },
+    {
+      "w": "sebelum",
+      "s": 46.952,
+      "e": 47.33,
+      "endProvisional": true
+    },
+    {
+      "w": "dibersihkan.",
+      "s": 47.33,
+      "e": 48.179437,
+      "endProvisional": true
+    },
+    {
+      "w": "Dan",
+      "s": 49.56,
+      "e": 49.723,
+      "endProvisional": true
+    },
+    {
+      "w": "ini",
+      "s": 49.723,
+      "e": 50.047,
+      "endProvisional": true
+    },
+    {
+      "w": "setelah",
+      "s": 50.047,
+      "e": 50.551,
+      "endProvisional": true
+    },
+    {
+      "w": "dibersihkan.",
+      "s": 50.551,
+      "e": 51.360312,
+      "endProvisional": true
+    },
+    {
+      "w": "Jauh",
+      "s": 52.625,
+      "e": 53.021,
+      "endProvisional": true
+    },
+    {
+      "w": "lebih",
+      "s": 53.021,
+      "e": 53.165,
+      "endProvisional": true
+    },
+    {
+      "w": "jernih,",
+      "s": 53.165,
+      "e": 53.633,
+      "endProvisional": true
+    },
+    {
+      "w": "kan?",
+      "s": 53.633,
+      "e": 53.903,
+      "endProvisional": true
+    },
+    {
+      "w": "Tapi",
+      "s": 53.903,
+      "e": 54.155,
+      "endProvisional": true
+    },
+    {
+      "w": "ingat,",
+      "s": 54.155,
+      "e": 54.731,
+      "endProvisional": true
+    },
+    {
+      "w": "jangan",
+      "s": 54.731,
+      "e": 54.983,
+      "endProvisional": true
+    },
+    {
+      "w": "terlalu",
+      "s": 54.983,
+      "e": 55.343,
+      "endProvisional": true
+    },
+    {
+      "w": "tinggi",
+      "s": 55.343,
+      "e": 55.685,
+      "endProvisional": true
+    },
+    {
+      "w": "mengatur",
+      "s": 55.685,
+      "e": 56.063,
+      "endProvisional": true
+    },
+    {
+      "w": "pengurangan",
+      "s": 56.063,
+      "e": 56.512,
+      "endProvisional": true
+    },
+    {
+      "w": "noise,",
+      "s": 56.512,
+      "e": 56.998,
+      "endProvisional": true
+    },
+    {
+      "w": "karena",
+      "s": 56.998,
+      "e": 57.268,
+      "endProvisional": true
+    },
+    {
+      "w": "bisa",
+      "s": 57.268,
+      "e": 57.502,
+      "endProvisional": true
+    },
+    {
+      "w": "membuat",
+      "s": 57.502,
+      "e": 57.826,
+      "endProvisional": true
+    },
+    {
+      "w": "suara",
+      "s": 57.826,
+      "e": 58.078,
+      "endProvisional": true
+    },
+    {
+      "w": "kamu",
+      "s": 58.078,
+      "e": 58.366,
+      "endProvisional": true
+    },
+    {
+      "w": "terdengar",
+      "s": 58.366,
+      "e": 58.852,
+      "endProvisional": true
+    },
+    {
+      "w": "seperti",
+      "s": 58.852,
+      "e": 59.122,
+      "endProvisional": true
+    },
+    {
+      "w": "robot.",
+      "s": 59.122,
+      "e": 59.9,
+      "endProvisional": true
+    }
+  ]
+}

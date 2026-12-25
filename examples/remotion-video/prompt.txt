@@ -2,7 +2,7 @@ Buat video eksperimen “Kenapa telur ini mengapung?” untuk anak SD dengan kar
 
 ## 1. Lingkungan
 
-Cari video_production dan remotion_video. Baca WAJIBBACA.md, catalog.md, references/bersama.md, references/edukasi.md dan presets/edukasi/remotion_edukasi_sains_eksperimen.md. Buat komposisi Remotion baru di $P/projects/telur-mengapung/ dari template CORE. Preset ini brief, bukan komposisi siap render.
+Cari video_production dan remotion_video. Baca WAJIBBACA.md, catalog.md, references/bersama.md, references/edukasi.md dan presets/edukasi/remotion_edukasi_sains_eksperimen.md. Di $P/projects/telur-mengapung/ lanjutkan komposisi TelurMengapung bila checkpoint cocok. Simpan revisi baru tanpa menimpa draft, aset atau hasil sebelumnya. Hanya untuk project yang belum ada, buat komposisi dari template CORE. Preset ini brief, bukan komposisi siap render.
 Muat source "$HOME/workspace/production-video/config/production.env" dari Bash. Periksa manifest, browser dan font CORE. Jangan install ulang atau bekerja di folder skill.
 
 ## 2. Spesifikasi
@@ -11,7 +11,14 @@ Muat source "$HOME/workspace/production-video/config/production.env" dari Bash. 
 
 ## 3. Bahan dan izin
 
-Gunakan props.json terlampir. Minta narasi jika belum ada. Gambar aset asli dengan SVG lokal. Sertakan pemberitahuan asli preset pada source. Jangan menjual ulang paket.
+Ambil props.json dan naskah.txt dari examples/remotion-video/ di checkout Muse Love. Jika sparse checkout tidak memuatnya, baca dengan git show dari revisi yang sama atau unduh hanya dua berkas publik ini tanpa token dari:
+https://raw.githubusercontent.com/lukmanaviccena/muse-love/5018a7109b413827b2c4ba3fda03f5e1156e57a5/examples/remotion-video/props.json
+https://raw.githubusercontent.com/lukmanaviccena/muse-love/5018a7109b413827b2c4ba3fda03f5e1156e57a5/examples/remotion-video/naskah.txt
+SHA-256 props.json: 0519728f080832adcd7423e806f098f71ba34ec03feb6a02057fcc2fde528347
+SHA-256 naskah.txt: e222469a18b29b9ef72a3ca69bbe7235f1c10fb5c0c22a8a0b135737bd0e8ae9
+Verifikasi hash sebelum dipakai. Jika berbeda, jangan timpa file atau lanjutkan dengan draft. Salin props.json ke root project dan naskah resmi ke assets/naskah-final.txt tanpa mengubah naskah provisional. Jika file tujuan sudah ada, gunakan kembali hanya bila hash cocok. Jalankan preflight bagian 10 sebelum membuat narasi.
+
+Gunakan enam field props resmi, bukan props.DRAFT.json atau DRAFT_PROPS. Cocokkan bahan, langkah, hasil, penjelasan dan pesan keselamatan dengan visual. Ukur lebar pertanyaan dengan Poppins ExtraBold setelah font dimuat. Pecah menjadi dua baris seimbang, sesuaikan ukuran dan tinggi banner agar seluruh pertanyaan terbaca dengan padding. Periksa still pembuka memakai props final. Hapus penanda DRAFT dari komposisi final setelah props dan VO valid. Gambar aset asli dengan SVG lokal. Sertakan pemberitahuan asli preset pada source. Jangan menjual ulang paket.
 
 ## 4. Naskah dan acuan kata
 
@@ -41,11 +48,15 @@ Ikuti sendok dari kiri ke kanan tanpa memotong perpindahan telur. Perbesar area 
 
 ## 8. Subtitle
 
-Gunakan transkripsi lokal bahasa Indonesia. Sorot “air biasa”, “air garam” dan “massa” sesuai rekaman. Tampilkan “massa jenis” sebagai label diagram, bukan tambahan pada subtitle. Jaga subtitle di luar label dan wajah Mola, dua baris maksimum.
+Transkripsikan master final saja dengan Whisper Tiny lokal bahasa Indonesia, CPU INT8 satu worker, timestamp kata. Gunakan bin/transcribe CORE atau jalur FFmpeg PCM mono 16 kHz ke array NumPy, bukan path langsung ke PyAV. Koreksi terhadap naskah dan audio. Jangan gunakan timing provisional. Sesuaikan seluruh gerak, cut dan durasi komposisi dengan VO, bukan hanya subtitle. Sorot “air biasa”, “air garam” dan “massa” sesuai rekaman. Tampilkan “massa jenis” sebagai label diagram, bukan tambahan pada subtitle. Jaga subtitle di luar label dan wajah Mola, dua baris maksimum.
 
 ## 9. Audio
 
-Narasi antusias tetapi jelas. Tanpa musik. Bunyi gelembung pendek hanya jika tersedia dan berizin. Jangan membuat air tampak mendidih.
+Gunakan master valid yang sudah tersedia untuk naskah ini. Jika belum ada dan pengguna secara eksplisit memilih opsi A untuk kasus ini, gunakan sekali fitur suara bawaan Muse. Jika tidak ada izin, minta rekaman atau persetujuan. Jangan memakai penyedia lain, layanan berbayar, login tambahan atau kloning suara. Jika fitur tidak tersedia, memerlukan biaya atau hasilnya tidak lengkap, simpan checkpoint dan laporkan tanpa membuat ulang otomatis.
+
+Bacakan hanya empat paragraf assets/naskah-final.txt, tanpa judul, label draft, petunjuk atau improvisasi. Suara perempuan dewasa muda, bahasa Indonesia natural, ceria dan jelas untuk anak SD, dengan jeda alami. Target 60–90 detik. Tanpa musik atau efek suara. Jangan membuat air tampak mendidih. Simpan keluaran asli, catat sumber, hak pakai, SHA-256 dan durasi. Periksa VO utuh, tidak senyap dan tidak terpotong. Jangan ubah tempo atau tambahkan hening untuk mengejar target. Jika durasi di luar rentang, minta keputusan.
+
+Pasang VO satu kali pada video final. Pastikan mode preview senyap dan --muted tidak menghilangkan audio final. Periksa LUFS dan true peak setelah mux.
 
 ## 10. Resource dan benchmark
 
@@ -63,7 +74,7 @@ Periksa MP4 FastStart, H.264 yuv420p BT.709, AAC stereo 48 kHz, durasi dan jumla
 
 ## 13. Hasil
 
-Serahkan MP4, contact sheet, props dan laporan di ~/workspace/your_files/telur-mengapung/. Simpan source editable di project.
+Serahkan MP4, contact sheet, props.json, subtitle.srt, timestamp kata, QA, benchmark, laporan dan source.zip dalam subfolder revisi baru di ~/workspace/your_files/telur-mengapung/. Bila hak pakai mengizinkan, sertakan master narasi terpisah untuk digunakan ulang oleh pengguna, bukan untuk publikasi. Sertakan WAJIBBACA.md asli dan petunjuk render final dalam ZIP, tanpa master, dependency, cache, browser atau credential. Simpan source editable di project.
 
 ## 14. Laporan
 

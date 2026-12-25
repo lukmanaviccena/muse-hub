@@ -13,12 +13,12 @@ Cari video_production dan motion_graphics_explainer melalui muse.skill_search. B
 
 Gunakan mode compare. Untuk project baru, jalankan project.sh milik skill dengan slug audacity-desis-compare dan mode compare. Untuk revisi, buka kembali ~/workspace/production-video/projects/audacity-desis-compare/. Jangan menimpa ekspor lama. Muat production.env dan tetapkan kembali direktori project di setiap sesi terminal. Edit hanya salinan project, bukan skill terpasang atau dependency bersama.
 
-Di project.json tetapkan width 1920, height 1080, duration 60, fps 30 dan workers 1. Gunakan assets/master.wav dan assets/timing.json. Untuk master final contoh, pilih normalize: false agar level asli tetap terjaga. Untuk campuran baru, pilih normalize: true. Dari folder project jalankan bash render.sh preview, tinjau hasilnya, lalu bash render.sh render. Jika terputus, ulangi perintah yang sama.
+Di project.json tetapkan width 1280, height 720, duration 60, fps 24 dan workers 1. Gunakan assets/master.wav dan assets/timing.json. Untuk master resmi cocokkan 148 onset, 40 grup dan demo 48,1794375 serta 51,3603125 detik dengan timing.json di contoh. Akhir kata provisional, bukan hasil alignment akustik penuh. Jangan menimpa timing yang sudah valid. Untuk master final contoh, pilih normalize: false agar level asli tetap terjaga. Untuk campuran baru, pilih normalize: true. Dari folder project jalankan bash render.sh preview, tinjau hasilnya, lalu bash render.sh render. Jika terputus, ulangi perintah yang sama.
 
 ## 2. Spesifikasi akhir
 
-- YouTube landscape 16:9, 1920×1080, 30 fps konstan.
-- Tepat 60 detik, 1.800 frame mulai dari frame 0 sampai 1.799.
+- YouTube landscape 16:9, 1280×720, 24 fps konstan (1.440 frame).
+- Tepat 60 detik, 1.440 frame mulai dari frame 0 sampai 1.439. Periksa sambungan 719/720.
 - MP4 H.264, yuv420p, BT.709, FastStart, AAC 48 kHz.
 - Tanpa watermark, nama channel atau intro logo.
 - Jangan menurunkan resolusi, FPS atau durasi final tanpa persetujuan. Preview kecil diperbolehkan.
@@ -118,7 +118,7 @@ Catat status naskah, audio, timing, storyboard, preview, render dan pemeriksaan 
 
 Periksa still pada 2,5; 13; 19; 23; 28; 34; 39; 42; 48,2; 51,4; 55 dan 59 detik. Susun contact sheet 4 kolom × 3 baris. Periksa juga beberapa frame di sekitar klik dan perpindahan seleksi. Cari teks terpotong, font gagal dimuat, layar hitam, animasi macet dan subtitle tertinggal. Bedakan jeda demonstrasi yang disengaja dari kegagalan animasi.
 
-Jika memakai master final contoh, tambahkan --preserve agar level diukur tanpa memaksakan target campuran baru. Jalankan check.py dari skill dengan --seconds 60 --fps 30 --size 1920x1080 pada ketiga MP4 final sekaligus. Lakukan full decode, periksa codec, durasi kedua stream, jumlah frame, format piksel, metadata warna dan level audio. Perbaiki kesalahan yang ditemukan sebelum menyerahkan hasil. Jangan mengaku sudah menonton atau mendengar jika hanya membaca metadata.
+Jika memakai master final contoh, tambahkan --preserve hanya pada check.py, bukan render.sh, agar level diukur tanpa memaksakan target campuran baru. Jalankan check.py dari skill dengan --seconds 60 --fps 24 --size 1280x720 pada ketiga MP4 final sekaligus. Lakukan full decode, periksa codec, durasi kedua stream, jumlah frame, format piksel, metadata warna dan level audio. Perbaiki kesalahan yang ditemukan sebelum menyerahkan hasil. Jangan mengaku sudah menonton atau mendengar jika hanya membaca metadata.
 
 ## 13. Hasil yang diserahkan
 

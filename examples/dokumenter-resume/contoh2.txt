@@ -1,0 +1,518 @@
+REFERENSI EDITORIAL. Ikuti prompt.txt untuk produksi, izin, master dan benchmark.
+Bukan izin membuat suara, memakai layanan atau menghentikan proses.
+
+Buatkan sebuah video dokumenter edukasi animasi profesional
+berbahasa Indonesia untuk YouTube dengan judul:
+
+"BAGAIMANA INTERNET BISA MENGHUBUNGKAN SELURUH DUNIA?"
+
+Saya menginginkan video edukasi animasi yang memiliki storytelling
+kuat, visual menarik, ilustrasi orisinal, motion graphics kompleks,
+dan kualitas produksi yang konsisten dari awal hingga akhir.
+
+Video ini harus benar-benar diproduksi sampai menghasilkan file
+MP4 yang dapat ditonton, bukan sekadar konsep, storyboard,
+presentasi, contoh kode, atau gambar statis.
+
+==================================================
+Profil: 1280×720, 24 fps, 240 detik. Ikuti master final, bukan durasi ilustratif di bawah.
+
+3. ART DIRECTION
+==================================================
+
+Gunakan gaya visual animated science explainer premium
+dengan pendekatan ilustrasi vektor modern, cinematic
+motion graphics, dan elemen 3D selektif.
+
+Karakteristik visual:
+
+- Ilustrasi vektor orisinal.
+- Bentuk geometris yang bersih.
+- Komposisi visual dengan hierarki yang jelas.
+- Depth dan pencahayaan yang konsisten.
+- Layer foreground, midground, dan background.
+- Pergerakan kamera yang terarah.
+- Parallax untuk menciptakan kedalaman.
+- Animasi objek yang memiliki bobot dan momentum.
+- Tekstur halus pada permukaan tertentu.
+- Bayangan lembut.
+- Glow terkontrol pada objek elektronik dan jaringan.
+- Transisi yang memiliki hubungan dengan cerita.
+
+Gunakan palet warna utama:
+
+- Deep Navy: #081426
+- Ocean Blue: #123B69
+- Electric Cyan: #25D9F8
+- Violet: #7965ED
+- Warm Yellow: #FFD166
+- Coral Orange: #FF704D
+- Off White: #F4F7FA
+
+Gunakan warna secara konsisten:
+
+- Cyan untuk aliran informasi.
+- Kuning untuk objek yang sedang menjadi perhatian.
+- Oranye untuk gangguan, hambatan, dan peringatan.
+- Biru tua untuk teknologi, ruang digital, dan kedalaman laut.
+- Putih untuk informasi utama.
+
+Gunakan font lokal:
+
+- Montserrat ExtraBold untuk judul.
+- Poppins SemiBold untuk informasi utama.
+- Rubik atau Nunito untuk penjelasan pendukung.
+
+Hindari:
+
+- Tampilan seperti PowerPoint.
+- Slide berisi paragraf panjang.
+- Kumpulan kartu dan kotak dashboard generik.
+- Penggunaan emoji sebagai ilustrasi utama.
+- Background kosong dengan teks bergerak saja.
+- Animasi yang hanya berupa fade in dan fade out.
+- Penggunaan template yang sama berulang sepanjang video.
+- Visual dekoratif yang tidak menjelaskan narasi.
+
+Setiap objek yang disebutkan dalam narasi sebisa mungkin
+harus diperlihatkan secara visual.
+
+==================================================
+4. STORYTELLING DAN NASKAH
+==================================================
+
+Gunakan transkrip master final berbahasa Indonesia. Jangan mengubah
+ucapan atau durasi untuk mengejar jumlah kata.
+
+Acuan gaya penyampaian:
+
+- Percakapan natural.
+- Informatif tetapi tidak kaku.
+- Memancing rasa penasaran.
+- Mudah dipahami orang awam.
+- Menggunakan analogi kehidupan sehari-hari.
+- Memiliki variasi tempo dan jeda.
+- Tidak terdengar seperti membaca buku pelajaran.
+
+Gunakan struktur storytelling:
+
+Hook → rasa penasaran → penjelasan dasar → perjalanan data
+→ pengungkapan infrastruktur fisik → konflik → penyelesaian
+→ kesimpulan yang berkesan.
+
+Buat satu benang merah sepanjang video:
+
+Seorang pengguna di Indonesia membuka sebuah foto yang
+tersimpan di server di negara lain.
+
+Ikuti perjalanan permintaan dan data tersebut dari perangkat
+pengguna sampai foto berhasil muncul di layar.
+
+Gunakan representasi paket data sebagai objek visual utama
+yang muncul kembali dalam berbagai adegan.
+
+Pastikan penjelasan ilmiah dan teknis akurat.
+
+Bedakan:
+
+- Internet dan Wi-Fi.
+- Internet dan World Wide Web.
+- Router dan server.
+- DNS dan alamat IP.
+- Permintaan data dan respons server.
+- Kabel serat optik dan komunikasi nirkabel.
+- Bandwidth dan latency.
+
+Jangan mengarang statistik, persentase, kecepatan jaringan,
+jumlah kabel, atau angka jarak.
+
+Apabila menggunakan angka faktual, verifikasi melalui sumber
+tepercaya dan sertakan referensinya dalam laporan produksi.
+
+==================================================
+5. STORYBOARD — 12 SEQUENCE
+==================================================
+
+Bagi video menjadi 12 sequence utama dengan total tepat
+240 detik.
+
+Setiap sequence harus memiliki beberapa shot berbeda,
+bukan satu komposisi statis selama 20 detik.
+
+Target sekitar 48–72 shot secara keseluruhan.
+Gunakan perubahan visual yang bermakna setiap beberapa detik.
+
+--------------------------------------------------
+SEQUENCE 01 — THE HOOK
+00:00–00:15 | 15 detik
+--------------------------------------------------
+
+Visual:
+
+- Mulai dari ruang gelap dengan sebuah smartphone.
+- Tangan pengguna menyentuh layar.
+- Sebuah foto muncul.
+- Kamera langsung masuk menembus layar smartphone.
+- Terlihat jaringan elektronik, cahaya, dan paket data.
+- Kamera bergerak keluar menuju tampilan bumi.
+- Garis komunikasi menyala melintasi berbagai wilayah.
+
+Contoh arah narasi:
+
+"Pernah nggak kamu berpikir, bagaimana sebuah foto dari
+belahan dunia lain bisa muncul di layar kamu hanya dalam
+hitungan detik?"
+
+Bangun rasa penasaran tanpa langsung memberikan jawaban.
+
+Tampilkan judul video melalui transisi visual organik,
+bukan intro terpisah.
+
+--------------------------------------------------
+SEQUENCE 02 — INTERNET ITU APA?
+00:15–00:35 | 20 detik
+--------------------------------------------------
+
+Visual:
+
+- Dua komputer di ruangan berbeda.
+- Sebuah kabel menghubungkan keduanya.
+- Tambahkan beberapa perangkat.
+- Bentuk jaringan lokal.
+- Hubungkan beberapa jaringan menjadi jaringan lebih besar.
+- Zoom out menjadi jaringan antarkota dan antarnegara.
+
+Jelaskan bahwa internet merupakan jaringan dari banyak
+jaringan yang saling terhubung.
+
+Gunakan animasi node, jalur koneksi, kamera zoom out,
+dan perpindahan skala secara bertahap.
+
+--------------------------------------------------
+SEQUENCE 03 — WI-FI BUKAN INTERNET
+00:35–00:55 | 20 detik
+--------------------------------------------------
+
+Visual:
+
+- Ilustrasi isometrik sebuah rumah.
+- Smartphone, laptop, televisi, dan router.
+- Gelombang Wi-Fi bergerak dari router.
+- Kamera memperlihatkan kabel dari rumah menuju jalan.
+- Simulasikan kondisi Wi-Fi tetap tersambung tetapi koneksi
+  ke penyedia internet terputus.
+- Munculkan indikator koneksi gagal secara visual.
+
+Jelaskan perbedaan Wi-Fi dengan internet melalui analogi
+jalan masuk rumah dan jaringan jalan raya.
+
+--------------------------------------------------
+SEQUENCE 04 — MENCARI ALAMAT TUJUAN
+00:55–01:15 | 20 detik
+--------------------------------------------------
+
+Visual:
+
+- Tampilan browser orisinal.
+- Pengguna mengetik alamat domain contoh.
+- Domain berubah menjadi sebuah kartu alamat.
+- Kamera masuk menuju sistem pencarian DNS.
+- Visualisasi pencarian seperti buku alamat digital.
+- Alamat IP tujuan ditemukan.
+- Jalur menuju server mulai terbentuk.
+
+Gunakan animasi tipografi, pencarian, highlighting,
+dan perubahan bentuk dari teks menjadi objek.
+
+Gunakan alamat domain dan IP khusus dokumentasi untuk contoh.
+
+Jelaskan DNS secara sederhana tanpa menggambarkannya sebagai
+satu komputer pusat yang mengetahui seluruh alamat internet.
+
+--------------------------------------------------
+SEQUENCE 05 — DATA DIPECAH MENJADI PAKET
+01:15–01:35 | 20 detik
+--------------------------------------------------
+
+Visual:
+
+- Perlihatkan server menerima permintaan foto.
+- Sebuah foto di dalam server muncul sebagai objek besar.
+- Foto berubah menjadi potongan-potongan data.
+- Potongan dibungkus menjadi paket digital.
+- Tampilkan label tujuan dan nomor urutan secara konseptual.
+- Kamera mengikuti salah satu paket data.
+
+Gunakan analogi pengiriman barang melalui banyak paket kecil.
+
+Perlihatkan bahwa ilustrasi paket merupakan penyederhanaan
+cara kerja jaringan, bukan representasi literal isi paket.
+
+--------------------------------------------------
+SEQUENCE 06 — ROUTER DAN PERJALANAN DATA
+01:35–01:55 | 20 detik
+--------------------------------------------------
+
+Visual:
+
+- Dunia digital berubah menjadi kota futuristik.
+- Jalur jaringan divisualisasikan seperti jalan raya.
+- Router menjadi persimpangan.
+- Paket data bergerak melalui beberapa router.
+- Salah satu jalur mengalami gangguan.
+- Visualisasikan pemilihan rute alternatif secara konseptual.
+- Kamera mengikuti perjalanan paket dari dekat.
+
+Gunakan camera tracking, dolly, easing, motion blur ringan,
+dan perubahan perspektif.
+
+Jelaskan bagaimana router meneruskan paket menuju tujuan
+berdasarkan informasi routing.
+
+Jangan menyatakan bahwa setiap paket selalu memilih jalur
+tercepat atau selalu melewati rute berbeda.
+
+--------------------------------------------------
+SEQUENCE 07 — RAHASIA DI DASAR LAUT
+01:55–02:25 | 30 detik
+--------------------------------------------------
+
+Ini harus menjadi salah satu bagian visual paling spektakuler.
+
+Visual:
+
+- Kamera keluar dari jaringan kota menuju garis pantai.
+- Perlihatkan stasiun pendaratan kabel.
+- Kamera bergerak menembus permukaan laut.
+- Kedalaman laut berubah semakin gelap.
+- Tambahkan partikel air, ikan kecil, gelembung,
+  cahaya permukaan dan kontur dasar laut.
+- Perlihatkan kabel komunikasi bawah laut.
+- Kamera mendekati kabel.
+- Buat exploded view struktur kabel serat optik.
+- Tampilkan pulsa cahaya bergerak di dalam serat.
+- Kamera mengikuti cahaya melewati lautan.
+- Transisi kembali menuju bumi dengan jalur kabel antarbenua.
+
+Gunakan Three.js untuk globe, kabel, atau pergerakan kamera
+jika resource memungkinkan.
+
+Gunakan alternatif SVG atau Canvas berlapis untuk elemen
+yang lebih efisien dirender secara 2.5D.
+
+Jelaskan bahwa sebagian besar komunikasi data internasional
+mengandalkan infrastruktur kabel bawah laut.
+
+Jangan menggunakan persentase yang tidak terverifikasi.
+
+--------------------------------------------------
+SEQUENCE 08 — KECEPATAN CAHAYA
+02:25–02:45 | 20 detik
+--------------------------------------------------
+
+Visual:
+
+- Macro view bagian dalam serat optik.
+- Pulsa cahaya bergerak di sepanjang jalur.
+- Perlihatkan perubahan sinyal digital secara konseptual.
+- Buat perbandingan antara jarak perjalanan dan waktu.
+- Tampilkan animasi stopwatch.
+- Perlihatkan beberapa faktor yang memengaruhi latency.
+
+Jelaskan bahwa cahaya merambat sangat cepat tetapi perjalanan
+data tetap memerlukan waktu.
+
+Bedakan kecepatan rambat cahaya, waktu pemrosesan perangkat,
+dan waktu tunggu akibat kondisi jaringan.
+
+--------------------------------------------------
+SEQUENCE 09 — DATA CENTER
+02:45–03:05 | 20 detik
+--------------------------------------------------
+
+Visual:
+
+- Eksterior bangunan data center.
+- Kamera masuk melewati pintu.
+- Lorong panjang berisi rak server.
+- Lampu indikator menyala bergantian.
+- Animasi kipas dan aliran udara.
+- Kamera mendekati sebuah rak.
+- Perlihatkan data foto tersimpan dan diproses.
+- Tampilkan konsep server cache yang lebih dekat ke pengguna.
+
+Gunakan perspektif, pencahayaan, kamera dolly,
+dan depth yang konsisten.
+
+Jelaskan bahwa konten tidak selalu harus diambil dari
+server di negara asal karena adanya cache dan CDN.
+
+Hubungkan kembali bagian ini dengan perjalanan foto
+pada awal cerita.
+
+--------------------------------------------------
+SEQUENCE 10 — KENAPA INTERNET BISA LEMOT?
+03:05–03:25 | 20 detik
+--------------------------------------------------
+
+Visual:
+
+- Jalan jaringan yang sebelumnya kosong semakin ramai.
+- Paket data mulai mengantre.
+- Perbandingan jalan sempit dan jalan lebar.
+- Tampilkan indikator buffering.
+- Sebagian paket perlu dikirim ulang pada ilustrasi
+  transfer yang andal.
+- Buat visualisasi perbandingan bandwidth dan latency.
+
+Gunakan split screen hanya jika membantu pemahaman.
+
+Gunakan analogi kapasitas jalan dan waktu tempuh kendaraan.
+
+Jelaskan bahwa bandwidth tinggi tidak selalu berarti
+latency rendah.
+
+--------------------------------------------------
+SEQUENCE 11 — FOTO AKHIRNYA SAMPAI
+03:25–03:45 | 20 detik
+--------------------------------------------------
+
+Visual:
+
+- Paket data kembali menuju rumah pengguna.
+- Masuk melalui router.
+- Diteruskan melalui koneksi Wi-Fi.
+- Paket data tiba di smartphone.
+- Potongan data tersusun kembali menjadi foto.
+- Foto tampil sempurna di layar.
+- Kamera perlahan keluar dari smartphone.
+- Kembali ke karakter dan ruangan pada adegan pembuka.
+
+Gunakan visual callback agar penonton merasakan
+kesinambungan cerita.
+
+Pastikan karakter, ruangan, perangkat, dan foto konsisten
+dengan sequence pertama.
+
+--------------------------------------------------
+SEQUENCE 12 — PENUTUP
+03:45–04:00 | 15 detik
+--------------------------------------------------
+
+Visual:
+
+- Kamera perlahan menjauh dari rumah pengguna.
+- Perlihatkan kota.
+- Kemudian negara.
+- Kemudian bumi.
+- Ribuan koneksi divisualisasikan sebagai jaringan cahaya.
+- Perlahan seluruh cahaya membentuk komposisi penutup.
+
+Contoh arah narasi:
+
+"Di balik satu sentuhan kecil di layar kamu, ada perjalanan
+panjang yang melibatkan kabel, cahaya, komputer, dan jaringan
+yang menghubungkan manusia di seluruh dunia."
+
+Akhiri dengan pertanyaan:
+
+"Kalau seluruh internet di dunia tiba-tiba mati selama
+satu hari, apa yang akan terjadi?"
+
+Gunakan penutup yang berkesan dan membuat penonton
+penasaran terhadap topik berikutnya.
+
+==================================================
+6. SISTEM ANIMASI DAN KAMERA
+==================================================
+
+Gunakan beberapa teknik animasi berikut sesuai konteks:
+
+- Camera pan.
+- Dolly in dan dolly out.
+- Tracking shot.
+- Seamless zoom.
+- Perspective transition.
+- Parallax scrolling.
+- Object morphing.
+- Path drawing.
+- Animated infographic.
+- Mask reveal.
+- Match cut.
+- Cutaway.
+- Exploded view.
+- Isometric animation.
+- Particle animation.
+- Kinetic typography.
+- Diagram animation.
+- Animated map.
+- Camera orbit.
+- Focus shift yang efisien.
+- Motion blur selektif.
+
+Jangan menggunakan seluruh efek dalam setiap adegan.
+
+Setiap pergerakan harus membantu penonton memahami informasi
+atau menciptakan kesinambungan cerita.
+
+Gunakan animasi deterministik berdasarkan frame dan waktu.
+
+Hindari ketergantungan pada waktu sistem, animasi acak
+tanpa seed, dan timer yang tidak bisa direproduksi.
+
+Buat komponen reusable untuk:
+
+- Smartphone.
+- Karakter pengguna.
+- Router.
+- Komputer.
+- Server rack.
+- Paket data.
+- Kabel serat optik.
+- Bumi.
+- Jaringan node.
+- Partikel.
+- Kamera.
+- Typography.
+- Subtitle.
+- Transisi.
+
+Pastikan ukuran, proporsi, warna dan karakteristik setiap
+objek konsisten sepanjang video.
+
+==================================================
+Gunakan naskah dari master. Sesuaikan batas adegan dengan ucapan aktual.
+
+8. TYPOGRAPHY DAN SUBTITLE
+==================================================
+
+Gunakan subtitle bahasa Indonesia yang mudah dibaca.
+
+- Maksimal dua baris.
+- Gunakan ukuran sesuai tampilan landscape.
+- Gunakan kontras tinggi.
+- Berikan outline atau shadow secukupnya.
+- Tempatkan di safe area.
+- Highlight kata penting secara selektif.
+- Sinkronisasi berdasarkan timestamp aktual.
+- Jangan menutupi diagram, objek atau informasi utama.
+
+Gunakan kinetic typography untuk istilah penting seperti:
+
+INTERNET
+WI-FI
+DNS
+ALAMAT IP
+PAKET DATA
+ROUTER
+SERAT OPTIK
+DATA CENTER
+BANDWIDTH
+LATENCY
+
+Kemunculan istilah harus mengikuti narasi.
+
+Jangan menjadikan seluruh layar sebagai subtitle besar.
+
+==================================================
+Untuk seluruh langkah produksi, lihat prompt.txt.

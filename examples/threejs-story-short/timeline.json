@@ -1,0 +1,83 @@
+{
+ "fps": 24,
+ "width": 720,
+ "height": 1280,
+ "narration_duration_s": 40.28,
+ "total_frames": 967,
+ "total_duration_s": 40.2917,
+ "method": "batas kumulatif round(anchor*24); akhir ceil(40.280*24)=967",
+ "shots": [
+  {
+   "id": "s01",
+   "anchor_word": "Roti",
+   "anchor_time_s": 0.0,
+   "frame_start": 0,
+   "frame_end_exclusive": 119,
+   "frames": 119,
+   "start_s": 0.0,
+   "duration_s": 4.9583,
+   "SHOT_LEN": 4.9583,
+   "timeScale": 1
+  },
+  {
+   "id": "s02",
+   "anchor_word": "Dari",
+   "anchor_time_s": 4.96,
+   "frame_start": 119,
+   "frame_end_exclusive": 294,
+   "frames": 175,
+   "start_s": 4.9583,
+   "duration_s": 7.2917,
+   "SHOT_LEN": 7.2917,
+   "timeScale": 1
+  },
+  {
+   "id": "s03",
+   "anchor_word": "Di",
+   "anchor_time_s": 12.26,
+   "frame_start": 294,
+   "frame_end_exclusive": 484,
+   "frames": 190,
+   "start_s": 12.25,
+   "duration_s": 7.9167,
+   "SHOT_LEN": 7.9167,
+   "timeScale": 1
+  },
+  {
+   "id": "s04",
+   "anchor_word": "Polisi",
+   "anchor_time_s": 20.18,
+   "frame_start": 484,
+   "frame_end_exclusive": 677,
+   "frames": 193,
+   "start_s": 20.1667,
+   "duration_s": 8.0417,
+   "SHOT_LEN": 8.0417,
+   "timeScale": 1
+  },
+  {
+   "id": "s05",
+   "anchor_word": "Untuk",
+   "anchor_time_s": 28.2,
+   "frame_start": 677,
+   "frame_end_exclusive": 845,
+   "frames": 168,
+   "start_s": 28.2083,
+   "duration_s": 7.0,
+   "SHOT_LEN": 7.0,
+   "timeScale": 1
+  },
+  {
+   "id": "s06",
+   "anchor_word": "Baru",
+   "anchor_time_s": 35.2,
+   "frame_start": 845,
+   "frame_end_exclusive": 967,
+   "frames": 122,
+   "start_s": 35.2083,
+   "duration_s": 5.0833,
+   "SHOT_LEN": 5.0833,
+   "timeScale": 1
+  }
+ ]
+}

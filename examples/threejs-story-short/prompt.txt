@@ -11,7 +11,7 @@ Muat source "$HOME/workspace/production-video/config/production.env" dari Bash. 
 
 ## 3. Bahan dan izin
 
-Gunakan project ~/workspace/production-video/projects/semua-berhenti/. Pertahankan rekaman asli. Pakai Faster Whisper Tiny lokal dengan bahasa id untuk timing per kata. Cocokkan hasil dengan naskah dan pertahankan kata yang benar-benar diucapkan. Target 30–45 detik, ikuti durasi rekaman sampai akhir tanpa mempercepat atau memotong suara. Pakai aset kit lokal sesuai lisensi, tanpa logo modern atau rekaman pihak lain.
+Gunakan project ~/workspace/production-video/projects/semua-berhenti/. Pertahankan rekaman asli. Jika master dan timestamp yang cocok sudah valid, gunakan kembali. Bila belum, pakai Faster Whisper Tiny lokal dengan bahasa id untuk timing per kata. Gunakan shots/s01.js sampai s06.js dari contoh jika tersedia. Sesuaikan waktu dengan rekaman yang digunakan. Cocokkan hasil dengan naskah dan pertahankan kata yang benar-benar diucapkan. Target 30–45 detik, ikuti durasi rekaman sampai akhir tanpa mempercepat atau memotong suara. Pakai aset kit lokal sesuai lisensi, tanpa logo modern atau rekaman pihak lain.
 
 ## 4. Naskah dan acuan kata
 
@@ -41,6 +41,9 @@ Susun enam adegan mengikuti narasi:
 23–30: Ambil sudut lebar. Ikuti anak berlari menyeberangi jalan kosong. Semua kendaraan tetap diam.
 30–36: Tunjukkan kaki anak mencapai trotoar seberang. Baru setelah itu polisi menurunkan tangan dan kendaraan bergerak lagi.
 Sesuaikan batas shot dengan kata jangkar. Jangan memindahkan bagian akhir narasi ke shot yang salah.
+Untuk naskah resmi 83 kata, cek indeks 12, 27, 44, 60, 74 (Dari, Di, Polisi, Untuk, Baru) terhadap rekaman. Bila scripts/timeline.py tersedia, buat timeline sebelum render dan jalankan lagi dengan --video pada MP4 final. Simpan JSON baru dan contact sheet 12 frame. Tandai timing hasil pemecahan kata sebagai estimasi untuk dikonfirmasi.
+Jangan menimpa JS lewat generator. Gunakan revisi baru dan penulisan eksklusif. Untuk kit dengan window.__sample, daftarkan objek Three.js anak, polisi, kuda, kereta dan mobil yang berlanjut di window.__actors. Jalankan mode continuity pada enam HTML final sesuai SKILL.md. Bandingkan posisi nyata, bukan tabel konstanta. Untuk versi lama tanpa helper, ukur state melalui salinan project, jangan upgrade CORE atau skill. Tinjau juga langkah kaki, arah dan kecepatan pada dua sisi tiap cut.
+Pada s04 perlihatkan anak dan kedua tangan polisi. Pada s06 jaga kaki anak dan tangan polisi tetap terlihat meski mobil di depan. Tahan kendaraan hingga kedua kaki aman dan tangan selesai turun. Periksa lagi setelah caption terpasang. Simpan log profil tiap shot jika tersedia.
 
 ## 7. Gerak dan kamera
 

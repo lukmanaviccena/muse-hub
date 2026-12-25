@@ -51,7 +51,7 @@ yt_audit, yt_chapters, yt_comment, yt_edit, yt_package, yt_plan, yt_retention, y
 
 ## Produksi dan contoh
 
-Mulai dari [tujuh contoh](examples/README.md). Profil umum 1280×720 atau 720×1280 pada 24 fps, maksimal 30 fps. Gunakan satu worker. Tutup Whisper sebelum render. Jalankan satu job berat per giliran. Mulai render tanpa ambang RAM, swap, CPU atau disk. Metrik VM opsional. Project di `~/workspace/production-video/projects/<slug>/`, hasil di `~/workspace/your_files/<slug>/`.
+Mulai dari [bahan dan prompt](examples/README.md). Buka [inventaris dan checksum](examples/SHA256SUMS) untuk memeriksa berkas rilis. Profil umum 1280×720 atau 720×1280 pada 24 fps, maksimal 30 fps. Gunakan satu worker. Tutup Whisper sebelum render. Jalankan satu job berat per giliran. Mulai render tanpa ambang RAM, swap, CPU atau disk. Metrik VM opsional. Project di `~/workspace/production-video/projects/<slug>/`, hasil di `~/workspace/your_files/<slug>/`.
 
 ## Installer tahap 6b
 

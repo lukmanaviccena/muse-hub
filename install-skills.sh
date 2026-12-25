@@ -31,10 +31,10 @@ pending = state / 'pending.json'
 
 repos = [
     ('skills-kuis-anak', 'a2435cd2a28dbee2269608bc0c9c5ac7476e02e7', 'kuis_anak', '1d8c68c7195488094dc11af661436a7c3a83a9a1a0c6fabbe8e58cc9cd81ad42'),
-    ('skills-motion-graphics-explainer', '35f93b38f02985f6bf33668f92490503a75c4510', 'motion_graphics_explainer', '69c4be192a0bc786ce6e38651af76e9f510df9ea936a30804c7e54e7e44d54e1'),
+    ('skills-motion-graphics-explainer', '1dd796e62b3ff716f4b009045015773b1cb4a9d3', 'motion_graphics_explainer', '171a3ed956daba6b0d185a5db44e1aa190a928012a04c064e3037ef73baea9e6'),
     ('skills-motion-reels-studio', '8071b5cfbb3336e58c03a1b8063dd86b052593d9', 'motion_reels_studio', '836dcd974fdd4a6ba5b604bde1d0af5922ddda74a151e3f80c8088e34042a1c3'),
-    ('skills-threejs-story-short', '685ca8ae7df2a76e39623ca6ba2fde2473aa2a05', 'threejs_story_short', '6a4e1316fa6c9a97ace9c7ad0681578230b6e34fee7ee53903d5ac94a94a501c'),
-    ('skills-vscode-lyric-studio', '99abd2c3e9649f107d0c92b542aae969ca6944c2', 'vscode_lyric_studio', 'fe20133fe90a2a41f7b06ba5521fd537ce93f2f5d6a65a74573a4e927e9e2c87'),
+    ('skills-threejs-story-short', '57e3eee629c29e74b2f83a40269e209fa368c2d2', 'threejs_story_short', '13a5b50c490120d8fbe3f66d7323252c26cd514e7dc10c734c6e74472ca90207'),
+    ('skills-vscode-lyric-studio', 'c75b698408e3cf760b9b895e4c479a343aa9cc83', 'vscode_lyric_studio', '7cfc92ebd3d5ebf8fafadeb56438c773a6d8cef04d27bc0dffc5b89b3abb9c7f'),
     ('skills-youtube-agent', 'e9f2cb948efec150ee515257850d954027d51439', 'skills', 'f7afe0767aa4496cd374b5eb2537737e5b4d1aea658732661d2dd39c150e9422'),
     ('skills-remotion-video', 'a6e6a9be2644ffd2e2b0a512cf8f0f4fd590c112', 'custom-skills', 'df77f6a37a203485c30f195246f10f94975b1e0fa913d7a4a95ad36499f24ae8'),
 ]

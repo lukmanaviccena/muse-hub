@@ -1,0 +1,159 @@
+1
+00:00:00,000 --> 00:00:01,094
+Pernah nggak kamu sudah
+
+2
+00:00:01,134 --> 00:00:02,749
+capek-capek merekam suara,
+
+3
+00:00:02,789 --> 00:00:04,063
+tapi hasilnya malah penuh
+
+4
+00:00:04,103 --> 00:00:05,467
+suara desis yang mengganggu?
+
+5
+00:00:05,507 --> 00:00:07,015
+Tenang, kamu nggak perlu
+
+6
+00:00:07,055 --> 00:00:08,202
+membeli mikrofon baru.
+
+7
+00:00:08,242 --> 00:00:09,696
+Cukup gunakan aplikasi gratis
+
+8
+00:00:09,736 --> 00:00:11,019
+bernama Audacity.
+
+9
+00:00:11,059 --> 00:00:12,431
+Caranya gampang banget.
+
+10
+00:00:12,471 --> 00:00:13,907
+Pertama, masukkan file
+
+11
+00:00:13,947 --> 00:00:15,653
+rekaman kamu ke dalam Audacity.
+
+12
+00:00:15,693 --> 00:00:17,452
+Kemudian, cari bagian rekaman
+
+13
+00:00:17,492 --> 00:00:19,018
+yang hanya berisi suara desis
+
+14
+00:00:19,058 --> 00:00:19,972
+tanpa ada suara
+
+15
+00:00:20,012 --> 00:00:20,782
+kamu sama sekali.
+
+16
+00:00:20,822 --> 00:00:22,104
+Blok bagian tersebut,
+
+17
+00:00:22,144 --> 00:00:23,391
+lalu buka menu Effect,
+
+18
+00:00:23,431 --> 00:00:25,191
+pilih Noise Removal and Repair,
+
+19
+00:00:25,231 --> 00:00:26,936
+kemudian klik Noise Reduction.
+
+20
+00:00:26,976 --> 00:00:27,962
+Setelah itu, klik
+
+21
+00:00:28,002 --> 00:00:29,114
+Get Noise Profile.
+
+22
+00:00:29,154 --> 00:00:30,824
+Tujuannya supaya Audacity bisa
+
+23
+00:00:30,864 --> 00:00:31,795
+mengenali suara yang
+
+24
+00:00:31,835 --> 00:00:32,893
+ingin kita hilangkan.
+
+25
+00:00:32,933 --> 00:00:34,441
+Sekarang, tekan Control A
+
+26
+00:00:34,481 --> 00:00:36,141
+untuk memilih seluruh rekaman.
+
+27
+00:00:36,181 --> 00:00:37,770
+Buka kembali Noise Reduction,
+
+28
+00:00:37,810 --> 00:00:39,012
+lalu atur pengurangan noise
+
+29
+00:00:39,052 --> 00:00:40,200
+ke 12 dB.
+
+30
+00:00:40,240 --> 00:00:42,197
+Klik Preview untuk mendengarkan hasilnya.
+
+31
+00:00:42,237 --> 00:00:43,223
+Kalau sudah sesuai,
+
+32
+00:00:43,263 --> 00:00:44,285
+langsung klik OK.
+
+33
+00:00:44,325 --> 00:00:46,282
+Sekarang, coba dengarkan perbedaannya.
+
+34
+00:00:46,322 --> 00:00:48,179
+Ini suara sebelum dibersihkan.
+
+35
+00:00:49,560 --> 00:00:51,360
+Dan ini setelah dibersihkan.
+
+36
+00:00:52,625 --> 00:00:53,863
+Jauh lebih jernih, kan?
+
+37
+00:00:53,903 --> 00:00:55,303
+Tapi ingat, jangan terlalu
+
+38
+00:00:55,343 --> 00:00:56,958
+tinggi mengatur pengurangan noise,
+
+39
+00:00:56,998 --> 00:00:58,326
+karena bisa membuat suara kamu
+
+40
+00:00:58,366 --> 00:00:59,900
+terdengar seperti robot.
