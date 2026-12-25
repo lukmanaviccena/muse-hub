@@ -11,7 +11,7 @@ Muat source "$HOME/workspace/production-video/config/production.env" dari Bash. 
 
 ## 3. Bahan dan izin
 
-Gunakan rekaman narasi saya bila terlampir. Jika belum ada, minta rekaman naskah.txt terlebih dahulu. Jangan gunakan layanan berbayar atau mengunggah aset. Narasi harus jelas dan santai. Jangan mempercepat suara untuk mengejar durasi. Verifikasi ASET.md dan izin setiap SFX. Jika izin tidak jelas, gunakan narasi saja tanpa aset tersebut. Cari TTF melalui scripts/fonts.py. Jangan unduh font baru.
+Gunakan rekaman narasi saya bila terlampir. Jika belum ada, minta rekaman naskah.txt terlebih dahulu. Jangan gunakan layanan berbayar atau mengunggah aset. Narasi harus jelas dan santai. Jangan mempercepat suara untuk mengejar durasi. Gunakan mode voice-only di src/audio.json. Jangan salin SFX atau musik. Cari TTF melalui scripts/fonts.py. Jangan unduh font baru.
 
 ## 4. Naskah dan acuan kata
 
@@ -48,16 +48,16 @@ Sorot kata yang diucapkan, jangan menumpuk karaoke di kartu. Pertahankan bilanga
 
 ## 9. Audio
 
-Transkripsikan rekaman dengan Faster Whisper Tiny lokal, periksa angka dan kata jangkar, lalu jalankan scripts/pace.py. Setelah “Jangan buru-buru!”, beri waktu berpikir minimal dua detik sebelum hitungan. Tampilkan soal dan dua pilihan selama anak berpikir. Angka 3, 2, 1 masing-masing tampil satu detik dan sinkron dengan suara. Setelah kata terakhir, tahan penutup dua detik. Buat assets/voice.wav PCM mono 48 kHz 16-bit dan assets/words.json. Gunakan public/voice.wav dan src/words.json yang sudah digeser bersama.
+Ikuti urutan SKILL.md: siapkan WAV 48 kHz dan salinan 16 kHz untuk Whisper Tiny, jalankan words.py --raw lalu --align terhadap naskah, periksa angka dan kata jangkar, baru jalankan scripts/pace.py. Jangan menerka timing kata yang hilang. Setelah “Jangan buru-buru!”, beri waktu berpikir minimal dua detik sebelum hitungan. Tampilkan soal dan dua pilihan selama anak berpikir. Angka 3, 2, 1 masing-masing tampil satu detik dan sinkron dengan suara. Setelah kata terakhir, tahan penutup dua detik. Buat assets/voice.wav PCM mono 48 kHz 16-bit dan assets/words.json. Gunakan public/voice.wav dan src/words.json yang sudah digeser bersama.
 
 ## 10. Resource dan benchmark
 
 Ukur waktu satu still paling padat sebelum render. Pastikan TypeScript dan font lulus. Jangan menurunkan resolusi secara otomatis.
-Gunakan satu worker CPU. Ukur minimum MemAvailable dan sisa cgroup. Di bawah 1 GiB, cek ulang tiga kali dengan jarak 30 detik. Still ringan butuh 512 MiB, produksi 1 GiB. Sisakan 5 GiB disk. Hentikan job sendiri jika RAM di bawah 100 MiB atau swap aktif tersisa kurang dari 150 MiB. Jangan jalankan Whisper bersama renderer.
+Gunakan satu worker CPU. Metrik VM opsional, hanya untuk laporan. Mulai tanpa ambang RAM, swap, CPU atau disk. Jangan menunggu atau menghentikan proses berdasarkan metrik tersebut. Jangan jalankan Whisper bersama renderer.
 
 ## 11. Checkpoint dan revisi
 
-Simpan input asli, kata awal, hasil pacing dan revisi soal secara terpisah. Jika timing berubah, buat revisi baru. Ekspor melalui bash scripts/render.sh. Jangan menyambung potongan render yang gagal.
+Simpan input asli, kata awal, hasil pacing dan revisi soal secara terpisah. Jika timing berubah, buat revisi baru. Jalankan bash scripts/render.sh preview untuk sepuluh still dan timing.json, kemudian bash scripts/render.sh untuk ekspor. Verifikasi reuse bundle bila input sama. Jangan menyambung potongan render yang gagal.
 
 ## 12. Kendali mutu
 

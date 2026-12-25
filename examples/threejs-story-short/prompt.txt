@@ -2,7 +2,7 @@ Buat video animasi pendek berjudul “Semua Berhenti” dari naskah.txt dan reka
 
 ## 1. Lingkungan
 
-Cari video_production dan threejs_story_short lewat muse.skill_search. Ikuti SKILL.md versi yang memakai shots/*.js, guard.mjs dan profil 720×1280 24 fps. Jika masih versi HTML lama, berhenti dan minta paket revisi. Jangan instal ulang environment.
+Cari video_production dan threejs_story_short lewat muse.skill_search. Ikuti SKILL.md versi yang memakai shots/*.js dan profil 720×1280 24 fps. Jika masih versi HTML lama, berhenti dan minta paket revisi. Jangan instal ulang environment.
 Muat source "$HOME/workspace/production-video/config/production.env" dari Bash. Periksa manifest, browser dan font CORE. Jangan install ulang atau bekerja di folder skill.
 
 ## 2. Spesifikasi
@@ -56,12 +56,12 @@ Narasi saja, tanpa musik. Pertahankan napas dan jeda. Gunakan normalisasi dua ta
 
 ## 10. Resource dan benchmark
 
-Render satu per satu lewat SwiftShader tanpa GPU. Periksa still 360×640 tiap adegan, lalu ukur benchmark satu detik pada resolusi final. Jika aman, langsung lanjutkan render 720×1280, 9:16, 24 fps. Gunakan checkpoint valid jika pekerjaan terputus. Jangan masukkan benchmark ke MP4 final atau menimpa hasil lama.
-Gunakan satu worker CPU. Ukur minimum MemAvailable dan sisa cgroup. Di bawah 1 GiB, cek ulang tiga kali dengan jarak 30 detik. Still ringan butuh 512 MiB, produksi 1 GiB. Sisakan 5 GiB disk. Hentikan job sendiri jika RAM di bawah 100 MiB atau swap aktif tersisa kurang dari 150 MiB. Jangan jalankan Whisper bersama renderer.
+Render satu per satu lewat SwiftShader tanpa GPU. Periksa still 360×640 tiap adegan, lalu ukur benchmark satu detik pada resolusi final. Jika benchmark dan pemeriksaan visual lulus, lanjutkan render 720×1280, 9:16, 24 fps. Gunakan checkpoint valid jika pekerjaan terputus. Jangan masukkan benchmark ke MP4 final atau menimpa hasil lama.
+Gunakan satu worker CPU. Metrik VM opsional, hanya untuk laporan. Mulai tanpa ambang RAM, swap, CPU atau disk. Jangan menunggu atau menghentikan proses berdasarkan metrik tersebut. Jangan jalankan Whisper bersama renderer.
 
 ## 11. Checkpoint dan revisi
 
-Gabungkan kit dan koreografi lewat merge.py. Periksa SHOT_LEN dan timeScale. Pakai checkpoint yang cocok dengan hash dan profil browser. Jika hanya satu shot berubah, validasi ulang semuanya dan render ulang yang tidak cocok. Beri assemble.sh daftar work/s01.mp4 sampai work/s06.mp4 eksplisit sesuai SKILL.md.
+Gabungkan kit dan koreografi lewat merge.py. Periksa SHOT_LEN dan timeScale. Pakai checkpoint yang cocok dengan hash dan profil browser. Catat SHA-256 dan mtime sebelum dan sesudah mengulang satu shot identik. Pastikan tidak ada encode ulang. Jika satu shot berubah, merge ulang HTML-nya, arsipkan MP4 shot tersebut, lalu validasi ulang keenam shot sebelum assembly. Jangan menganggap markup baru cocok dengan MP4 lama. Beri assemble.sh daftar work/s01.mp4 sampai work/s06.mp4 eksplisit sesuai SKILL.md.
 
 ## 12. Kendali mutu
 

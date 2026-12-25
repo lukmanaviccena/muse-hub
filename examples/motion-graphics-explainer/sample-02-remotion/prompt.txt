@@ -96,9 +96,9 @@ Salin master ke lokasi input yang diminta template. Pastikan hanya satu stream a
 
 ## 10. Resource dan benchmark
 
-Periksa MemAvailable, sisa RAM cgroup, swap aktif, CPU, ruang kosong dan batas sesi sesuai video_production. Tutup Whisper sebelum membuka renderer. Gunakan satu worker dan satu pekerjaan berat pada satu waktu. Jangan jalankan server preview yang tidak diperlukan.
+Metrik VM opsional. Jangan menunggu atau menghentikan render berdasarkan angka RAM, swap, CPU atau disk. Tutup Whisper sebelum membuka renderer. Gunakan satu worker dan satu pekerjaan berat pada satu waktu. Jangan jalankan server preview yang tidak diperlukan.
 
-Uji still dan klip pendek dari bagian paling padat, misalnya saat menu terbuka. Ukur waktu, jumlah frame dan memori jika tersedia. Pisahkan berkas uji dari ekspor final. Jika RAM tidak aman untuk Full HD, simpan progres dan laporkan kendalanya. Jangan mematikan proses pengguna.
+Uji still dan klip pendek dari bagian paling padat, misalnya saat menu terbuka. Ukur waktu, jumlah frame dan memori jika tersedia. Pisahkan berkas uji dari ekspor final. Jangan mematikan proses pengguna.
 
 Dari root project, uji bash render.sh still 2.5 lalu bash render.sh preview 18 23 (akhir eksklusif). Sesuaikan rentang dengan pembukaan menu pada rekaman baru. Periksa label, posisi kursor dan sinkronisasi suara sebelum render penuh. MP4 referensi lama bukan acuan metadata, loudness atau kecepatan engine saat ini.
 

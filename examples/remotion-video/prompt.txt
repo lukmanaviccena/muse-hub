@@ -49,8 +49,8 @@ Narasi antusias tetapi jelas. Tanpa musik. Bunyi gelembung pendek hanya jika ter
 
 ## 10. Resource dan benchmark
 
-Uji still dari empat adegan dan tiga detik saat telur berpindah. Gunakan Remotion CORE, satu worker, tanpa CDN atau renderer tambahan.
-Gunakan satu worker CPU. Ukur minimum MemAvailable dan sisa cgroup. Di bawah 1 GiB, cek ulang tiga kali dengan jarak 30 detik. Still ringan butuh 512 MiB, produksi 1 GiB. Sisakan 5 GiB disk. Hentikan job sendiri jika RAM di bawah 100 MiB atau swap aktif tersisa kurang dari 150 MiB. Jangan jalankan Whisper bersama renderer.
+Jalankan "$P/python-venv/bin/python" -B "$HOME/workspace/custom-skills/remotion_video/preflight.py" remotion_edukasi_sains_eksperimen props.json dari project. Setelah timing terkunci, ulangi dengan --frames dan --cuts berisi total frame serta tiga indeks awal adegan berikutnya dari VO aktual. Simpan reviewFrames. Cek tipe, still tiap pose dan dua sisi setiap cut. Gunakan --concurrency=1 hanya untuk render video, bukan still. Uji tiga detik saat telur berpindah. Gunakan Remotion CORE, satu worker, tanpa CDN atau renderer tambahan.
+Gunakan satu worker CPU. Metrik VM opsional, hanya untuk laporan. Mulai tanpa ambang RAM, swap, CPU atau disk. Jangan menunggu atau menghentikan proses berdasarkan metrik tersebut. Jangan jalankan Whisper bersama renderer.
 
 ## 11. Checkpoint dan revisi
 
@@ -67,7 +67,7 @@ Serahkan MP4, contact sheet, props dan laporan di ~/workspace/your_files/telur-m
 
 ## 14. Laporan
 
-Catat ID preset, bahan, asal aset, versi Remotion, durasi, frame, hasil benchmark, RAM, pemeriksaan audio dan sinkronisasi.
+Catat ID preset, bahan, asal aset, versi Remotion, durasi, frame, hasil benchmark, RAM bila terukur, pemeriksaan audio dan sinkronisasi.
 
 ## 15. Eksekusi
 

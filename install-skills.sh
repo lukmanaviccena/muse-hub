@@ -30,13 +30,13 @@ manifest = state / 'manifest.json'
 pending = state / 'pending.json'
 
 repos = [
-    ('skills-kuis-anak', '2848b93870c01196ec55f2b5d13be348186eeccb', 'kuis_anak', 'ef8e3d40d12345039f2d1d27f640aab96084e89a45dc702181fa61eb8e99fe8d'),
-    ('skills-motion-graphics-explainer', 'a6dd2bcf4041eb38d79a2ad71056c6e576178e5b', 'motion_graphics_explainer', 'ffc1fdb35ac2ce25a35a4ccd0e54ea9d20bee275f53a9afbd20bd96b5d629bd1'),
-    ('skills-motion-reels-studio', '2f030a26482f9ff49d2dc25cbb7e9ea97d09a84a', 'motion_reels_studio', 'e1808a676d872edc6959ae2700896b75f6a2bf0862af13ee436710be5499d71b'),
-    ('skills-threejs-story-short', '25d738c36f81ab17a5d907aa8451e2326c5631a3', 'threejs_story_short', '151a6884e053cd25babead5416c26af5087e513dc6cf13e22e39d7b260fad734'),
-    ('skills-vscode-lyric-studio', '228505e86b6a04f474f37038fc92d777e6696031', 'vscode_lyric_studio', 'c90b07e70414b1b7e79d7114e1dcf7b079f594479db72a0b061a3130e596aa08'),
+    ('skills-kuis-anak', 'a2435cd2a28dbee2269608bc0c9c5ac7476e02e7', 'kuis_anak', '1d8c68c7195488094dc11af661436a7c3a83a9a1a0c6fabbe8e58cc9cd81ad42'),
+    ('skills-motion-graphics-explainer', '35f93b38f02985f6bf33668f92490503a75c4510', 'motion_graphics_explainer', '69c4be192a0bc786ce6e38651af76e9f510df9ea936a30804c7e54e7e44d54e1'),
+    ('skills-motion-reels-studio', '8071b5cfbb3336e58c03a1b8063dd86b052593d9', 'motion_reels_studio', '836dcd974fdd4a6ba5b604bde1d0af5922ddda74a151e3f80c8088e34042a1c3'),
+    ('skills-threejs-story-short', '685ca8ae7df2a76e39623ca6ba2fde2473aa2a05', 'threejs_story_short', '6a4e1316fa6c9a97ace9c7ad0681578230b6e34fee7ee53903d5ac94a94a501c'),
+    ('skills-vscode-lyric-studio', '99abd2c3e9649f107d0c92b542aae969ca6944c2', 'vscode_lyric_studio', 'fe20133fe90a2a41f7b06ba5521fd537ce93f2f5d6a65a74573a4e927e9e2c87'),
     ('skills-youtube-agent', 'e9f2cb948efec150ee515257850d954027d51439', 'skills', 'f7afe0767aa4496cd374b5eb2537737e5b4d1aea658732661d2dd39c150e9422'),
-    ('skills-remotion-video', 'e49bcd7fdb38f7e39eb574571f15b7073b28b4ff', 'custom-skills', '4d3975326cb8efe953942304a53d1a41ffe74c7f6613571692d716c0646b2c22'),
+    ('skills-remotion-video', 'a6e6a9be2644ffd2e2b0a512cf8f0f4fd590c112', 'custom-skills', 'df77f6a37a203485c30f195246f10f94975b1e0fa913d7a4a95ad36499f24ae8'),
 ]
 legacy = {
     'kuis_anak': '87a94afc4111c477385296ea52569d93070f16b7c75fdad4c371a5918430cb5c',
@@ -142,7 +142,8 @@ def validate(folder, name):
     data = yaml.safe_load((folder / 'skill.yaml').read_text(encoding='utf-8-sig'))
     keys = {'name', 'title', 'description', 'category', 'include_in_prompt'}
     require(isinstance(data, dict) and data.keys() == keys and data['name'] == name, folder)
-    require(isinstance(data['include_in_prompt'], bool) and all(isinstance(data[k], str) and data[k].strip() for k in keys - {'include_in_prompt'}), folder)
+    require(data['include_in_prompt'] is (name in ('kuis_anak', 'motion_graphics_explainer')), f'include_in_prompt salah: {name}')
+    require(all(isinstance(data[k], str) and data[k].strip() for k in keys - {'include_in_prompt'}), folder)
     body = (folder / 'SKILL.md').read_text(encoding='utf-8-sig').strip()
     require(body and body.splitlines()[0].strip() != '---', folder)
 
@@ -186,7 +187,11 @@ def packages():
             result[name] = (folder, digest(folder, git=(folder / '.git').is_dir()))
     require(set(result) == {n for n in legacy if not n.startswith('remotion_')} | added, 'Daftar skill berbeda')
     package = result['remotion_video'][0]
-    ids = [p.stem for p in package.glob('presets/*/*.md')]
+    presets = list(package.glob('presets/*/*.md'))
+    categories = {'islami','edukasi','komik','komedi','kreatif_bisnis'}
+    require(all(sum(p.parent.name == k for p in presets) == 10 for k in categories), 'Kategori preset berbeda')
+    require(all((package / file).is_file() for file in ('catalog.md', 'preflight.py', 'references/bersama.md')), 'Paket remotion_video tidak lengkap')
+    ids = [p.stem for p in presets]
     require(len(ids) == 50 and set(ids) == legacy.keys() - result.keys(), 'ID preset berbeda')
     require((package / 'WAJIBBACA.md').read_bytes() == (package.parent.parent / 'WAJIBBACA.md').read_bytes(), 'WAJIBBACA berbeda')
     return result

@@ -6,6 +6,8 @@ Siapkan Muse sekali untuk membuat video dan menganalisis konten YouTube. Runtime
 
 **Setup lengkap**
 
+[Prompt instalasi baru](setup-fresh.txt) untuk menyiapkan 44 skill dan memeriksa 50 preset. Pengujian produksi dilakukan terpisah. Versi singkat:
+
 > Siapkan Muse Love dari https://github.com/lukmanaviccena/muse-love. Untuk instalasi baru, clone main via HTTPS dengan --depth 1 --filter=blob:none --sparse ke ~/workspace/production-video/sources/muse-love. Jangan menimpa folder lama. Baca PANDUAN.md dari commit yang sama dengan installer, laporkan preflight, lalu jalankan setup lengkap sampai tes akhir. Jangan unggah file saya.
 
 **CORE saja**
@@ -34,7 +36,7 @@ Target **44 skill** (27 CORE dan 17 custom dari tujuh repo) setelah setup lengka
 | motion_reels_studio | 1 | Reels 2D dengan caption per kata, Python CPU tanpa browser |
 | threejs_story_short | 1 | Cerita 3D per shot, SwiftShader |
 | vscode_lyric_studio | 1 | Tipografi lirik dari audio dan teks pengguna |
-| remotion_video | 1 | [50 preset kreatif](https://github.com/lukmanaviccena/skills-remotion-video/blob/e49bcd7fdb38f7e39eb574571f15b7073b28b4ff/custom-skills/remotion_video/catalog.md) dalam lima kategori, bukan 50 renderer |
+| remotion_video | 1 | [50 preset kreatif](https://github.com/lukmanaviccena/skills-remotion-video/blob/a6e6a9be2644ffd2e2b0a512cf8f0f4fd590c112/custom-skills/remotion_video/catalog.md) dalam lima kategori, bukan 50 renderer |
 | YouTube | 11 | Analisis data lokal, naskah, strategi dan metadata |
 
 **Nama CORE**
@@ -49,7 +51,7 @@ yt_audit, yt_chapters, yt_comment, yt_edit, yt_package, yt_plan, yt_retention, y
 
 ## Produksi dan contoh
 
-Mulai dari [tujuh contoh](examples/README.md). Profil umum 1280×720 atau 720×1280 pada 24 fps, maksimal 30 fps. Gunakan satu worker. Jalankan Whisper, browser dan encoding berat bergantian. Sebelum produksi, periksa batas RAM efektif termasuk cgroup, swap dan disk sesuai panduan. Sisakan minimal 5 GiB disk. Project di `~/workspace/production-video/projects/<slug>/`, hasil di `~/workspace/your_files/<slug>/`.
+Mulai dari [tujuh contoh](examples/README.md). Profil umum 1280×720 atau 720×1280 pada 24 fps, maksimal 30 fps. Gunakan satu worker. Tutup Whisper sebelum render. Jalankan satu job berat per giliran. Mulai render tanpa ambang RAM, swap, CPU atau disk. Metrik VM opsional. Project di `~/workspace/production-video/projects/<slug>/`, hasil di `~/workspace/your_files/<slug>/`.
 
 ## Installer tahap 6b
 
@@ -72,4 +74,4 @@ Tambahkan `--json` untuk laporan mesin. Jalankan --check lalu cari semua nama le
 
 ## Hak penggunaan
 
-Ikuti lisensi setiap sumber. Pertahankan NOTICE, OFL, LICENSE dan [WAJIBBACA Remotion](https://github.com/lukmanaviccena/skills-remotion-video/blob/e49bcd7fdb38f7e39eb574571f15b7073b28b4ff/WAJIBBACA.md) tanpa perubahan. Paket preset pihak lain tidak untuk dijual ulang. Inventaris ASET.md bukan bukti izin. Hak distribusi audio bawaan Kuis dan Motion belum terverifikasi. Gunakan hanya bahan yang izinnya jelas. Rekaman, lirik dan video contoh pribadi tidak disertakan.
+Ikuti lisensi setiap sumber. Pertahankan NOTICE, OFL, LICENSE dan [WAJIBBACA Remotion](https://github.com/lukmanaviccena/skills-remotion-video/blob/a6e6a9be2644ffd2e2b0a512cf8f0f4fd590c112/WAJIBBACA.md) tanpa perubahan. Paket preset pihak lain tidak untuk dijual ulang. Inventaris ASET.md bukan bukti izin. Hak distribusi audio bawaan Kuis dan Motion belum terverifikasi. Gunakan hanya bahan yang izinnya jelas. Rekaman, lirik dan video contoh pribadi tidak disertakan.

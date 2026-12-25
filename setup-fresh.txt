@@ -1,0 +1,34 @@
+SETUP 00 — Instalasi lengkap Muse Love pada workspace baru
+
+Siapkan lingkungan produksi persisten, bukan satu project sementara. Target: 27 skill CORE dan adapter, 17 skill custom dari tujuh repo, 50 preset di dalam remotion_video. Jangan mulai produksi contoh. Ikuti urutan berikut.
+
+1. Periksa workspace dan pekerjaan aktif tanpa mengubah apa pun. Jangan menyentuh instalasi lama, project, hasil ekspor, konfigurasi sistem, akun atau skill lain. Jika sudah ada instalasi atau transaksi tertunda, laporkan lokasi dan minta keputusan resume. Jangan reset, upgrade, rollback, restart atau membersihkan folder otomatis.
+
+2. Ambil rilis publik ke folder baru, tanpa token. Jalankan di Bash hanya jika tujuan belum ada:
+
+set -euo pipefail
+umask 077
+P="$HOME/workspace/production-video"
+repo="$P/sources/muse-love"
+[[ ! -e "$repo" && ! -L "$repo" ]]
+mkdir -p "$P/sources"
+GIT_TERMINAL_PROMPT=0 git clone --depth 1 --filter=blob:none --sparse --branch main https://github.com/lukmanaviccena/muse-love.git "$repo"
+git -C "$repo" rev-parse HEAD
+git -C "$repo" status --short
+test -s "$repo/PANDUAN.md" && test -s "$repo/install-skills.sh" && test -s "$repo/setup-fresh.txt"
+if grep -q '228505e86b6a04f474f37038fc92d777e6696031' "$repo/install-skills.sh"; then
+  echo 'Pin VSCode lama. Jangan instal rilis ini.' >&2
+  exit 1
+fi
+
+3. Catat SHA lengkap. Baca PANDUAN.md dan tinjau installer dari checkout tersebut. Jangan pakai panduan, skrip atau pin dari revisi lain. Jika checkout tidak memuat setup-fresh.txt atau masih memuat pin lama, hentikan setup dan laporkan SHA. Jika ada peringatan keamanan, jelaskan sumber, file, baris dan risiko bila diketahui. Hormati seluruh permintaan persetujuan Muse. Jangan menjalankan skrip langsung dari jaringan. Gunakan hanya sumber publik yang diperlukan, tanpa unggahan, sudo, perubahan sistem, TTS, API berbayar, Drive, login, publikasi atau layanan generatif. Gunakan aset uji lokal tahap 7 sesuai panduan.
+
+4. Laporkan preflight lalu kerjakan tahap 0–9 sesuai panduan, profil lengkap termasuk 6b, 8a dan 8c. Lewati 8b dan fitur opsional. Pasang sekali di ~/workspace/production-video, termasuk Python venv, FFmpeg/FFprobe, Remotion, HyperFrames, browser masing-masing, Puppeteer, Whisper Tiny lokal, font, wrapper, skill dan dependensi wajib. Kunci versi dan checksum. Muat source "$HOME/workspace/production-video/config/production.env" pada setiap sesi Bash setelah tersedia. Gunakan satu worker CPU, tahap berat berurutan, SwiftShader untuk WebGL. Pertahankan sandbox browser. Jika browser gagal, simpan stderr dan laporkan kendala tanpa mengubah keamanan global.
+
+5. Jangan menetapkan ambang atau menunggu RAM, swap, CPU, disk, cgroup atau metrik VM. Jangan pasang watchdog atau retry berdasarkan angka tersebut. Metrik hanya untuk laporan bila tersedia. Jika proses benar-benar gagal, simpan exit code, stderr tanpa rahasia, hasil valid dan langkah resume. Lanjutkan tahap independen yang aman.
+
+6. Pada 6b jalankan instalasi default sesuai panduan, bukan --upgrade. Dari folder rilis yang sama jalankan bash install-skills.sh --check --json. Verifikasi tujuh pin dan checksum, 17 ID custom, 50 preset unik dalam lima kategori dan pemberitahuan lisensi. Periksa muse.skill_search untuk tiap ID CORE dan custom, bukan hanya jumlah folder. Pisahkan hasil pencarian yang belum terbukti dari instalasi. Jangan mendaftarkan 50 preset sebagai 50 skill. Pastikan ekstraktor VSCode mendukung --outro, renderer Three.js tidak mengimpor guard.mjs dan tidak ada ambang resource yang menghentikan render. Jika berbeda, laporkan revisi dan jangan mengedit instalasi.
+
+7. Uji render aktual FFmpeg Native, Canvas Puppeteer, Remotion, HyperFrames, GSAP, Lottie, Three.js, font, subtitle, audio dari bahan uji berizin, transkripsi lokal dan timestamp kata. Periksa FFprobe, decode penuh dan frame hasil. Ulangi pemeriksaan persistensi dari shell bersih tanpa instalasi ulang. Tahap 8c kali ini hanya verifikasi integrasi. Jangan menguji produksi custom sampai ada perintah kasus tersendiri.
+
+8. Simpan state/manifest.json dan reports/setup.md. Serahkan salinan setup.md dan klip uji yang lulus di folder baru ~/workspace/your_files/setup-fresh/. Cantumkan SHA pusat, pin sumber, versi, lokasi, bukti tiap tes, waktu, 27+17 hasil discovery, 50 preset, status, kegagalan, solusi dan perintah resume. Bedakan PASS, WARNING, FAIL, LEWATI dan BELUM DIUJI. Beri klasifikasi sesuai panduan. Berhenti untuk audit. Jangan menjalankan UJI 01 otomatis.

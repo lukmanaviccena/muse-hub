@@ -4,7 +4,7 @@
 
 Ini runbook untuk agent dengan Bash dan akses file, bukan skrip yang berjalan saat diunggah. Kerjakan setelah ada perintah eksplisit. Satu instruksi pengguna memulai seluruh proses. Baca sampai akhir dahulu. Buat sendiri file pendukung di VM. Jalankan tahap dalam urutan tertulis, bukan dengan mengeksekusi Markdown mentah. Tiap blok perintah dijalankan di Bash terpisah; simpan status keluar dan log per tahap. Jika prasyarat gagal, lanjutkan tahap independen dan laporkan yang tertunda. Pasang browser rendering resmi yang dipin oleh masing-masing engine di workspace sesuai tahap 4. Jangan gunakan atau ubah browser internal Muse. Patuhi izin eksekusi dan jaringan platform. Jangan minta pengguna menyalin blok terminal. Tujuan: lingkungan siap menerima brief apa pun, bukan menentukan gaya atau format produksi.
 
-- **CORE:** jalankan tahap 1–8 termasuk 8a dan, untuk setup lengkap, 8c. Pertahankan Remotion dan HyperFrames beserta browser masing-masing, FFmpeg, Whisper Tiny, 10 keluarga font, Kenney, sintesis lokal, 27 skill utama dan adapter, manifest serta semua tes dasar. Setup lengkap (default) mencakup tahap 6b tanpa lampiran. Jika diminta “CORE saja”, lewati 6b. Simpan pilihan di manifest dan pertahankan saat resume kecuali pengguna mengubahnya. Tahap 8b hanya atas permintaan.
+- **CORE:** jalankan tahap 1–8 termasuk 8a dan, untuk setup lengkap, 8c. Pertahankan Remotion dan HyperFrames beserta browser masing-masing, FFmpeg, Whisper Tiny, 10 keluarga font, aset lokal Kenney, 27 skill utama dan adapter, manifest serta semua tes dasar. Setup lengkap (default) mencakup tahap 6b tanpa lampiran. Jika diminta “CORE saja”, lewati 6b. Simpan pilihan di manifest dan pertahankan saat resume kecuali pengguna mengubahnya. Tahap 8b hanya atas permintaan.
 - **Sesuai kebutuhan:** lewati bagian opsional tanpa mengunduh, membuka konektor atau menguji layanan jika tidak diperlukan. Catat LEWATI beserta alasan, bukan PASS atau TERTUNDA. Saat melanjutkan setup, jangan mengaktifkan bagian yang dilewati kecuali diminta.
 - **Gunakan versi yang sudah berfungsi.** Periksa kompatibilitas, integritas dan hasil tes lokal terlebih dahulu. Jangan mencari versi terbaru, memasang ulang, menghapus paket lama atau memperbarui komponen yang lulus. Untuk instalasi baru pilih versi stabil kompatibel dari sumber resmi. Simpan versi, revisi, checksum dan lockfile. Gunakan kembali saat resume.
 - Perbaiki hanya komponen yang hilang, gagal, tidak kompatibel atau tidak aman. Untuk perbaikan atau pembaruan yang diminta, uji versi pengganti di staging terpisah sebelum mengalihkan wrapper. Simpan konfigurasi sebelumnya untuk rollback. Jangan mengubah dependency project lama tanpa izin.
@@ -18,11 +18,8 @@ Ini runbook untuk agent dengan Bash dan akses file, bukan skrip yang berjalan sa
 Baseline audit pengguna 21 Desember 2026, bukan nilai tetap: Ubuntu 24.04 x86_64, 4 vCPU, RAM 7,8 GiB tetapi hanya 797 MiB tersedia, tanpa GPU. Home 150 GB, /tmp 512 MiB. Python 3.12, Node 24, npm 10, FFmpeg 9.1 dan Muse Browser sudah ada saat audit. Verifikasi ulang:
 
 ```bash
-head -3 /etc/os-release; uname -m; id -u; nproc; free -h
-df -h "$HOME" "$HOME/workspace" /tmp /
-for k in memory.current memory.max cpu.max pids.max; do
-  f=/sys/fs/cgroup/$k; if test -r "$f"; then printf '%s: ' "$k"; head -1 "$f"; fi
-done
+head -3 /etc/os-release || true
+uname -m; id -u
 for x in node npm python3 pip git curl jq tar unzip xz fc-list fc-match ffmpeg ffprobe; do command -v "$x" || echo "TIDAK ADA: $x"; done
 node -v || echo 'Node belum tersedia'
 npm -v || echo 'npm belum tersedia'
@@ -35,7 +32,7 @@ printf 'Platform render: '; uname -sm; getconf GNU_LIBC_VERSION
 
 Periksa dokumentasi lokal ~/docs tentang persistensi, template custom skill, batas tool dan metode pencarian. Hanya untuk unduhan yang diperlukan, cek akses ke registry npm, PyPI, GitHub, Google Fonts dan Hugging Face. HTTP HEAD bukan bukti unduhan berhasil. Jangan cetak environment lengkap. Jika bukan Linux x86_64, sesuaikan binary resmi dengan arsitektur, jangan menjalankan paket yang salah.
 
-**Aturan sumber daya** (ambang konservatif, bukan jaminan): sebelum tiap proses berat hitung MemAvailable dari /proc/meminfo, batasi lagi dengan sisa cgroup bila angka tersedia. Jangan hitung swap sebagai RAM. Di bawah 1 GiB, kerjakan audit, berkas, unduhan streaming dan tes ringan dulu. Periksa lagi tiga kali berselang 30 detik sambil mengerjakan tugas lain. Bila tetap rendah, tunda model besar dan benchmark HD. Untuk uji kecil saja, jika tersedia pemantauan memori dan swap yang memadai, coba satu still lalu satu klip 640×360 secara berurutan. Pantau selama proses; hentikan hanya job uji bila MemAvailable turun di bawah 100 MiB, sisa swap aktif di bawah 150 MiB atau ada tekanan memori berat. Bila tidak aman, simpan checkpoint dan tunda. Mulai satu worker dan satu pekerjaan pada satu waktu. Jangan jalankan Whisper, build npm, browser atau encode berat bersamaan. Tutup browser dan akhiri proses transkripsi setelah digunakan. Jangan memuat semua frame ke RAM. Ukur RSS dan ruang disk; hentikan pekerjaan sendiri jika tekanan memori tinggi. Sisakan minimal 5 GiB di workspace setelah estimasi unduhan, ekstraksi dan hasil kerja. Jangan menurunkan kualitas final tanpa izin.
+**Aturan sumber daya**: Metrik VM opsional, hanya untuk laporan. Mulai tanpa ambang RAM, swap, CPU atau disk. Jangan menunggu atau menghentikan proses berdasarkan metrik tersebut. Tidak perlu polling atau watchdog memori. Jika proses benar-benar gagal, catat exit code dan stderr, pertahankan checkpoint valid. Mulai satu worker dan satu pekerjaan pada satu waktu. Jangan tumpuk job Whisper, build npm atau render. Browser dan encoder dari satu pipeline boleh aktif bersama saat mengalirkan frame. Tutup browser dan akhiri proses transkripsi setelah digunakan. Jangan memuat semua frame ke RAM. Catat RSS dan ruang disk hanya jika tersedia. Jangan menurunkan kualitas final tanpa izin.
 
 ## 2. Workspace dan resume
 
@@ -74,7 +71,7 @@ if [[ -s "$P/config/hyperframes.path" ]]; then
   HYPERFRAMES_BROWSER_PATH=$(<"$P/config/hyperframes.path")
   export HYPERFRAMES_BROWSER_PATH PRODUCER_HEADLESS_SHELL_PATH="$HYPERFRAMES_BROWSER_PATH"
 fi
-export PATH="$P/bin:$P/tools/node/bin:$P/python-venv/bin:$P/templates/remotion/node_modules/.bin:$P/tools/hf/node_modules/.bin:$PATH"
+export PATH="$P/bin:$P/tools/node/bin:$P/tools/ffmpeg/bin:$P/python-venv/bin:$P/templates/remotion/node_modules/.bin:$P/tools/hf/node_modules/.bin:$PATH"
 export HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 ENV
 fi
@@ -120,7 +117,7 @@ Gunakan Node LTS dan npm bawaan bila memenuhi syarat engine. Periksa versi melal
 
 ### Runtime dan paket media
 
-Periksa Node LTS, npm, Python 3.10+, Git, FFmpeg 6.1+, FFprobe, fontconfig dan alat arsip sesuai tahap 0. Bila perlu, ambil Node LTS dari [https://nodejs.org/dist/](https://nodejs.org/dist/) dengan SHASUMS256 terverifikasi ke tools/node. Untuk FFmpeg gunakan build Linux stabil yang dirujuk [https://ffmpeg.org/download.html](https://ffmpeg.org/download.html) dan checksum penerbit, di tools/ffmpeg/bin, lalu tambahkan ke PATH wrapper. Bila Python/venv tidak ada atau library OS wajib kurang, laporkan dan minta izin sebelum perubahan sistem.
+Periksa Node LTS, npm, Python 3.10+, Git, FFmpeg 6.1+, FFprobe, fontconfig dan alat arsip sesuai tahap 1. Bila perlu, ambil Node LTS dari [https://nodejs.org/dist/](https://nodejs.org/dist/) dengan SHASUMS256 terverifikasi ke tools/node. Untuk FFmpeg gunakan build Linux stabil yang dirujuk [https://ffmpeg.org/download.html](https://ffmpeg.org/download.html) dan checksum penerbit, di tools/ffmpeg/bin, lalu tambahkan ke PATH wrapper. Bila Python/venv tidak ada atau library OS wajib kurang, laporkan dan minta izin sebelum perubahan sistem.
 
 Jalankan untuk pemasangan baru, pembaruan atau perbaikan. Blok instalasi mengasumsikan tujuan kosong; saat update gunakan path versi baru dan uji sebelum beralih. Gunakan Bash dengan set -euo pipefail per langkah, tangani kegagalan di luar langkah agar tugas independen tetap berjalan.
 
@@ -255,14 +252,20 @@ printf '%s\n' "$version"
 sha256sum "$B"
 tmp=$(mktemp "$P/config/.$ENGINE.XXXXXXXX")
 printf '%s\n' "$B" > "$tmp"
-mv -T "$tmp" "$P/config/$ENGINE.path"
+dest="$P/config/$ENGINE.path"
+if [[ -e "$dest" || -L "$dest" ]]; then
+  [[ ! -L "$dest" && -f "$dest" ]] && cmp -s "$tmp" "$dest" || { echo "Konfigurasi berbeda, simpan untuk rollback sebelum perubahan: $dest" >&2; exit 1; }
+else
+  ln -T "$tmp" "$dest"
+fi
+rm -f -- "$tmp"
 ```
 
-3. Catat per engine di state/browser-paths.json: versi CLI, path absolut, versi browser, sumber, SHA-256, hasil pemeriksaan library dan status render. Simpan konfigurasi lama untuk rollback. Muat ulang production.env, pastikan tiap variabel menunjuk binary yang benar. Gunakan REMOTION_BROWSER_PATH secara eksplisit di CLI Remotion. Untuk HyperFrames verifikasi doctor mengenali Chrome dari environment. Jika template/node_modules dibuat ulang, cek path Remotion dan jalankan ensure ulang hanya bila diperlukan. Jangan menandai render lulus hanya dari doctor.
+3. Catat per engine di state/browser-paths.json: versi CLI, path absolut, versi browser, sumber, SHA-256, hasil pemeriksaan library dan status render. Blok di atas hanya untuk konfigurasi baru atau identik. Jika berbeda, gunakan staging terpisah dan simpan konfigurasi lama untuk rollback. Muat ulang production.env, pastikan tiap variabel menunjuk binary yang benar. Gunakan REMOTION_BROWSER_PATH secara eksplisit di CLI Remotion. Untuk HyperFrames verifikasi doctor mengenali Chrome dari environment. Jika template/node_modules dibuat ulang, cek path Remotion dan jalankan ensure ulang hanya bila diperlukan. Jangan menandai render lulus hanya dari doctor.
 
 ### 4c. Template pengujian
 
-Uji `puppeteer-core` sebagai dependency langsung di `$P/tools/hf` dengan browser Remotion yang sudah diverifikasi. Ini jalur Canvas, Three.js dan VSCode Lyric, berbeda dari installer `@puppeteer/browsers`. Untuk setup lama yang belum mendeklarasikannya, tambahkan hanya paket ini di salinan staging dengan lockfile lama. Jangan memasang ulang HyperFrames. Jika gagal, laporkan jalur terkait dan jangan menonaktifkan proteksi browser.
+Uji `puppeteer-core` sebagai dependency langsung di `$P/tools/hf` dengan browser Remotion yang sudah diverifikasi. Ini jalur Canvas, Three.js dan VSCode Lyric, berbeda dari installer `@puppeteer/browsers`. Untuk setup lama yang belum mendeklarasikannya, tambahkan hanya paket ini di salinan staging dengan lockfile lama. Jangan memasang ulang HyperFrames. Jika gagal, laporkan jalur terkait dan jangan menonaktifkan proteksi browser. Bila proses berjalan sebagai root dan Chrome menolak sandbox, catat stderr, tandai jalur Puppeteer belum lulus dan lanjutkan tes independen. Jangan menyetel flag TRUSTED_ROOT global. Untuk produksi terpisah, ikuti syarat keamanan per perintah di SKILL.md masing-masing.
 
 ```bash
 set -euo pipefail
@@ -294,13 +297,13 @@ JS
 
 - Siapkan native FFmpeg tahap 8 secara independen; gunakan Pillow atau CairoSVG untuk scene kompleks tanpa browser. Jangan melaporkan hasilnya sebagai render engine lain.
 - Buat composition Remotion ber-ID Smoke, entry src/index.tsx, 640×360, 24 fps, 72 frame, dengan teks font lokal bergerak berdasarkan frame, transisi warna dan audio lokal. Buat template HyperFrames setara dari contoh minimal resmi versi terpasang, index.html dan timeline GSAP deterministik. Jangan gunakan login, fitur Pro, template jarak jauh, event telemetry atau cloud render. Verifikasi kontrak versi CLI sebelum render. Jika flag worker berbeda, gunakan opsi resmi padanannya untuk satu worker.
-- Gunakan Poppins Bold dan tone.wav lokal. Tunggu FontFace dan document.fonts.ready sebelum capture. Untuk HyperFrames, gunakan root main, compositions/smoke.html dan timeline GSAP paused yang terdaftar di window.__timelines["smoke"]. Jalankan lint --json, pastikan tanpa error. Untuk Remotion, daftarkan GsapTest, LottieTest dengan bounce.json lokal, dan ThreeTest dengan WebGL software. Buat gerak deterministik sesuai frame, masing-masing 72 frame. Selesaikan aset tahap 7 sebelum render.
+- Gunakan Poppins Bold dari tahap 7 dan tiga detik pertama $P/assets/voices/test.wav dari tahap 5. Siapkan template dahulu, salin bahan uji ke folder aset masing-masing setelah tersedia. Jangan menggunakan audio pengguna untuk tes setup. Tunggu FontFace dan document.fonts.ready sebelum capture. Untuk HyperFrames, gunakan root main, compositions/smoke.html dan timeline GSAP paused yang terdaftar di window.__timelines["smoke"]. Jalankan lint --json, pastikan tanpa error. Untuk Remotion, daftarkan GsapTest, LottieTest dengan bounce.json lokal, dan ThreeTest dengan WebGL software. Buat gerak deterministik sesuai frame, masing-masing 72 frame. Selesaikan aset tahap 7 sebelum render.
 - Remotion Elements dan HyperFrames Registry adalah sumber komponen: siapkan referensi dan cara impor lokal, bukan asumsi keduanya paket npm wajib. Periksa lisensi, biaya dan kode komponen sebelum memasukkannya. Jangan menyalin konten premium.
 
 ## 5. Transkripsi dan narasi
 
 1. Gunakan faster-whisper CPU int8 sebagai jalur utama hemat RAM. Periksa helper lokal transcribe_recordings dan format direktori yang diharapkan. Unduh model multilingual Systran/faster-whisper-tiny dari Hugging Face pada commit terkunci ke models/faster-whisper-tiny, bukan hanya cache. Validasi file model terhadap metadata resmi. Jangan gunakan tiny.en untuk bahasa Indonesia. Jika helper Muse tidak memakai venv ini, buat bin/transcribe sendiri.
-2. Uji audio ujaran nyata, misalnya sampel publik resmi tests/jfk.flac dari [https://github.com/openai/whisper](https://github.com/openai/whisper) pada revisi tercatat, khusus tes, bukan aset distribusi. Konversi ke mono 16 kHz. Contoh tes setelah model tersedia:
+2. Uji audio ujaran nyata, misalnya sampel publik resmi tests/jfk.flac dari [https://github.com/openai/whisper](https://github.com/openai/whisper) pada revisi tercatat, khusus tes, bukan aset distribusi. Konversi ke WAV PCM mono 16 kHz di `$P/assets/voices/test.wav` tanpa menimpa file lama. Untuk tes native tahap 8 pilih sampel dengan ujaran pada tiga detik pertama. Contoh tes setelah model tersedia:
 
 ```bash
 set -euo pipefail
@@ -315,13 +318,14 @@ assert rate == 16000 and audio.ndim == 1 and audio.size
 segments, info = model.transcribe(audio, beam_size=1, word_timestamps=True)
 rows = list(segments)
 assert rows and any(r.text.strip() for r in rows)
+assert any(w.word.strip() and 0 <= w.start < w.end for row in rows for w in row.words or [])
 assert all(0 <= r.start < r.end for r in rows)
 print(info.language, len(rows), 'segments')
 PY
 ```
 
 3. Bandingkan kata kunci dengan audio sumber, simpan hasil SRT dan JSON timestamp kata. Untuk audio panjang, potong dengan overlap, catat offset absolut dan deduplikasi batas chunk. Buat checkpoint tiap chunk. Jangan biarkan model aktif saat render.
-4. Tiny cukup untuk CORE. Bila akurasinya kurang, koreksi dengan naskah asli atau uji Faster Whisper Base, lalu Small bila RAM cukup. Terapkan verifikasi model yang sama, simpan terpisah dan muat satu model saja. Hanya atas permintaan eksplisit dan bila RAM tersedia stabil ≥ 5 GiB, siapkan **OpenAI Whisper Turbo** di venv terpisah tools/whisper-venv: buat dengan python3 -m venv; gunakan pip venv tersebut untuk install torch dari [https://download.pytorch.org/whl/cpu](https://download.pytorch.org/whl/cpu) lalu openai-whisper dari PyPI. Pastikan torch.version.cuda bernilai None dan tidak ada dependensi CUDA. Simpan pip freeze terpisah. Unduh large-v3-turbo.pt secara streaming ke models/openai dari URL model turbo pada rilis resmi [https://github.com/openai/whisper](https://github.com/openai/whisper); validasi SHA-256 sesuai rilis, jangan muat sekaligus ke RAM. Model .pt tidak sama dengan CTranslate2. Gunakan --model_dir eksplisit. Uji turbo --device cpu --fp16 False hanya bila RAM cukup (awal konservatif 5 GiB tersedia dan pantau RSS). Jangan klaim Turbo siap bila baru diunduh. Tiny yang lulus cukup untuk profil ringan.
+4. Tiny cukup untuk CORE. Bila akurasinya kurang, koreksi dengan naskah asli atau uji Faster Whisper Base, lalu Small. Terapkan verifikasi model yang sama, simpan terpisah dan muat satu model saja. Hanya atas permintaan eksplisit, siapkan **OpenAI Whisper Turbo** di venv terpisah tools/whisper-venv: buat dengan python3 -m venv; gunakan pip venv tersebut untuk install torch dari [https://download.pytorch.org/whl/cpu](https://download.pytorch.org/whl/cpu) lalu openai-whisper dari PyPI. Pastikan torch.version.cuda bernilai None dan tidak ada dependensi CUDA. Simpan pip freeze terpisah. Unduh large-v3-turbo.pt secara streaming ke models/openai dari URL model turbo pada rilis resmi [https://github.com/openai/whisper](https://github.com/openai/whisper); validasi SHA-256 sesuai rilis, jangan muat sekaligus ke RAM. Model .pt tidak sama dengan CTranslate2. Gunakan --model_dir eksplisit. Uji turbo --device cpu --fp16 False dan catat RSS bila tersedia. Jangan klaim Turbo siap bila baru diunduh. Tiny yang lulus cukup untuk profil ringan.
 5. Untuk narasi Indonesia gunakan spoken_audio bawaan jika disetujui. Tes satu kalimat netral, simpan WAV, cek durasi dan transkripsikan. Jika perlu biaya/izin yang belum ada, tandai TTS belum diuji. Jangan kirim naskah ke Edge TTS atau ElevenLabs tanpa permintaan. Tes transkripsi lokal tetap berjalan dengan sampel publik.
 
 ## 6. Skill yang dikenali Muse
@@ -331,7 +335,7 @@ Jangan hanya menyalin SKILL.md ber-frontmatter. Periksa template Muse terbaru da
 - [https://github.com/remotion-dev/skills](https://github.com/remotion-dev/skills) : remotion-best-practices, remotion-captions, remotion-create, remotion-docs, remotion-elements, remotion-interactivity, remotion-license, remotion-maps, remotion-markup, remotion-multimedia, remotion-render, remotion-saas, remotion-studio, remotion-upgrade.
 - [https://github.com/heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) : hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling, remotion-to-hyperframes, figma, slideshow. Bedakan panduan lokal dari layanan Pro. Jangan impor instruksi menyembunyikan biaya, menjalankan telemetry atau memberikan izin tambahan.
 - [https://github.com/kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) : audit scripts dan references. Pertahankan struktur sumber, jangan pangkas repo. Bila helper scripts/\_contract.py tersedia dan sudah ditinjau, jalankan doctor dengan Python venv, laporkan required dan optional missing terpisah. Buat skill openai_whisper dari dokumentasi resmi OpenAI dan [https://github.com/SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper). Jangan mengasumsikan skill pribadi dari laptop ikut terunggah.
-- [https://github.com/Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) : dua skill (`earshot`, `real-sound` → adapter `earshot`, `real_sound`), MIT, direvisi 613c86743cc9 saat ditinjau. Hanya `earshot` yang diadaptasi sebagai adapter CLI CPU: membuat dan mendengar SFX dari katalog 922 desain yang dirender kode, tanpa unduhan saat membuat suara, tanpa Claude Code plugin atau MCP server Muse. `real_sound` butuh rekaman berlisensi dari Freesound/Mixkit/composer, jadi tetap TERTUNDA sampai pengguna menyetujui sumber dan lisensinya. Pemasangan butuh sekitar 350 MB (numpy, scipy, soundfile, soxr, numba) di venv terpisah dan hanya dijalankan bila proyek memerlukan sintesis tambahan dan MemAvailable ≥ 2 GiB; lihat tahap 7.
+- [https://github.com/Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) : dua skill (`earshot`, `real-sound` → adapter `earshot`, `real_sound`), MIT, direvisi 613c86743cc9 saat ditinjau. Hanya `earshot` yang diadaptasi sebagai adapter CLI CPU: membuat dan mendengar SFX dari katalog 922 desain yang dirender kode, tanpa unduhan saat membuat suara, tanpa Claude Code plugin atau MCP server Muse. `real_sound` butuh rekaman berlisensi dari Freesound/Mixkit/composer, jadi tetap TERTUNDA sampai pengguna menyetujui sumber dan lisensinya. Pemasangan butuh sekitar 350 MB (numpy, scipy, soundfile, soxr, numba) di venv terpisah dan hanya dijalankan bila proyek memerlukan sintesis tambahan; lihat tahap 7.
 
 Target 27 CORE: video_production, 14 adapter Remotion, 9 adapter HyperFrames, ffmpeg_skill, openai_whisper dan earshot. Adapter earshot berisi panduan dan pemeriksaan kesiapan meskipun CLI opsional belum dipasang. Jangan hitung real_sound, CLI atau layanan eksternal. Laporkan kekurangan terhadap target bila sumber belum diverifikasi.
 
@@ -352,8 +356,8 @@ include_in_prompt: true
 ```markdown
 # Produksi video lokal
 
-- Periksa manifest, RAM tersedia, disk dan status engine. Panggil alat lewat PATH_WRAPPER.
-- Gunakan browser masing-masing dari state/browser-paths.json dan config/production.env melalui wrapper. Periksa hash dan versi sebelum render. Remotion memakai --browser-executable dengan REMOTION_BROWSER_PATH, --concurrency=1 dan --gl=swangle. HyperFrames memakai HYPERFRAMES_BROWSER_PATH dan PRODUCER_HEADLESS_SHELL_PATH dengan --workers 1 --low-memory-mode --no-browser-gpu. Gunakan FPS brief. Jangan memakai browser internal Muse atau mengunduh ulang pada setiap project. Jika engine gagal, laporkan dan tawarkan jalur native.
+- Periksa manifest dan status engine. Mulai tanpa ambang RAM, swap, CPU atau disk. Jangan menunggu metrik VM atau memasang watchdog sumber daya. Panggil alat lewat PATH_WRAPPER.
+- Gunakan browser masing-masing dari state/browser-paths.json dan config/production.env melalui wrapper. Periksa hash dan versi sebelum render. Remotion memakai --browser-executable dengan REMOTION_BROWSER_PATH dan --gl=swangle. Gunakan --concurrency=1 hanya untuk render video. Jalankan still satu per satu. HyperFrames memakai HYPERFRAMES_BROWSER_PATH dan PRODUCER_HEADLESS_SHELL_PATH dengan --workers 1 --low-memory-mode --no-browser-gpu. Gunakan FPS brief. Jangan memakai browser internal Muse atau mengunduh ulang pada setiap project. Jika engine gagal, laporkan dan tawarkan jalur native.
 - Ambil format, durasi, gaya dan hak penggunaan aset dari brief. Buat atau lanjutkan satu folder ~/workspace/production-video/projects/<slug>/ per brief. Semua source, aset terpakai, subtitle, file sementara, preview, revisi dan ekspor wajib berada di dalamnya. Ikuti struktur tahap 2 yang disalin ke skill ini. Jangan mengubah template atau membuat folder project kedua.
 - Pilih Remotion untuk komposisi berbasis frame/data, HyperFrames untuk HTML dan GSAP, FFmpeg untuk pengolahan media. Uji preview resolusi rendah dahulu. Satu worker, satu render per giliran. Lepaskan Whisper sebelum render, tutup browser sesudahnya dan proses frame bertahap.
 - Simpan checkpoint per scene atau rentang frame. Validasi gambar, subtitle, audio dan durasi sebelum menaruh hasil di Library.
@@ -420,7 +424,7 @@ bash "$installer" --check
 
 ### Pemutakhiran dan migrasi
 
-Hanya atas permintaan. Hentikan pekerjaan yang memakai skill terkait. Gunakan salinan baru muse-love di folder kosong terpisah, dengan clone ringan seperti di atas. Periksa remote, commit, panduan dan installer bersama. Jangan mengubah checkout atau manifest CORE lama. Jalankan dari root rilis baru, dengan environment dan tujuan yang sama:
+Hanya atas permintaan. Jangan memperbarui skill saat ada produksi aktif. Jangan menghentikan pekerjaan pengguna. Gunakan salinan baru muse-love di folder kosong terpisah, dengan clone ringan seperti di atas. Periksa remote, commit, panduan dan installer bersama. Jangan mengubah checkout atau manifest CORE lama. Jalankan dari root rilis baru, dengan environment dan tujuan yang sama:
 
 ```bash
 set -euo pipefail
@@ -428,7 +432,7 @@ source "$HOME/workspace/production-video/config/production.env"
 bash install-skills.sh --plan-upgrade --json
 ```
 
-Rencana boleh mengisi cache, tidak memindahkan skill. Dari rilis 4185e49 yang utuh, perbarui `motion_graphics_explainer`, `remotion_video` dan `vscode_lyric_studio`. Dari 425bd12 (16 custom), tambahkan juga `motion_reels_studio`. Gunakan --upgrade setelah persetujuan agar perubahan dapat di-rollback. Rilis sebelumnya mungkin juga memperbarui skill lain. Versi lama: 65 custom, 92 bersama CORE. Untuk instalasi pin lama yang utuh, harapkan 15 pembaruan, 2 tambahan dan 50 folder Remotion diarsipkan. Periksa daftar, konflik, RAM dan disk. Minta izin eksplisit atas daftar pemindahan sebelum `bash install-skills.sh --upgrade`. Jika konflik, simpan salinan pengguna terpisah dan berhenti untuk keputusan pemilik. Folder lain, runtime dan project tidak termasuk migrasi.
+Rencana boleh mengisi cache, tidak memindahkan skill. Gunakan daftar aktual install, update, archive dan conflicts dari --plan-upgrade --json, bukan jumlah perubahan pada laporan rilis terdahulu. Gunakan --upgrade setelah persetujuan agar perubahan dapat di-rollback. Rilis sebelumnya mungkin juga memperbarui skill lain. Versi lama: 65 custom, 92 bersama CORE. Untuk instalasi pin lama yang utuh, harapkan 15 pembaruan, 2 tambahan dan 50 folder Remotion diarsipkan. Periksa daftar perubahan dan konflik. Minta izin eksplisit atas daftar pemindahan sebelum `bash install-skills.sh --upgrade`. Jika konflik, simpan salinan pengguna terpisah dan berhenti untuk keputusan pemilik. Folder lain, runtime dan project tidak termasuk migrasi.
 
 Manifest, kunci proses, jurnal dan backup ada di `~/workspace/.custom-skills-muse/` di samping tujuan. Jangan hapus, pindah atau ubah berkas ini. Jalankan `bash install-skills.sh --check --json` dan ulangi discovery. Catat commit aktif, lokasi installer, revisi skill, backup dan hasil di manifest setup setelah lulus. Jangan menjalankan installer publik lama saat resume.
 
@@ -451,7 +455,7 @@ Maksimum 30 fps. Full HD selain Kuis hanya atas permintaan setelah benchmark. Ja
 
 Catat setiap aset di assets/catalog.csv: nama, sumber, pembuat, versi, lisensi, atribusi, checksum dan lokasi. Simpan teks lisensi. Jangan anggap musik dari pencarian atau seluruh arsip OpenGameArt bebas digunakan. Jika hak tidak jelas, jangan masukkan ke template.
 
-- Ambil TTF/variable font dari [https://github.com/google/fonts](https://github.com/google/fonts) beserta lisensi masing-masing: Poppins, Montserrat, Baloo 2, Fredoka, Bangers, Luckiest Guy, Rubik, Nunito, Quicksand, Anton. Utamakan bobot 400, 600, 700, 800 bila tersedia. Simpan di fonts/. Buat config/fontconfig.xml yang menyertakan konfigurasi sistem serta direktori fonts absolut, set FONTCONFIG_FILE di production.env. Uji fc-match dengan memeriksa file hasilnya, bukan hanya exit code. Di browser gunakan @font-face lokal, tunggu document.fonts.ready dan periksa glyph di still. Uji juga drawtext dan subtitle FFmpeg.
+- Ambil TTF/variable font dari [https://github.com/google/fonts](https://github.com/google/fonts) beserta lisensi masing-masing: Poppins, Montserrat, Baloo 2, Fredoka, Bangers, Luckiest Guy, Rubik, Nunito, Quicksand, Anton. Utamakan bobot 400, 600, 700, 800 bila tersedia. Untuk Kuis dan Reels pastikan nama asli Bangers-Regular.ttf, Fredoka-Bold.ttf atau Fredoka[...wght...].ttf, Poppins-SemiBold.ttf dan Poppins-Bold.ttf tetap terbaca oleh helper. Simpan di fonts/. Buat config/fontconfig.xml yang menyertakan konfigurasi sistem serta direktori fonts absolut, set FONTCONFIG_FILE di production.env. Uji fc-match dengan memeriksa file hasilnya, bukan hanya exit code. Di browser gunakan @font-face lokal, tunggu document.fonts.ready dan periksa glyph di still. Uji juga drawtext dan subtitle FFmpeg.
 
 ### Google Drive pengguna (opsional)
 
@@ -464,62 +468,24 @@ Lewati seluruh subbagian ini kecuali pengguna meminta dan mengizinkan akses ke k
 3. Verifikasi ukuran dan checksum penyedia jika tersedia, hitung SHA-256 lokal, periksa stream audio dan durasi dengan ffprobe, cek decode FFmpeg. Simpan hasil valid di $P/assets/sfx/gdrive/ sesuai subfolder asal. Jangan menimpa nama yang bentrok. Catat ID dan hash di katalog untuk melewati duplikat, melanjutkan download yang gagal dan mengambil hanya file baru atau berubah saat setup berikutnya.
 4. Jangan menganggap file Drive berlisensi CC0. Catat hak pakai berdasarkan bukti yang tersedia; jika belum jelas, tandai untuk konfirmasi sebelum dipakai dalam produksi. Laporkan jumlah ditemukan, valid, duplikat, gagal, tertunda, total ukuran dan lokasi. Jika daftar tidak lengkap, jangan klaim semua sudah diunduh.
 
-### SFX Kenney dan sintesis lokal (CORE)
+### Aset lokal dan SFX Kenney (CORE)
 
-- Gunakan kembali aset valid. Untuk paket yang belum tersedia, cari paket UI Audio, Interface Sounds, RPG Audio dan Sci-Fi Sounds dari [https://kenney.nl/assets](https://kenney.nl/assets) atau mirror OpenGameArt yang penerbit dan lisensinya terverifikasi. Ekstrak per paket di staging. Validasi audio dengan ffprobe, deduplikasi berdasarkan hash, hitung file valid, jangan pakai target jumlah sebagai bukti. Jika unduhan gagal tetap buat 12 efek berikut.
-- Buat 3 loop musik instrumental orisinal 12 detik (tenang, ceria, tegang) dengan sintesis nada, perkusi ringan dan envelope lokal. Cek sambungan dua kali putar, puncak dan durasi. Buat sendiri ikon SVG dasar, gradient, grain, partikel, transisi dan satu animasi Lottie sederhana. Uji render tiap jenis. Hindari SVG dengan script atau referensi eksternal.
-
-Jalankan sintesis berikut dalam staging kosong milik job, bukan di folder pengguna. Setelah verifikasi salin hanya efek yang belum tersedia ke assets/sfx/. Pada resume gunakan staging baru atau lewati file yang sudah lolos.
-
-```bash
-set -euo pipefail
-source "$HOME/workspace/production-video/config/production.env"
-cd "$(mktemp -d "$P/tmp/sfx.XXXXXXXX")"
-ffmpeg -n -v error -f lavfi -i "sine=frequency=900:duration=0.12" -af "aeval=val(0)*exp(-40*t),afade=t=out:st=0.05:d=0.07,volume=2" pop.wav
-ffmpeg -n -v error -f lavfi -i "sine=frequency=1000:duration=0.15" -af "afade=t=in:st=0:d=0.01,afade=t=out:st=0.1:d=0.05" beep-countdown.wav
-ffmpeg -n -v error -f lavfi -i "sine=frequency=1500:duration=0.4" -af "afade=t=in:st=0:d=0.01,afade=t=out:st=0.3:d=0.1" beep-final.wav
-ffmpeg -n -v error -f lavfi -i "anoisesrc=duration=0.05:color=white" -af "highpass=f=2000,aeval=val(0)*exp(-80*t),volume=1.5" klik.wav
-ffmpeg -n -v error -f lavfi -i "anoisesrc=duration=0.7:color=white" -af "bandpass=f=900:width_type=h:w=700,afade=t=in:st=0:d=0.3,afade=t=out:st=0.35:d=0.35,volume=1.4" whoosh.wav
-ffmpeg -n -v error -f lavfi -i "aevalsrc=0.5*sin(2*PI*140*t)+0.25*sin(2*PI*280*t)+0.15*sin(2*PI*420*t):duration=0.45" -af "tremolo=f=25:d=0.4,afade=t=out:st=0.35:d=0.1" buzz-salah.wav
-ffmpeg -n -v error -f lavfi -i "aevalsrc=sin(2*PI*(300*t+1100*t*t)):duration=0.5" -af "afade=t=in:st=0:d=0.08,afade=t=out:st=0.35:d=0.15,volume=1.1" sweep-naik.wav
-ffmpeg -n -v error -f lavfi -i "aevalsrc=sin(2*PI*(1400*t-1100*t*t)):duration=0.5" -af "afade=t=in:st=0:d=0.08,afade=t=out:st=0.35:d=0.15,volume=1.1" sweep-turun.wav
-ffmpeg -n -v error -f lavfi -i "aevalsrc=sin(2*PI*380*t+7*sin(2*PI*3.2*t)*exp(-4*t)):duration=0.4" -af "afade=t=out:st=0.3:d=0.1,volume=1.4" boing.wav
-notes() {
-  local out=$1 delay=$2 n=0 hz ms
-  shift 2
-  local -a args=()
-  local filters='' inputs=''
-  for hz in "$@"; do
-    ms=$((n*delay))
-    args+=(-f lavfi -i "sine=frequency=$hz:duration=0.36")
-    filters+="[$n:a]afade=t=out:st=0.08:d=0.28,adelay=$ms[s$n];"
-    inputs+="[s$n]"
-    n=$((n+1))
-  done
-  ffmpeg -n -v error "${args[@]}" -filter_complex "${filters}${inputs}amix=inputs=$n:duration=longest" "$out"
-}
-notes ding-benar.wav 125 1047 1568
-notes sparkle-magic.wav 65 1568 2093 2637
-notes fanfare-sukses.wav 145 523 659 784 1047
-for f in *.wav; do
-  ffprobe -v error -show_entries format=filename,duration "$f"
-  ffmpeg -nostdin -v error -xerror -i "$f" -f null -
-  if [[ ! -e "$P/assets/sfx/$f" ]]; then cp -n "$f" "$P/assets/sfx/"; fi
-done
-```
+- Gunakan kembali aset valid. Untuk paket yang belum tersedia, cari paket UI Audio, Interface Sounds, RPG Audio dan Sci-Fi Sounds dari [https://kenney.nl/assets](https://kenney.nl/assets) atau mirror OpenGameArt yang penerbit dan lisensinya terverifikasi. Ekstrak per paket di staging. Validasi audio dengan ffprobe, deduplikasi berdasarkan hash, hitung file valid, jangan pakai target jumlah sebagai bukti. Jika unduhan gagal, catat paket yang belum tersedia dan lanjutkan tes lain.
+- Buat ikon SVG dasar tanpa script atau referensi eksternal, gradient, grain, partikel, transisi dan satu animasi Lottie sederhana. Uji render tiap jenis.
+- Jangan membuat musik atau efek suara baru saat setup. Gunakan audio ujaran uji tahap 5 untuk pemeriksaan audio. Catat aset yang belum tersedia tanpa mengganti dengan sumber tak terverifikasi.
 
 ### earshot: katalog SFX yang dirender kode (opsional)
 
-Adapter tetap dibuat pada tahap 6. Lewati instalasi dan tes CLI selama aset lokal dan sintesis FFmpeg mencukupi.
+Adapter tetap dibuat pada tahap 6. Lewati instalasi dan tes CLI saat setup lengkap.
 
 - Sumber [https://github.com/Leonxlnx/earshot](https://github.com/Leonxlnx/earshot), versi 1.0.0, MIT. 922 desain dalam 384 keluarga: bunyi antarmuka, foley sehari-hari, ambience, game, drum, efek gerak, tiga loop musik pendek. Semua dirender dari kode; tidak ada file audio di repo dan tidak ada unduhan saat membuat suara. `ffmpeg` hanya perlu untuk menulis ogg/mp3/m4a/webm.
-- Berat: dependensi ±350 MB, ditambah kompilasi numba sekali di awal dan cache-nya. Pada VM dengan MemAvailable di bawah 2 GiB, jangan pasang: tandai `TERTUNDA` di manifest, pakai sintesis lokal di atas, dan lanjutkan tahap lain. Bila MemAvailable ≥ 2 GiB pada tiga pemeriksaan berselang 30 detik, jalankan blok berikut. Hasilnya tetap dicatat di assets/catalog.csv: nama, sumber `earshot`, versi, lisensi MIT, atribusi, checksum, lokasi.
+- Berat: dependensi ±350 MB, ditambah kompilasi numba sekali di awal dan cache-nya. Jalankan blok berikut hanya jika fitur opsional ini diminta. Hasilnya tetap dicatat di assets/catalog.csv: nama, sumber `earshot`, versi, lisensi MIT, atribusi, checksum, lokasi.
 
 ```bash
 set -euo pipefail
 source "$HOME/workspace/production-video/config/production.env"
-free=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 0)
-if [[ "${free:-0}" -lt 2048 ]]; then echo "TERTUNDA: MemAvailable ${free} MiB < 2048"; exit 0; fi
+
+
 mkdir -p "$P/tools" "$P/sources"
 if [[ ! -d "$P/sources/earshot/.git" ]]; then
   git clone https://github.com/Leonxlnx/earshot "$P/sources/earshot"
@@ -536,14 +502,14 @@ SH
 chmod 700 "$P/bin/earshot"
 ```
 
-- Uji sebelum dipakai, satu perintah per giliran: `earshot --version`; `earshot make "a short soft click" -o "$P/tmp/earshot-test.wav"`; `ffprobe` durasi; `ffmpeg -v error -xerror -i "$P/tmp/earshot-test.wav" -f null -`; pastikan tidak sunyi dan tidak clipping. Jangan merender seluruh katalog sekaligus. Tandai PASS hanya setelah tes ini lolos, dan catat RSS serta lamanya kompilasi numba pertama.
+- Uji sebelum dipakai, satu perintah per giliran: `earshot --version`; `earshot make "a short soft click" -o "$P/tmp/earshot-test.wav"`; `ffprobe` durasi; `ffmpeg -v error -xerror -i "$P/tmp/earshot-test.wav" -f null -`; pastikan tidak sunyi dan tidak clipping. Jangan merender seluruh katalog sekaligus. Tandai PASS hanya setelah tes ini lolos, dan catat lamanya kompilasi numba pertama serta RSS bila tersedia.
 - Di production, panggil `$P/bin/earshot` dari dalam folder project. Cari keluarga dengan `earshot sounds <kata>`, lalu `earshot make "<deskripsi>" -o assets/sfx/earshot/<nama>.wav`; satu desain per langkah, nama file jelas. Waktu tempel, volume, ducking, dan fade diatur di timeline project, bukan di earshot. Jangan memakai `earshot make_set` untuk keperluan kecil.
-- Mendengar mix (opsional, hanya bila RAM cukup): `earshot listen <file>` menjelaskan isi suara; `earshot timeline <video>` dan `earshot critique <video>` melaporkan suara yang tidak kena potongan. Hasilnya petunjuk, bukan kebenaran: LUFS dan true peak tetap diukur dengan FFmpeg seperti tahap 8.
-- Adapter `earshot` di `~/workspace/custom-skills/earshot/`: `include_in_prompt: false`, menyebut lintasan `PATH_WRAPPER`, sumber dan revisi `613c86743cc9`, batasan RAM, larangan jaringan, serta tes di atas. Adapter `real_sound` tidak dibuat sebelum ada sumber rekaman berlisensi yang disetujui pengguna.
+- Mendengar mix (opsional): `earshot listen <file>` menjelaskan isi suara; `earshot timeline <video>` dan `earshot critique <video>` melaporkan suara yang tidak kena potongan. Hasilnya petunjuk, bukan kebenaran: LUFS dan true peak tetap diukur dengan FFmpeg seperti tahap 8.
+- Adapter `earshot` di `~/workspace/custom-skills/earshot/`: `include_in_prompt: false`, menyebut lintasan `PATH_WRAPPER`, sumber dan revisi `613c86743cc9`, pelaporan RAM opsional, larangan jaringan, serta tes di atas. Adapter `real_sound` tidak dibuat sebelum ada sumber rekaman berlisensi yang disetujui pengguna.
 
 ## 8. Tes akhir dari shell baru
 
-Gunakan file baru per percobaan di output/<run-id>. Pastikan proses tidak mengunduh ulang browser, paket atau model. Lakukan pengujian berurutan; simpan perintah yang benar-benar sukses di bin/smoke-test agar bisa diulang tanpa instalasi. Gunakan input sintetis, bukan project pengguna.
+Gunakan file baru per percobaan di output/<run-id>. Pastikan proses tidak mengunduh ulang browser, paket atau model. Lakukan pengujian berurutan; simpan perintah yang benar-benar sukses di bin/smoke-test agar bisa diulang tanpa instalasi. Gunakan visual sintetis dan ujaran uji tahap 5, bukan project pengguna. Jika rekaman uji belum tersedia, jalankan tes visual terpisah dan tandai audio BELUM DIUJI.
 
 ```bash
 set -euo pipefail
@@ -555,7 +521,7 @@ printf '1\n00:00:00,400 --> 00:00:02,600\nMuse Video\n' > test.srt
 ffmpeg -nostdin -n -v error -filter_complex_threads 1 \
   -f lavfi -i 'color=c=0x142640:s=640x360:r=24:d=3' \
   -f lavfi -i 'color=c=0xffb040:s=64x64:r=24:d=3' \
-  -f lavfi -i 'sine=frequency=440:duration=3' \
+  -t 3 -i "$P/assets/voices/test.wav" \
   -filter_complex "[0:v][1:v]overlay=x='32+170*t':y=120,subtitles=test.srt[v]" \
   -map '[v]' -map 2:a -c:v libx264 -threads 1 -pix_fmt yuv420p -c:a aac native-2d.mp4
 ffmpeg -nostdin -v error -xerror -i native-2d.mp4 -f null -
@@ -570,11 +536,12 @@ a = next(s for s in data['streams'] if s['codec_type']=='audio')
 assert (v['codec_name'],v['width'],v['height'],v['pix_fmt']) == ('h264',640,360,'yuv420p')
 assert Fraction(v['avg_frame_rate']) == 24 and int(v['nb_read_frames']) == 72
 assert a['codec_name']=='aac' and abs(float(data['format']['duration'])-3)<0.1
+assert abs(float(a['duration']) - float(v['duration'])) <= 1/24 + 1e-6
 print('PASS: native-2d')
 PY
 ```
 
-Tes engine berikut terpisah dari tes native. Cek versi, hash dan path tahap 4 sebelum eksekusi. Periksa entry, ID, aset lokal, dukungan flag dan RAM. Jalankan satu worker per giliran. Jika suatu prasyarat tidak terpenuhi, catat alasannya dan lanjutkan tes independen.
+Tes engine berikut terpisah dari tes native. Cek versi, hash dan path tahap 4 sebelum eksekusi. Periksa entry, ID, aset lokal, dukungan flag dan versi runtime. Jalankan satu worker per giliran. Jika suatu prasyarat tidak terpenuhi, catat alasannya dan lanjutkan tes independen. Jalankan tes native sesudah menyiapkan test.wav dari tahap 5. Jangan gunakan file pendek atau hening untuk mengklaim tes audio lulus.
 
 ```bash
 set -euo pipefail
@@ -608,12 +575,12 @@ else
 fi
 ```
 
-Simpan status dan lokasi hasil setiap blok. TERTUNDA bukan PASS. Terapkan validasi probe dan decode tes native ke setiap MP4 final. Jika engine hanya menghasilkan video, simpan output mentah lalu mux audio lokal dan laporkan peran FFmpeg. Untuk setiap engine buat versi final dengan subtitle SRT yang dibakar, campuran musik dan SFX, audio AAC dan video H.264 yuv420p. Verifikasi:
+Simpan status dan lokasi hasil setiap blok. TERTUNDA bukan PASS. Terapkan validasi probe dan decode tes native ke setiap MP4 final. Jika engine hanya menghasilkan video, simpan output mentah lalu mux audio lokal dan laporkan peran FFmpeg. Untuk Smoke tiap engine, gunakan subtitle SRT yang dibakar tepat sekali, ujaran uji AAC dan video H.264 yuv420p. Jangan tambahkan musik atau SFX. Komposisi visual tahap 8a boleh tanpa audio. Verifikasi:
 
 1. ffprobe -v error -count_frames -show_streams -show_format -of json FILE. Periksa 640×360, 24 fps, 72 frame, durasi 3 detik ±0,1, codec dan kedua stream. Decode penuh dengan ffmpeg -v error -xerror -i FILE -f null -. Periksa audio tidak sunyi atau clipping. Bila earshot sudah lulus tes di tahap 7, `earshot listen` boleh dipakai sebagai pemeriksaan tambahan, bukan pengganti pengukuran FFmpeg.
 2. Ekstrak frame awal, tengah, akhir. Pastikan objek bergerak, teks terbaca, font sesuai dan subtitle hanya muncul pada waktunya. Uji render GSAP, Three.js dan Lottie secara nyata. Bedakan hasil import library dari bukti render. Catat waktu per engine dan RAM puncak bila terukur. Jangan menyamakan benchmark kecil dengan kapasitas produksi penuh.
 3. Uji bin/run dari direktori lain. Jalankan ulang pemeriksaan manifest, pastikan tidak ada download ulang atau duplikasi. Untuk video panjang simpan rentang frame, hash input, FPS, preset dan status per chunk. Sambung hanya chunk yang parameter stream-nya cocok, periksa sinkronisasi audio di batas scene.
-4. Catat versi aktif dan perubahan sejak awal. Sertakan inventaris SFX lokal dan hasil Drive hanya jika diminta. Buat satu project uji di projects/ lalu simulasikan revisi dan verifikasi kedua engine tetap menggunakan root project yang sama. Simpan reports/setup.md dan state/manifest.json. Salin laporan dan klip uji yang benar-benar lulus ke subfolder baru di ~/workspace/your_files/. Jangan buat link publik. Laporkan tabel komponen, versi, lokasi, status, bukti, kendala, ruang tersisa dan perintah resume. Tulis fitur yang belum diuji secara eksplisit.
+4. Catat versi aktif dan perubahan sejak awal. Sertakan inventaris SFX lokal dan hasil Drive hanya jika diminta. Buat satu project uji di projects/ lalu simulasikan revisi dan verifikasi kedua engine tetap menggunakan root project yang sama. Simpan reports/setup.md dan state/manifest.json. Salin laporan dan klip uji yang benar-benar lulus ke subfolder baru di ~/workspace/your_files/. Jangan buat link publik. Laporkan tabel komponen, versi, lokasi, status, bukti, kendala dan perintah resume. Metrik VM hanya bila tersedia. Tulis fitur yang belum diuji secara eksplisit.
 
 ### 8a. Pengujian tambahan dan persistensi
 
@@ -639,11 +606,11 @@ CHECK
 
 ### 8b. Benchmark HD (opsional, hanya atas permintaan)
 
-Setelah tes dasar lulus dan MemAvailable stabil minimal 2 GiB, buat variasi project uji 1920×1080, 30 fps, 10 detik (300 frame) dengan teks, animasi, SFX dan musik. Uji engine yang lulus bergantian, satu worker. Atur dimensi, durasi dan FPS di komposisi, bukan sekadar upscale video 360p. Ubah --fps HyperFrames menjadi 30. Ukur waktu, memori, ukuran file, codec, frame terhitung, sinkronisasi audio dan decode. Jika RAM rendah, tunda benchmark tanpa menggagalkan hasil 360p. Jangan klaim 1080p atau 60 fps siap tanpa bukti masing-masing. Lengkapi laporan dan salinan Library setelah semua tes.
+Setelah tes dasar lulus, buat variasi project uji 1920×1080, 30 fps, 10 detik (300 frame) dengan teks, animasi dan audio uji berizin. Uji engine yang lulus bergantian, satu worker. Atur dimensi, durasi dan FPS di komposisi, bukan sekadar upscale video 360p. Ubah --fps HyperFrames menjadi 30. Ukur waktu, memori bila tersedia, ukuran file, codec, frame terhitung, sinkronisasi audio dan decode. Jangan klaim 1080p atau 60 fps siap tanpa bukti masing-masing. Lengkapi laporan dan salinan Library setelah semua tes.
 
 ### 8c. Verifikasi integrasi custom
 
-Pada setup lengkap, cocokkan daftar dari --check --json dengan 17 hasil pencarian Muse dan laporkan terpisah dari 27 CORE. Periksa katalog 50 preset dan lima kategori. Bila pengguna meminta uji produksi, ambil folder contoh yang dipilih dari revisi yang sama. Uji helper YouTube offline, still Kuis, preview Three.js dan VSCode, satu preset Remotion, preview Motion Graphics dan demo Motion Reels dengan `python -B check.py --render` memakai Python CORE dari folder skill. Pastikan bahan dan izin lengkap. Untuk uji panjang Motion, hentikan satu render uji setelah checkpoint valid, lanjutkan, cocokkan durasi, frame dan audio. Tanpa bukti, laporkan BELUM DIUJI, bukan PASS.
+Pada setup lengkap, cocokkan daftar dari --check --json dengan 17 hasil pencarian Muse dan laporkan terpisah dari 27 CORE. Periksa katalog 50 preset dan lima kategori. Bila pengguna meminta uji produksi, ambil folder contoh yang dipilih dari revisi yang sama. Jalankan satu kasus per permintaan. Pakai prompt dan bahan dari `examples/` pada revisi setup. Pada clone sparse, tambahkan hanya folder yang dibutuhkan dengan `git -C "$repo" sparse-checkout add examples/<nama-folder>` (ganti placeholder). Jangan mengambil contoh dari main terbaru. Baca `SKILL.md` terkait. Audit hasil sebelum lanjut. `check.py --render` hanya self-check pada paket yang mendukungnya, bukan perintah produksi universal. Pastikan bahan dan izin lengkap. Hanya untuk uji resume Motion yang diizinkan di project terisolasi, hentikan satu render uji setelah checkpoint valid, lanjutkan, cocokkan durasi, frame dan audio. Tanpa bukti, laporkan BELUM DIUJI, bukan PASS.
 
 ## 9. Laporan akhir
 
