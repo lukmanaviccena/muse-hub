@@ -29,10 +29,11 @@ Mola berjas putih, rambut dikuncir, sarung tangan biru, kacamata pelindung dan t
 
 ## 6. Storyboard dan waktu
 
+Rentang berikut adalah panduan. Sesuaikan batas dengan narasi aktual, termasuk akhir adegan keempat. Jangan menambah jeda untuk mengejar 65 detik.
 00–10: satu telur turun di kiri lalu naik di kanan. Tanyakan penyebabnya.
 10–25: Mola memperlihatkan gelas A dan B, label dan pesan pendampingan.
 25–43: sendok memindahkan telur yang sama. Perlihatkan dasar gelas dan permukaan air sekaligus.
-43–65: bandingkan massa dua volume sama dengan ilustrasi timbangan. Panah gaya apung lebih panjang pada kedalaman sama di air garam. Saat telur diam mengapung, gaya ke atas dan berat seimbang. Akhiri dengan pesan cuci tangan.
+43–65: bandingkan massa dua volume sama dengan ilustrasi timbangan. Panah gaya apung lebih panjang di air garam saat volume telur yang tercelup sama. Saat telur diam mengapung, gaya ke atas dan berat seimbang. Akhiri dengan pesan cuci tangan.
 
 ## 7. Gerak dan kamera
 
@@ -40,7 +41,7 @@ Ikuti sendok dari kiri ke kanan tanpa memotong perpindahan telur. Perbesar area 
 
 ## 8. Subtitle
 
-Gunakan transkripsi lokal bahasa Indonesia. Sorot “air biasa”, “air garam” dan “massa jenis”. Jaga subtitle di luar label dan wajah Mola, dua baris maksimum.
+Gunakan transkripsi lokal bahasa Indonesia. Sorot “air biasa”, “air garam” dan “massa” sesuai rekaman. Tampilkan “massa jenis” sebagai label diagram, bukan tambahan pada subtitle. Jaga subtitle di luar label dan wajah Mola, dua baris maksimum.
 
 ## 9. Audio
 

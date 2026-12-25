@@ -34,7 +34,7 @@ Target **44 skill** (27 CORE dan 17 custom dari tujuh repo) setelah setup lengka
 | motion_reels_studio | 1 | Reels 2D dengan caption per kata, Python CPU tanpa browser |
 | threejs_story_short | 1 | Cerita 3D per shot, SwiftShader |
 | vscode_lyric_studio | 1 | Tipografi lirik dari audio dan teks pengguna |
-| remotion_video | 1 | [50 preset kreatif](https://github.com/lukmanaviccena/skills-remotion-video/blob/91bd8e140d27f4fb2efd44fb0372dc8d378e4ec5/custom-skills/remotion_video/catalog.md) dalam lima kategori, bukan 50 renderer |
+| remotion_video | 1 | [50 preset kreatif](https://github.com/lukmanaviccena/skills-remotion-video/blob/e49bcd7fdb38f7e39eb574571f15b7073b28b4ff/custom-skills/remotion_video/catalog.md) dalam lima kategori, bukan 50 renderer |
 | YouTube | 11 | Analisis data lokal, naskah, strategi dan metadata |
 
 **Nama CORE**
@@ -72,4 +72,4 @@ Tambahkan `--json` untuk laporan mesin. Jalankan --check lalu cari semua nama le
 
 ## Hak penggunaan
 
-Ikuti lisensi setiap sumber. Pertahankan NOTICE, OFL, LICENSE dan [WAJIBBACA Remotion](https://github.com/lukmanaviccena/skills-remotion-video/blob/91bd8e140d27f4fb2efd44fb0372dc8d378e4ec5/WAJIBBACA.md) tanpa perubahan. Paket preset pihak lain tidak untuk dijual ulang. Inventaris ASET.md bukan bukti izin. Hak distribusi audio bawaan Kuis dan Motion belum terverifikasi. Gunakan hanya bahan yang izinnya jelas. Rekaman, lirik dan video contoh pribadi tidak disertakan.
+Ikuti lisensi setiap sumber. Pertahankan NOTICE, OFL, LICENSE dan [WAJIBBACA Remotion](https://github.com/lukmanaviccena/skills-remotion-video/blob/e49bcd7fdb38f7e39eb574571f15b7073b28b4ff/WAJIBBACA.md) tanpa perubahan. Paket preset pihak lain tidak untuk dijual ulang. Inventaris ASET.md bukan bukti izin. Hak distribusi audio bawaan Kuis dan Motion belum terverifikasi. Gunakan hanya bahan yang izinnya jelas. Rekaman, lirik dan video contoh pribadi tidak disertakan.
