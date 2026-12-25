@@ -74,4 +74,4 @@ Tambahkan `--json` untuk laporan mesin. Jalankan --check lalu cari semua nama le
 
 ## Hak penggunaan
 
-Ikuti lisensi setiap sumber. Pertahankan NOTICE, OFL, LICENSE dan [WAJIBBACA Remotion](https://github.com/lukmanaviccena/skills-remotion-video/blob/a6e6a9be2644ffd2e2b0a512cf8f0f4fd590c112/WAJIBBACA.md) tanpa perubahan. Paket preset pihak lain tidak untuk dijual ulang. Inventaris ASET.md bukan bukti izin. Hak distribusi audio bawaan Kuis dan Motion belum terverifikasi. Gunakan hanya bahan yang izinnya jelas. Rekaman, lirik dan video contoh pribadi tidak disertakan.
+Ikuti lisensi setiap sumber. Pertahankan NOTICE, OFL, LICENSE dan [WAJIBBACA Remotion](https://github.com/lukmanaviccena/skills-remotion-video/blob/a6e6a9be2644ffd2e2b0a512cf8f0f4fd590c112/WAJIBBACA.md) tanpa perubahan. Paket preset pihak lain tidak untuk dijual ulang. Inventaris ASET.md bukan bukti izin. Hak distribusi audio bawaan Kuis dan Motion belum terverifikasi. Gunakan hanya bahan yang izinnya jelas. [Master tutorial Audacity](examples/motion-graphics-explainer/master.wav) disertakan dengan izin pemilik. Rekaman pribadi lain, lirik dan video tidak disertakan.

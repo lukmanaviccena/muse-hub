@@ -25,9 +25,11 @@ Di project.json tetapkan width 1920, height 1080, duration 60, fps 30 dan worker
 
 ## 3. Bahan dan izin
 
-Jika master.wav dilampirkan, periksa dengan FFprobe. Master contoh adalah WAV mono 48 kHz berdurasi 60 detik dan sudah memuat demonstrasi audio. Pakai salinan sebagai assets/master.wav. Jangan menumpuk musik, efek, narasi baru atau normalisasi kedua di atas master final. Jangan mengubah file asli.
+Master Audacity tersedia tanpa lampiran. Gunakan salinan lokal yang cocok, atau unduh hanya WAV publik ini bila belum tersedia (tanpa token, tanpa mengubah checkout):
+https://raw.githubusercontent.com/lukmanaviccena/muse-love/e6572e2d55135b3b5eb778f9b0f27e4e7d3a2e17/examples/motion-graphics-explainer/master.wav
+SHA-256: 2db4b5ad24c3da99094931cf99567e62698e7edbd80086dd9f847817806e3d22
 
-Jika master tidak tersedia, minta rekaman pengguna dan dua cuplikan dari sumber yang sama sebelum dan sesudah pengurangan desis. Jangan menganggap naskah sebagai bukti bahwa ada perbedaan suara. Jangan mengunggah bahan ke layanan eksternal, meminta token atau memakai layanan berbayar. Bila belum ada rekaman, siapkan storyboard dan uji visual yang bisa dilakukan, lalu sebutkan berkas yang masih dibutuhkan.
+Verifikasi hash dan FFprobe (PCM 16-bit mono 48 kHz, 60 detik) sebelum memakai file sebagai assets/master.wav. Unduh ke file sementara di project. Jangan timpa berkas yang ada. Jika hash berbeda, berhenti dan laporkan. Jika unduhan gagal, minta lampiran master yang sama. Master sudah memuat demo sebelum dan sesudah. Jangan membuat audio pengganti, menambah musik atau efek, menormalisasi ulang, atau mengunggah bahan ke layanan eksternal.
 
 ## 4. Naskah narasi
 
